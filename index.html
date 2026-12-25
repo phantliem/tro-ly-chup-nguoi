@@ -27,6 +27,10 @@
 
 <main>
   <section id="trang-luyen" class="trang">
+    <div class="nhom che" role="group" aria-label="Chế độ">
+      <button id="che-sua" data-che="sua" aria-pressed="true">Sửa lỗi khung hình</button>
+      <button id="che-dd" data-che="dao_dien" aria-pressed="false">Đạo diễn tạo dáng</button>
+    </div>
     <div class="khung" id="khung-luyen">
       <video id="video" playsinline muted autoplay></video>
       <canvas id="ve-luyen"></canvas>
@@ -38,8 +42,17 @@
     <div class="nhac" id="nhac-luyen" data-tt="cho" aria-live="polite">
       <div class="mui-ten" id="mui-ten" aria-hidden="true"></div>
       <div>
+        <p class="ai" id="ai" hidden></p>
         <p class="noi" id="noi">Chưa bật camera</p>
         <p class="vi-sao" id="vi-sao">Ảnh không gửi đi đâu, mọi xử lý nằm trên máy của bạn.</p>
+      </div>
+    </div>
+    <div class="dd" id="dd" hidden>
+      <div class="kieu-anh" id="kieu-anh" role="group" aria-label="Kiểu ảnh"></div>
+      <div class="buoc" id="buoc" hidden>
+        <span id="buoc-so"></span>
+        <button id="buoc-lui" class="phu">Quay lại</button>
+        <button id="buoc-toi" class="chinh">Xong, tiếp</button>
       </div>
     </div>
     <div class="dieu-khien">
@@ -69,6 +82,7 @@
     </div>
     <div class="ket-qua" id="kq-luyen" hidden>
       <img id="anh-chup" alt="Ảnh vừa chụp thử">
+      <p id="goi-y-sau"></p>
       <p class="ghi">Nhấn giữ vào ảnh để lưu. Muốn ảnh nét nhất, giữ nguyên vị trí rồi chuyển sang ứng dụng Camera của máy để chụp.</p>
     </div>
   </section>
@@ -113,6 +127,7 @@
 </main>
 
 <script src="rules.js"></script>
+<script src="dao_dien.js"></script>
 <script type="module" src="app.js"></script>
 </body>
 </html>

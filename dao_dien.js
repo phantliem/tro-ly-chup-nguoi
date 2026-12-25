@@ -1,0 +1,90 @@
+// Chế độ Đạo diễn: mỗi kiểu ảnh là một chuỗi bước chỉ đạo người mẫu ("mau") và thợ chụp ("tho").
+// Bước có hàm "kiem" thì app tự chuyển khi dáng người đạt (ước lượng từ 33 điểm dáng người); không có thì bấm "Xong, tiếp".
+// Bước "cuoi" giao lại cho phần canh khung (rules.js) trước khi chụp.
+(function (g) {
+  // c: { lm, m, them, nghieng, ar } ; ar = rộng / cao của khung hình
+  const P = (c, i) => ({ X: c.lm[i].x * c.ar, Y: c.lm[i].y, v: c.lm[i].visibility ?? 1 });
+  const kc = (a, b) => Math.hypot(a.X - b.X, a.Y - b.Y);
+  const giua = (a, b) => ({ X: (a.X + b.X) / 2, Y: (a.Y + b.Y) / 2 });
+  const than = (c) => kc(giua(P(c, 11), P(c, 12)), giua(P(c, 23), P(c, 24)));       // vai -> hông
+  const goc = (a, b, d) => {                                                          // góc tại b (độ)
+    const u = [a.X - b.X, a.Y - b.Y], w = [d.X - b.X, d.Y - b.Y];
+    const cs = (u[0] * w[0] + u[1] * w[1]) / (Math.hypot(...u) * Math.hypot(...w) || 1);
+    return Math.acos(Math.max(-1, Math.min(1, cs))) * 180 / Math.PI;
+  };
+  const K = {
+    ca_nguoi: (c) => c.m.thay_chan && c.m.dau_tren > 0.02 && c.m.chan_y < 0.97 && c.m.cao > 0.4,
+    nua_nguoi: (c) => c.m.k > 0.11 && c.m.k < 0.3 && c.m.dau_tren > 0.02,
+    can_mat: (c) => c.m.k > 0.16 && c.m.k < 0.32 && c.m.dau_tren > 0.02,
+    may_thang: (c) => (c.nghieng ? c.nghieng.beta > 78 && c.nghieng.beta < 102 && Math.abs(c.nghieng.gamma) < 7 : null),
+    // vai hẹp lại so với chiều dài thân = người đang xoay chéo
+    xoay_cheo: (c) => { const r = Math.abs(P(c, 11).X - P(c, 12).X) / (than(c) || 1); return r > 0.22 && r < 0.58; },
+    goi_chung: (c) => {
+      if (!c.m.thay_chan) return false;
+      const a = goc(P(c, 23), P(c, 25), P(c, 27)), b = goc(P(c, 24), P(c, 26), P(c, 28));
+      return Math.min(a, b) < 168 || Math.abs(P(c, 27).Y - P(c, 28).Y) > 0.03;
+    },
+    tay_len: (c) => {                                                                 // một cổ tay cao hơn hông, hoặc khuỷu tay tách khỏi thân
+      const t = than(c), hong = giua(P(c, 23), P(c, 24)).Y;
+      const co = [15, 16].some((i) => P(c, i).v > 0.4 && P(c, i).Y < hong - 0.15 * t);
+      const khuyu = [[13, 11], [14, 12]].some(([k, v]) => P(c, k).v > 0.4 && Math.abs(P(c, k).X - P(c, v).X) > 0.4 * t);
+      return co || khuyu;
+    },
+    mat_ve_may: (c) => { const d = Math.abs(P(c, 7).X - P(c, 8).X), o = Math.abs(P(c, 0).X - (P(c, 7).X + P(c, 8).X) / 2); return d > 0.3 * c.m.k && o < 0.3 * d; },
+    nhin_xa: (c) => { const d = Math.abs(P(c, 7).X - P(c, 8).X), o = Math.abs(P(c, 0).X - (P(c, 7).X + P(c, 8).X) / 2); return o > 0.45 * d; },
+    sang_mat: (c) => (c.them && c.them.anh_sang ? c.them.anh_sang.mat > 95 && c.them.anh_sang.mat >= 0.8 * c.them.anh_sang.nen : null),
+    ngoi: (c) => c.m.thay_goi && Math.max(P(c, 25).Y, P(c, 26).Y) - giua(P(c, 23), P(c, 24)).Y < 0.55 * than(c),
+    buoc_dai: (c) => c.m.thay_chan && (Math.abs(P(c, 27).X - P(c, 28).X) > 0.45 * than(c) || Math.abs(P(c, 27).Y - P(c, 28).Y) > 0.05),
+  };
+  const va = (...f) => (c) => { let kq = true; for (const x of f) { const r = x(c); if (r === null) return null; kq = kq && r; } return kq; };
+
+  const KIEU = [
+    { ma: "dung", ten: "Đứng nghiêng", mo_ta: "Toàn thân, dáng mềm, chân dài", kieu: "toan_than",
+      buoc: [
+        { ai: "tho", noi: "Lùi ra cho thấy cả người, từ đầu đến chân", them: "Chừa một khoảng nhỏ trên đầu và dưới chân.", kiem: K.ca_nguoi },
+        { ai: "tho", noi: "Hạ máy xuống ngang bụng, dựng thẳng máy", them: "Máy thấp và thẳng làm chân dài hơn, không méo người.", kiem: K.may_thang },
+        { ai: "mau", noi: "Xoay người chéo khoảng bốn mươi lăm độ so với máy", them: "Đứng thẳng chính diện làm người to ngang.", kiem: K.xoay_cheo },
+        { ai: "mau", noi: "Dồn người vào chân sau, chân gần máy bước lên nửa bước, hơi chùng gối", them: "Hông lệch nhẹ tạo đường cong, mũi chân trước hướng về máy.", kiem: K.goi_chung },
+        { ai: "mau", noi: "Một tay đưa lên chạm tóc hoặc cầm quai túi, tay kia thả lỏng", them: "Khuỷu tay tách khỏi thân cho eo thon, bàn tay mềm, đừng nắm chặt.", kiem: K.tay_len },
+        { ai: "mau", noi: "Quay mặt về máy, hạ cằm một chút, cười nhẹ", them: "Vai thả lỏng, thở ra rồi mới cười.", kiem: K.mat_ve_may },
+        { cuoi: true },
+      ], sau: "Chụp thêm một tấm người mẫu nhìn sang bên, một tấm đang bước tới." },
+    { ma: "lan_can", ten: "Tựa lan can", mo_ta: "Nửa người, ngắm cảnh sông, phố", kieu: "nua_nguoi",
+      buoc: [
+        { ai: "tho", noi: "Đứng dọc theo lan can, cách người mẫu khoảng hai mét, bấm nút 2x", them: "Lan can sẽ chạy chéo từ góc khung vào người.", kiem: K.nua_nguoi },
+        { ai: "mau", noi: "Tựa một khuỷu tay lên lan can, người hơi ngả về phía máy", them: "Tay còn lại đặt hờ lên tay kia hoặc chạm tóc.", kiem: K.tay_len },
+        { ai: "mau", noi: "Quay mặt nhìn ra xa về phía cảnh, cằm hơi nâng", them: "Mắt nhìn vào một điểm thật, đừng nhìn vô định.", kiem: K.nhin_xa },
+        { ai: "tho", noi: "Hạ máy một chút, để cảnh chiếm nửa khung còn lại", them: "Xem sau đầu người mẫu có cột, tháp nào không; có thì bước ngang." },
+        { cuoi: true },
+      ], sau: "Giữ nguyên chỗ, bảo người mẫu quay nhìn máy và cười, chụp thêm một tấm." },
+    { ma: "can_mat", ten: "Chân dung cận", mo_ta: "Từ ngực trở lên, rõ khuôn mặt", kieu: "nua_nguoi",
+      buoc: [
+        { ai: "tho", noi: "Bấm nút 2x, đứng cách người mẫu chừng một mét rưỡi", them: "Đứng sát ở 1x làm mặt bị méo.", kiem: K.can_mat },
+        { ai: "mau", noi: "Quay mặt về phía cửa sổ hoặc khoảng trời sáng", them: "Thợ chụp đứng quay lưng về nguồn sáng. Nắng gắt thì vào bóng râm.", kiem: K.sang_mat },
+        { ai: "mau", noi: "Xoay vai chéo đi một chút, mặt vẫn hướng về máy", them: "Vai chéo làm khuôn mặt thon hơn.", kiem: va(K.xoay_cheo, K.mat_ve_may) },
+        { ai: "mau", noi: "Đưa cằm ra trước rồi hạ nhẹ, vai thả lỏng", them: "Động tác này làm rõ đường viền hàm." },
+        { ai: "mau", noi: "Nghĩ đến một chuyện vui rồi cười bằng mắt", them: "Thợ chụp nói chuyện với người mẫu và bấm liên tục." },
+        { cuoi: true },
+      ], sau: "Chụp thêm: mắt nhìn ra ngoài khung, rồi một tấm cười lớn." },
+    { ma: "ngoi", ten: "Ngồi thư thả", mo_ta: "Ngồi ghế, bậc thềm, bờ kè", kieu: "toan_than", cao_min: 0.3,
+      buoc: [
+        { ai: "mau", noi: "Ngồi ở mép ghế hoặc bậc thềm, lưng thẳng", them: "Ngồi sâu vào ghế làm người bị lùn và gù.", kiem: K.ngoi },
+        { ai: "mau", noi: "Xoay gối chéo sang một bên, duỗi nhẹ chân gần máy", them: "Chân duỗi về phía máy trông dài hơn." },
+        { ai: "mau", noi: "Một tay đặt lên đùi, tay kia chạm tóc hoặc chống nhẹ ra sau", them: "Hai tay làm hai việc khác nhau cho dáng tự nhiên.", kiem: K.tay_len },
+        { ai: "tho", noi: "Ngồi xuống, hạ máy ngang ngực người mẫu, dựng thẳng máy", them: "Chụp từ trên xuống làm đầu to, chân ngắn.", kiem: K.may_thang },
+        { ai: "mau", noi: "Vai thả lỏng, quay mặt về máy", them: "", kiem: K.mat_ve_may },
+        { cuoi: true },
+      ], sau: "Chụp thêm một tấm người mẫu nhìn xuống vai hoặc nhìn ra xa." },
+    { ma: "buoc_di", ten: "Bước đi", mo_ta: "Toàn thân, đang chuyển động", kieu: "toan_than",
+      buoc: [
+        { ai: "tho", noi: "Lùi xa, thấy cả người và còn chỗ trống phía trước mặt người mẫu", them: "Người đi về hướng nào thì chừa trống phía đó.", kiem: K.ca_nguoi },
+        { ai: "tho", noi: "Hạ máy ngang hông, dựng thẳng máy", them: "", kiem: K.may_thang },
+        { ai: "mau", noi: "Đi chậm chéo về phía máy, bước dài, tay vung tự nhiên", them: "Đi lại vài lượt, thợ chụp bấm mỗi lượt.", kiem: K.buoc_dai },
+        { ai: "mau", noi: "Mắt nhìn ra xa hoặc nhìn xuống vai, đừng nhìn máy", them: "Trông như đang đi thật chứ không tạo dáng." },
+        { cuoi: true },
+      ], sau: "Trong ứng dụng Camera của máy, giữ nút chụp để chụp liên tiếp rồi chọn tấm chân bước dài nhất." },
+  ];
+  const DaoDien = { KIEU, K };
+  if (typeof module !== "undefined" && module.exports) module.exports = DaoDien;
+  g.DaoDien = DaoDien;
+})(typeof window !== "undefined" ? window : globalThis);

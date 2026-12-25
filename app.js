@@ -1,8 +1,8 @@
 import { FilesetResolver, PoseLandmarker } from "./vendor/vision_bundle.mjs";
 
 const $ = (id) => document.getElementById(id);
-const QT = window.QuyTac;
-const tt = { sang: 1, sang_so: 1, mat_goc: null, zoom: 1, zoom_so: 1, kieu: "tu_dong", bo_cuc: "lech", tieng: true, trang: "luyen", stream: null, may: null, che_do: null };
+const QT = window.QuyTac, DD = window.DaoDien;
+const tt = { che: "sua", kich: null, buoc: 0, sang: 1, sang_so: 1, mat_goc: null, zoom: 1, zoom_so: 1, kieu: "tu_dong", bo_cuc: "lech", tieng: true, trang: "luyen", stream: null, may: null, che_do: null };
 try {
   const l = JSON.parse(localStorage.getItem("tro-ly-chup") || "{}");
   if (l.kieu) tt.kieu = l.kieu; if (l.bo_cuc) tt.bo_cuc = l.bo_cuc; if (l.tieng === false) tt.tieng = false;
@@ -91,16 +91,18 @@ const MUI = {
   lui: "M9 9 4 4m0 4V4h4m7 5 5-5m-4 0h4v4M9 15l-5 5m0-4v4h4m7-5 5 5m-4 0h4v-4",
   tien: "M4 4l5 5m0-4v4H5m15-5-5 5m0-4v4h4M4 20l5-5m-4 0h4v4m11 1-5-5m4 0h-4v4",
   tot: "M5 12.5 10 17.5 19 7", cham: "M12 11.5v1",
+  mau: "M12 3.5a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2ZM7 21v-6.5l-1.5-3.2c.4-1.4 2-2.3 3.5-2.3h6c1.5 0 3.1.9 3.5 2.3L17 14.5V21",
+  tho: "M4 8.5h3l1.6-2.5h6.8L17 8.5h3v10H4zM12 11a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Z",
 };
 function ve_mui(huong) {
   $("mui-ten").innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${MUI[huong] || MUI.cham}"/></svg>`;
 }
 let tts = null, tts_hoi = false, noi_luc = 0, noi_cuoi = "";
-async function doc(chu) {
+async function doc(chu, ep) {
   if (!tt.tieng || !chu) return;
   const gio = performance.now();
-  if (chu === noi_cuoi && gio - noi_luc < 6000) return;
-  if (gio - noi_luc < 2500) return;
+  if (!ep && chu === noi_cuoi && gio - noi_luc < 6000) return;
+  if (!ep && gio - noi_luc < 2500) return;
   noi_luc = gio; noi_cuoi = chu;
   if (!tts_hoi) { tts_hoi = true; try { tts = await window.claude?.use?.("tts"); } catch { tts = null; } }
   if (tts) { try { await tts.speak(chu, { language: "vi", rate: 1.1 }); return; } catch (e) { if (e && e.code === "not_granted") tts = null; else return; } }
@@ -111,6 +113,7 @@ async function doc(chu) {
 }
 function hien(ds, m) {
   const tot = m && m.co && ds.length === 0, d = ds[0];
+  $("ai").hidden = !dd_dang(); if (dd_dang()) $("ai").textContent = "Thợ chụp · canh khung lần cuối";
   $("nhac-luyen").dataset.tt = tot ? "tot" : "sua";
   $("khung-luyen").dataset.tt = tot ? "tot" : "sua";
   $("noi").textContent = tot ? "Được rồi, bấm chụp" : d.noi;
@@ -118,6 +121,51 @@ function hien(ds, m) {
   ve_mui(tot ? "tot" : d.huong);
   doc(tot ? "Được rồi, bấm chụp" : d.noi);
 }
+
+/* ---------- đạo diễn: chỉ đạo người mẫu và thợ chụp từng bước ---------- */
+const dd_dang = () => tt.che === "dao_dien" && tt.kich != null;
+const dd_buoc = () => (dd_dang() ? DD.KIEU[tt.kich].buoc[tt.buoc] : null);
+let dd_dat_tu = 0;
+function dd_hien() {
+  const k = DD.KIEU[tt.kich], b = k.buoc[tt.buoc];
+  $("buoc").hidden = false;
+  $("buoc-so").textContent = `${k.ten} · bước ${tt.buoc + 1}/${k.buoc.length}`;
+  $("buoc-lui").disabled = tt.buoc === 0; $("buoc-toi").hidden = !!b.cuoi;
+  document.querySelectorAll("[data-kich]").forEach((x) => x.setAttribute("aria-pressed", String(+x.dataset.kich === tt.kich)));
+  ma_hien = null; dd_dat_tu = 0;
+  if (b.cuoi) { $("ai").hidden = false; $("ai").textContent = "Thợ chụp · canh khung lần cuối"; $("noi").textContent = "Giữ nguyên dáng"; $("vi-sao").textContent = "Đang kiểm tra khung hình…"; ve_mui("tho"); doc("Người mẫu giữ nguyên dáng. Thợ chụp canh khung.", true); return; }
+  const ten = b.ai === "mau" ? "Người mẫu" : "Thợ chụp";
+  $("nhac-luyen").dataset.tt = "dd"; $("khung-luyen").dataset.tt = "sua";
+  $("ai").hidden = false; $("ai").textContent = ten;
+  $("noi").textContent = b.noi;
+  $("vi-sao").textContent = (b.them ? b.them + " " : "") + (b.kiem && chay ? "Làm đúng thì app tự chuyển bước." : "Làm xong bấm Xong, tiếp.");
+  ve_mui(b.ai);
+  doc(ten + ". " + b.noi, true);
+}
+function dd_chon(i) { tt.kich = i; tt.buoc = 0; dd_hien(); }
+function dd_di(d) {
+  if (!dd_dang()) return;
+  const n = DD.KIEU[tt.kich].buoc.length;
+  tt.buoc = Math.max(0, Math.min(n - 1, tt.buoc + d)); dd_hien();
+}
+function dat_che(c) {
+  tt.che = c; ma_hien = null;
+  document.querySelectorAll("[data-che]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.che === c)));
+  $("dd").hidden = c !== "dao_dien";
+  if (c === "dao_dien" && tt.kich != null) dd_hien();
+  else {
+    $("ai").hidden = true;
+    if (c === "dao_dien") { $("nhac-luyen").dataset.tt = "dd"; $("noi").textContent = "Chọn một kiểu ảnh"; $("vi-sao").textContent = "App sẽ đọc to từng bước cho người mẫu và thợ chụp."; ve_mui("mau"); }
+  }
+}
+(function () {
+  const o = $("kieu-anh");
+  DD.KIEU.forEach((k, i) => {
+    const b = document.createElement("button"); b.dataset.kich = i; b.setAttribute("aria-pressed", "false");
+    b.append(k.ten); const s = document.createElement("span"); s.textContent = k.mo_ta; b.append(s);
+    b.addEventListener("click", () => dd_chon(i)); o.append(b);
+  });
+})();
 
 /* ---------- cảm biến nghiêng (chỉ có khi chạy ngoài Claude, trên điện thoại) ---------- */
 let nghieng = null;
@@ -193,7 +241,16 @@ function vong() {
   try { lm = tt.may.detectForVideo(ng.src, gio).landmarks[0]; } catch { return; }
   const m = QT.so_do(lm);
   if (m.co && gio - them_luc > 450) { them_luc = gio; try { them = phan_tich_anh(ng.src, ng.w, ng.h, m); } catch { them = {}; } }
-  const ds = QT.danh_gia(m, tt.kieu, tt.bo_cuc, m.co ? { ...them, nghieng: nghieng_hien(), zoom: tt.zoom } : null);
+  const b = dd_buoc();
+  if (b && !b.cuoi) {                                                  // đang chỉ đạo: chỉ kiểm tra điều kiện của bước
+    ve_lop($("ve-luyen"), m, [b], ng.cat ? ng.src : null);
+    let dat = false;
+    if (b.kiem && m.co && lm) { try { dat = b.kiem({ lm, m, them, nghieng: nghieng_hien(), ar: ng.w / ng.h }) === true; } catch { dat = false; } }
+    if (!dat) dd_dat_tu = 0; else if (!dd_dat_tu) dd_dat_tu = gio; else if (gio - dd_dat_tu > 900) dd_di(1);
+    return;
+  }
+  const kd = b ? DD.KIEU[tt.kich] : null;
+  const ds = QT.danh_gia(m, kd ? kd.kieu : tt.kieu, tt.bo_cuc, m.co ? { ...them, nghieng: nghieng_hien(), zoom: tt.zoom, cao_min: kd && kd.cao_min } : null);
   ve_lop($("ve-luyen"), m, ds, ng.cat ? ng.src : null);
   const ma = ds.length ? ds[0].ma + ds[0].noi : "tot";
   if (ma !== ma_ung) { ma_ung = ma; ung_tu = gio; }
@@ -236,6 +293,8 @@ function chup() {
     if (!b) return;
     const img = $("anh-chup"); if (img.src.startsWith("blob:")) URL.revokeObjectURL(img.src);
     img.src = URL.createObjectURL(b); $("kq-luyen").hidden = false;
+    if (dd_dang() && DD.KIEU[tt.kich].sau) { $("goi-y-sau").textContent = "Tấm tiếp theo: " + DD.KIEU[tt.kich].sau; doc("Đã chụp. " + DD.KIEU[tt.kich].sau, true); }
+    else $("goi-y-sau").textContent = "";
     $("kq-luyen").scrollIntoView({ behavior: "smooth", block: "nearest" });
   }, "image/jpeg", 0.92);
 }
@@ -278,6 +337,9 @@ document.querySelectorAll("[data-kieu]").forEach((b) => b.addEventListener("clic
 document.querySelectorAll("[data-bc]").forEach((b) => b.addEventListener("click", () => { tt.bo_cuc = b.dataset.bc; ma_hien = null; luu(); ve_nut(); }));
 $("nut-tieng").addEventListener("click", () => { tt.tieng = !tt.tieng; if (!tt.tieng) { try { tts?.stop(); speechSynthesis.cancel(); } catch {} } luu(); ve_nut(); });
 document.querySelectorAll("[data-zoom]").forEach((b) => b.addEventListener("click", () => dat_zoom(+b.dataset.zoom)));
+document.querySelectorAll("[data-che]").forEach((b) => b.addEventListener("click", () => dat_che(b.dataset.che)));
+$("buoc-lui").addEventListener("click", () => dd_di(-1));
+$("buoc-toi").addEventListener("click", () => dd_di(1));
 $("sang").addEventListener("input", (e) => dat_sang(+e.target.value));
 $("nut-sang-mat").addEventListener("click", sang_theo_mat);
 $("nut-bat").addEventListener("click", bat_camera);

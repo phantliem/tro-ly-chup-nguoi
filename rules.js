@@ -61,7 +61,7 @@
       else if (cat_chan) n("cat_chan", "Lùi ra", "Chưa thấy hết chân.", "lui");
       else if (cat_dau && m.chan_y < 0.85) n("cat_dau", "Ngửa máy lên một chút", "Đang cắt đầu, phía dưới chân còn thừa.", "len");
       else if (cat_dau) n("cat_dau", "Lùi ra", "Đang cắt đầu.", "lui");
-      else if (m.cao < 0.45) n("nho", gan, "Người quá nhỏ trong khung.", "tien");
+      else if (m.cao < (them_.cao_min || 0.45)) n("nho", gan, "Người quá nhỏ trong khung.", "tien");
       else if (m.cao > 0.9) n("to", "Lùi ra một bước", "Người sát mép khung, cần chừa khoảng trống trên đầu và dưới chân.", "lui");
       else if (m.chan_y < 0.72) n("san", "Ngửa máy lên, cho chân gần mép dưới", "Sàn phía trước chiếm nhiều khung, người trông lùn.", "len");
     } else {
