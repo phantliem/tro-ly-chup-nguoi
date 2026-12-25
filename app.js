@@ -142,7 +142,27 @@ function dd_hien() {
   ve_mui(b.ai);
   doc(ten + ". " + b.noi, true);
 }
-function dd_chon(i) { tt.kich = i; tt.buoc = 0; dd_hien(); }
+function dd_chon(i) { tt.kich = i; tt.buoc = 0; dd_goi_y(null); dd_hien(); }
+let nd_ma = null, nd_ung = null, nd_tu = 0;
+function dd_goi_y(nd) {                                                 // đánh dấu và xếp các kiểu hợp lên đầu
+  document.querySelectorAll("[data-kich]").forEach((x) => {
+    const vt = nd ? nd.goi_y.indexOf(+x.dataset.kich) : -1;
+    x.classList.toggle("goi-y", vt >= 0); x.style.order = vt >= 0 ? vt : "";
+  });
+}
+function dd_nhan_dang(c, gio) {                                         // chưa chọn kiểu: tự nhận ra tình huống rồi gợi ý
+  const nd = DD.nhan_dang(c), ma = nd ? nd.ma : "khong";
+  if (ma !== nd_ung) { nd_ung = ma; nd_tu = gio; return; }
+  if (ma === nd_ma || gio - nd_tu < 1200) return;
+  nd_ma = ma; $("nhac-luyen").dataset.tt = "dd"; $("khung-luyen").dataset.tt = "sua"; $("ai").hidden = false; dd_goi_y(nd);
+  if (!nd) { $("ai").textContent = "Đang nhận dạng"; $("noi").textContent = "Hướng máy vào người mẫu"; $("vi-sao").textContent = "App sẽ tự nhận ra kiểu khung hình và gợi ý cách chụp."; ve_mui("tho"); return; }
+  const ten = nd.goi_y.map((i) => DD.KIEU[i].ten);
+  $("ai").textContent = "Nhận ra: " + nd.ten;
+  $("noi").textContent = "Hợp kiểu: " + ten.join(", ");
+  $("vi-sao").textContent = "Bấm một kiểu được đánh dấu bên dưới, app sẽ chỉ đạo người mẫu và thợ chụp từng bước.";
+  ve_mui("mau"); doc("Nhận ra " + nd.ten + ". Hợp kiểu " + ten.join(", hoặc ") + ". Chọn một kiểu.", true);
+}
+function dd_moi() { tt.kich = null; tt.buoc = 0; nd_ma = null; nd_ung = null; $("buoc").hidden = true; document.querySelectorAll("[data-kich]").forEach((x) => x.setAttribute("aria-pressed", "false")); dat_che("dao_dien"); }
 function dd_di(d) {
   if (!dd_dang()) return;
   const n = DD.KIEU[tt.kich].buoc.length;
@@ -155,7 +175,8 @@ function dat_che(c) {
   if (c === "dao_dien" && tt.kich != null) dd_hien();
   else {
     $("ai").hidden = true;
-    if (c === "dao_dien") { $("nhac-luyen").dataset.tt = "dd"; $("noi").textContent = "Chọn một kiểu ảnh"; $("vi-sao").textContent = "App sẽ đọc to từng bước cho người mẫu và thợ chụp."; ve_mui("mau"); }
+    if (c === "dao_dien") { nd_ma = null; nd_ung = null; $("nhac-luyen").dataset.tt = "dd"; $("noi").textContent = chay ? "Hướng máy vào người mẫu" : "Bật camera rồi hướng máy vào người mẫu"; $("vi-sao").textContent = "App tự nhận ra kiểu khung hình và gợi ý cách chụp. Cũng có thể tự chọn một kiểu bên dưới."; ve_mui("mau"); }
+    else dd_goi_y(null);
   }
 }
 (function () {
@@ -242,6 +263,10 @@ function vong() {
   const m = QT.so_do(lm);
   if (m.co && gio - them_luc > 450) { them_luc = gio; try { them = phan_tich_anh(ng.src, ng.w, ng.h, m); } catch { them = {}; } }
   const b = dd_buoc();
+  if (tt.che === "dao_dien" && tt.kich == null) {
+    ve_lop($("ve-luyen"), m, [], ng.cat ? ng.src : null);
+    dd_nhan_dang({ lm, m, them, nghieng: nghieng_hien(), ar: ng.w / ng.h }, gio); return;
+  }
   if (b && !b.cuoi) {                                                  // đang chỉ đạo: chỉ kiểm tra điều kiện của bước
     ve_lop($("ve-luyen"), m, [b], ng.cat ? ng.src : null);
     let dat = false;
@@ -338,6 +363,7 @@ document.querySelectorAll("[data-bc]").forEach((b) => b.addEventListener("click"
 $("nut-tieng").addEventListener("click", () => { tt.tieng = !tt.tieng; if (!tt.tieng) { try { tts?.stop(); speechSynthesis.cancel(); } catch {} } luu(); ve_nut(); });
 document.querySelectorAll("[data-zoom]").forEach((b) => b.addEventListener("click", () => dat_zoom(+b.dataset.zoom)));
 document.querySelectorAll("[data-che]").forEach((b) => b.addEventListener("click", () => dat_che(b.dataset.che)));
+$("buoc-moi").addEventListener("click", dd_moi);
 $("buoc-lui").addEventListener("click", () => dd_di(-1));
 $("buoc-toi").addEventListener("click", () => dd_di(1));
 $("sang").addEventListener("input", (e) => dat_sang(+e.target.value));

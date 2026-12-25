@@ -84,7 +84,17 @@
         { cuoi: true },
       ], sau: "Trong ứng dụng Camera của máy, giữ nút chụp để chụp liên tiếp rồi chọn tấm chân bước dài nhất." },
   ];
-  const DaoDien = { KIEU, K };
+  // Nhận dạng tình huống trong khung hình -> các kiểu ảnh hợp (chỉ số trong KIEU, kiểu hợp nhất đứng đầu)
+  function nhan_dang(c) {
+    const m = c.m;
+    if (!m.co) return null;
+    if (K.ngoi(c)) return { ma: "ngoi", ten: "người đang ngồi", goi_y: [3, 2] };
+    if (m.thay_chan && K.buoc_dai(c)) return { ma: "buoc", ten: "người đang bước đi, thấy cả người", goi_y: [4, 0] };
+    if (m.thay_chan || m.thay_goi) return { ma: "dung", ten: "người đang đứng, thấy gần hết người", goi_y: [0, 4, 1] };
+    if (m.thay_hong && m.k < 0.2) return { ma: "nua", ten: "khung nửa người", goi_y: [1, 2, 0] };
+    return { ma: "can", ten: "khung cận mặt", goi_y: [2, 1] };
+  }
+  const DaoDien = { KIEU, K, nhan_dang };
   if (typeof module !== "undefined" && module.exports) module.exports = DaoDien;
   g.DaoDien = DaoDien;
 })(typeof window !== "undefined" ? window : globalThis);
