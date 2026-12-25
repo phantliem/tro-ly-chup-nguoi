@@ -2,7 +2,7 @@ import { FilesetResolver, PoseLandmarker } from "./vendor/vision_bundle.mjs";
 
 const $ = (id) => document.getElementById(id);
 const QT = window.QuyTac;
-const tt = { zoom: 1, zoom_so: 1, kieu: "tu_dong", bo_cuc: "lech", tieng: true, trang: "luyen", stream: null, may: null, che_do: null };
+const tt = { sang: 1, sang_so: 1, mat_goc: null, zoom: 1, zoom_so: 1, kieu: "tu_dong", bo_cuc: "lech", tieng: true, trang: "luyen", stream: null, may: null, che_do: null };
 try {
   const l = JSON.parse(localStorage.getItem("tro-ly-chup") || "{}");
   if (l.kieu) tt.kieu = l.kieu; if (l.bo_cuc) tt.bo_cuc = l.bo_cuc; if (l.tieng === false) tt.tieng = false;
@@ -57,7 +57,9 @@ function phan_tich_anh(nguon, w, h, m) {
       vat = lech_chuan < 14 && lech > 32;
     }
   }
-  return { anh_sang: mat == null ? null : { mat, nen }, vat_tren_dau: vat };
+  if (mat != null) tt.mat_goc = mat;                                   // độ sáng mặt trước khi chỉnh bằng thanh Sáng
+  const hs = (v) => Math.min(255, v * tt.sang_so);
+  return { anh_sang: mat == null ? null : { mat: hs(mat), nen: hs(nen) }, vat_tren_dau: vat };
 }
 
 /* ---------- vẽ lưới, vùng đích, vị trí người ---------- */
@@ -149,6 +151,34 @@ async function dat_zoom(z) {
   } catch {}
 }
 
+/* ---------- sáng tối: bù sáng của camera nếu máy cho phép, không thì làm sáng hình bằng phần mềm ---------- */
+async function dat_sang(v) {                                           // v: -2..2, mỗi đơn vị gấp đôi / giảm nửa độ sáng
+  $("sang").value = v;
+  tt.sang = Math.pow(2, v / 1.5); tt.sang_so = tt.sang; ma_hien = null; them_luc = 0;
+  const tr = tt.stream?.getVideoTracks()[0];
+  try {
+    const kn = tr?.getCapabilities?.().exposureCompensation;
+    if (kn && kn.max > kn.min) {
+      const ev = Math.max(kn.min, Math.min(kn.max, v));
+      await tr.applyConstraints({ advanced: [{ exposureMode: "continuous", exposureCompensation: ev }] });
+      tt.sang_so = 1;
+    }
+  } catch {}
+  const loc = tt.sang_so === 1 ? "" : `brightness(${tt.sang_so.toFixed(2)})`;
+  video.style.filter = loc; $("ve-luyen").style.filter = loc;
+}
+function sang_theo_mat() {
+  if (tt.mat_goc == null) return;
+  const hs = Math.max(0.4, Math.min(2.5, 140 / Math.max(tt.mat_goc, 1)));
+  dat_sang(Math.max(-2, Math.min(2, Math.round(Math.log2(hs) * 1.5 * 4) / 4)));
+}
+function lam_sang(cv) {                                                // áp độ sáng phần mềm vào ảnh chụp thử
+  if (tt.sang_so === 1) return;
+  const c = cv.getContext("2d"), d = c.getImageData(0, 0, cv.width, cv.height), a = d.data, k = tt.sang_so;
+  for (let i = 0; i < a.length; i += 4) { a[i] = Math.min(255, a[i] * k); a[i + 1] = Math.min(255, a[i + 1] * k); a[i + 2] = Math.min(255, a[i + 2] * k); }
+  c.putImageData(d, 0, 0);
+}
+
 /* ---------- camera ---------- */
 const video = $("video");
 let ma_hien = null, ma_ung = null, ung_tu = 0, lan_cuoi = 0, them_luc = 0, them = {}, chay = false;
@@ -201,6 +231,7 @@ function chup() {
   const ng = nguon();
   const cv = document.createElement("canvas"); cv.width = ng.w; cv.height = ng.h;
   cv.getContext("2d").drawImage(ng.src, 0, 0);
+  lam_sang(cv);
   cv.toBlob((b) => {
     if (!b) return;
     const img = $("anh-chup"); if (img.src.startsWith("blob:")) URL.revokeObjectURL(img.src);
@@ -247,6 +278,8 @@ document.querySelectorAll("[data-kieu]").forEach((b) => b.addEventListener("clic
 document.querySelectorAll("[data-bc]").forEach((b) => b.addEventListener("click", () => { tt.bo_cuc = b.dataset.bc; ma_hien = null; luu(); ve_nut(); }));
 $("nut-tieng").addEventListener("click", () => { tt.tieng = !tt.tieng; if (!tt.tieng) { try { tts?.stop(); speechSynthesis.cancel(); } catch {} } luu(); ve_nut(); });
 document.querySelectorAll("[data-zoom]").forEach((b) => b.addEventListener("click", () => dat_zoom(+b.dataset.zoom)));
+$("sang").addEventListener("input", (e) => dat_sang(+e.target.value));
+$("nut-sang-mat").addEventListener("click", sang_theo_mat);
 $("nut-bat").addEventListener("click", bat_camera);
 $("nut-chup").addEventListener("click", chup);
 $("tep").addEventListener("change", (e) => { const f = e.target.files[0]; if (f) cham(f); e.target.value = ""; });

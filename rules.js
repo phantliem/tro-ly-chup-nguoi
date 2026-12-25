@@ -88,7 +88,9 @@
     }
     const s = them_.anh_sang;
     if (s && s.nen > 90 && s.mat < s.nen * 0.55)
-      n("nguoc_sang", "Ngược sáng, đổi hướng đứng", "Mặt tối hơn nền nhiều. Đi vòng để nguồn sáng ở sau lưng người chụp.", null);
+      n("nguoc_sang", "Ngược sáng, đổi hướng đứng", "Mặt tối hơn nền nhiều. Đi vòng để nguồn sáng ở sau lưng người chụp, hoặc bấm Sáng theo mặt.", null);
+    else if (s && s.mat < 70) n("mat_toi", "Mặt bị tối, kéo thanh Sáng lên", "Hoặc bấm Sáng theo mặt, hoặc ra chỗ sáng hơn.", null);
+    else if (s && s.mat > 228) n("mat_choi", "Mặt bị chói, kéo thanh Sáng xuống", "Vùng mặt quá sáng sẽ mất chi tiết.", null);
     if (them_.vat_tren_dau)
       n("vat_tren_dau", "Bước ngang một bước", "Có vật cao nằm ngay trên đầu người mẫu.", null);
     return kq;
