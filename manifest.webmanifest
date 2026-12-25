@@ -1,0 +1,22 @@
+{
+ "name": "Trợ lý chụp người",
+ "short_name": "Trợ lý chụp",
+ "start_url": "./",
+ "scope": "./",
+ "display": "standalone",
+ "background_color": "#101413",
+ "theme_color": "#101413",
+ "lang": "vi",
+ "icons": [
+  {
+   "src": "icon-180.png",
+   "sizes": "180x180",
+   "type": "image/png"
+  },
+  {
+   "src": "icon-512.png",
+   "sizes": "512x512",
+   "type": "image/png"
+  }
+ ]
+}

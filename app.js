@@ -1,0 +1,236 @@
+import { FilesetResolver, PoseLandmarker } from "./vendor/vision_bundle.mjs";
+
+const $ = (id) => document.getElementById(id);
+const QT = window.QuyTac;
+const tt = { kieu: "tu_dong", bo_cuc: "lech", tieng: true, trang: "luyen", stream: null, may: null, che_do: null };
+try {
+  const l = JSON.parse(localStorage.getItem("tro-ly-chup") || "{}");
+  if (l.kieu) tt.kieu = l.kieu; if (l.bo_cuc) tt.bo_cuc = l.bo_cuc; if (l.tieng === false) tt.tieng = false;
+} catch {}
+const luu = () => { try { localStorage.setItem("tro-ly-chup", JSON.stringify({ kieu: tt.kieu, bo_cuc: tt.bo_cuc, tieng: tt.tieng })); } catch {} };
+
+/* ---------- nhận diện ---------- */
+async function tao_may() {
+  if (tt.may) return tt.may;
+  const bo = await FilesetResolver.forVisionTasks("vendor/wasm");
+  const tao = (delegate) => PoseLandmarker.createFromOptions(bo, {
+    baseOptions: { modelAssetPath: "vendor/pose_lite.bin", delegate }, runningMode: "VIDEO", numPoses: 1,
+  });
+  try { tt.may = await tao("GPU"); } catch { tt.may = await tao("CPU"); }
+  tt.che_do = "VIDEO";
+  return tt.may;
+}
+async function che_do(m) { if (tt.che_do !== m) { await tt.may.setOptions({ runningMode: m }); tt.che_do = m; } }
+
+/* ---------- phân tích độ sáng và vật trên đầu ---------- */
+const nho = document.createElement("canvas");
+const nho_ctx = nho.getContext("2d", { willReadFrequently: true });
+function phan_tich_anh(nguon, w, h, m) {
+  const W = 120, H = Math.max(40, Math.round(W * h / w));
+  nho.width = W; nho.height = H;
+  nho_ctx.drawImage(nguon, 0, 0, W, H);
+  const d = nho_ctx.getImageData(0, 0, W, H).data;
+  const sang = (x, y) => { const i = (y * W + x) * 4; return 0.299 * d[i] + 0.587 * d[i + 1] + 0.114 * d[i + 2]; };
+  const tb = (x0, y0, x1, y1) => {
+    x0 = Math.max(0, Math.floor(x0)); y0 = Math.max(0, Math.floor(y0)); x1 = Math.min(W, Math.ceil(x1)); y1 = Math.min(H, Math.ceil(y1));
+    let s = 0, n = 0;
+    for (let y = y0; y < y1; y++) for (let x = x0; x < x1; x++) { s += sang(x, y); n++; }
+    return n ? s / n : null;
+  };
+  const kx = m.k * h / w;                                             // k đổi sang đơn vị chiều ngang
+  const nen = tb(0, 0, W, H);
+  const mat = tb((m.mui_x - kx * 0.25) * W, (m.mui_y - m.k * 0.25) * H, (m.mui_x + kx * 0.25) * W, (m.mui_y + m.k * 0.2) * H);
+  // vật cao trên đầu: cột sáng/tối khác hẳn nền đều (trời) ngay phía trên đầu
+  let vat = false;
+  const y1 = (m.dau_tren - 0.02) * H, y0 = Math.max(0, (m.dau_tren - 0.24) * H);
+  if (y1 - y0 >= 0.06 * H) {
+    const cot = (x) => tb(x, y0, x + 1, y1);
+    const giua = [], ngoai = [];
+    for (let x = Math.floor((m.mui_x - kx * 1.3) * W); x <= (m.mui_x + kx * 1.3) * W; x++) {
+      if (x < 0 || x >= W) continue;
+      (Math.abs(x / W - m.mui_x) <= kx * 0.32 ? giua : ngoai).push(cot(x));
+    }
+    if (giua.length >= 2 && ngoai.length >= 6) {
+      const s = [...ngoai].sort((a, b) => a - b), tv = s[s.length >> 1];
+      const lech_chuan = Math.sqrt(ngoai.reduce((t, v) => t + (v - tv) ** 2, 0) / ngoai.length);
+      const lech = Math.max(...giua.map((v) => Math.abs(v - tv)));
+      vat = lech_chuan < 14 && lech > 32;
+    }
+  }
+  return { anh_sang: mat == null ? null : { mat, nen }, vat_tren_dau: vat };
+}
+
+/* ---------- vẽ lưới, vùng đích, vị trí người ---------- */
+function ve_lop(cv, m, ds, nen) {
+  const dpr = Math.min(2, window.devicePixelRatio || 1), W = cv.clientWidth, H = cv.clientHeight;
+  if (cv.width !== Math.round(W * dpr)) { cv.width = Math.round(W * dpr); cv.height = Math.round(H * dpr); }
+  const c = cv.getContext("2d");
+  c.setTransform(dpr, 0, 0, dpr, 0, 0);
+  c.clearRect(0, 0, W, H);
+  if (nen) c.drawImage(nen, 0, 0, W, H);
+  c.strokeStyle = "rgba(255,255,255,.45)"; c.lineWidth = 1;
+  for (const t of [1 / 3, 2 / 3]) { c.beginPath(); c.moveTo(t * W, 0); c.lineTo(t * W, H); c.moveTo(0, t * H); c.lineTo(W, t * H); c.stroke(); }
+  if (!m || !m.co) return;
+  const tot = ds.length === 0, mau = tot ? "#3ddc97" : "#ffd23f";
+  const dich = QT.dich_x(m, tt.bo_cuc);
+  c.fillStyle = tot ? "rgba(61,220,151,.16)" : "rgba(255,210,63,.16)";
+  c.fillRect((dich - 0.08) * W, 0, 0.16 * W, H);
+  c.setLineDash([8, 6]); c.strokeStyle = mau; c.lineWidth = 2;
+  c.beginPath(); c.moveTo(dich * W, 0); c.lineTo(dich * W, H); c.stroke(); c.setLineDash([]);
+  // người: trục giữa thân, đỉnh đầu, chân
+  const x = m.x_giua * W, yt = Math.max(0, m.dau_tren) * H, yb = (m.thay_chan ? m.chan_y : Math.min(1, m.thay_hong ? m.hong_y : m.vai_y)) * H;
+  c.strokeStyle = tot ? "#3ddc97" : "#ff7a59"; c.lineWidth = 3;
+  c.beginPath(); c.moveTo(x, yt); c.lineTo(x, yb); c.moveTo(x - 16, yt); c.lineTo(x + 16, yt); c.moveTo(x - 16, yb); c.lineTo(x + 16, yb); c.stroke();
+}
+
+/* ---------- lời nhắc ---------- */
+const MUI = {
+  trai: "M20 12H5m6-6-6 6 6 6", phai: "M4 12h15m-6-6 6 6-6 6", len: "M12 20V5m-6 6 6-6 6 6", xuong: "M12 4v15m-6-6 6 6 6-6",
+  lui: "M9 9 4 4m0 4V4h4m7 5 5-5m-4 0h4v4M9 15l-5 5m0-4v4h4m7-5 5 5m-4 0h4v-4",
+  tien: "M4 4l5 5m0-4v4H5m15-5-5 5m0-4v4h4M4 20l5-5m-4 0h4v4m11 1-5-5m4 0h-4v4",
+  tot: "M5 12.5 10 17.5 19 7", cham: "M12 11.5v1",
+};
+function ve_mui(huong) {
+  $("mui-ten").innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round" stroke-linejoin="round"><path d="${MUI[huong] || MUI.cham}"/></svg>`;
+}
+let tts = null, tts_hoi = false, noi_luc = 0, noi_cuoi = "";
+async function doc(chu) {
+  if (!tt.tieng || !chu) return;
+  const gio = performance.now();
+  if (chu === noi_cuoi && gio - noi_luc < 6000) return;
+  if (gio - noi_luc < 2500) return;
+  noi_luc = gio; noi_cuoi = chu;
+  if (!tts_hoi) { tts_hoi = true; try { tts = await window.claude?.use?.("tts"); } catch { tts = null; } }
+  if (tts) { try { await tts.speak(chu, { language: "vi", rate: 1.1 }); return; } catch (e) { if (e && e.code === "not_granted") tts = null; else return; } }
+  try {
+    const u = new SpeechSynthesisUtterance(chu); u.lang = "vi-VN"; u.rate = 1.05;
+    speechSynthesis.cancel(); speechSynthesis.speak(u);
+  } catch {}
+}
+function hien(ds, m) {
+  const tot = m && m.co && ds.length === 0, d = ds[0];
+  $("nhac-luyen").dataset.tt = tot ? "tot" : "sua";
+  $("khung-luyen").dataset.tt = tot ? "tot" : "sua";
+  $("noi").textContent = tot ? "Được rồi, bấm chụp" : d.noi;
+  $("vi-sao").textContent = tot ? "Bố cục ổn. Giữ nguyên vị trí." : d.vi_sao + (ds.length > 1 ? " Sau đó: " + ds[1].noi.toLowerCase() + "." : "");
+  ve_mui(tot ? "tot" : d.huong);
+  doc(tot ? "Được rồi, bấm chụp" : d.noi);
+}
+
+/* ---------- cảm biến nghiêng (chỉ có khi chạy ngoài Claude, trên điện thoại) ---------- */
+let nghieng = null;
+function bat_cam_bien() {
+  const nghe = () => addEventListener("deviceorientation", (e) => { if (e.beta != null && e.gamma != null) nghieng = { beta: e.beta, gamma: e.gamma, luc: performance.now() }; });
+  try {
+    if (typeof DeviceOrientationEvent === "undefined") return;
+    if (DeviceOrientationEvent.requestPermission) DeviceOrientationEvent.requestPermission().then((r) => { if (r === "granted") nghe(); }).catch(() => {});
+    else nghe();
+  } catch {}
+}
+const nghieng_hien = () => (nghieng && performance.now() - nghieng.luc < 1500 && innerHeight >= innerWidth ? nghieng : null);
+
+/* ---------- camera ---------- */
+const video = $("video");
+let ma_hien = null, ma_ung = null, ung_tu = 0, lan_cuoi = 0, them_luc = 0, them = {}, chay = false;
+function vong() {
+  if (!chay) return;
+  requestAnimationFrame(vong);
+  const gio = performance.now();
+  if (tt.trang !== "luyen" || gio - lan_cuoi < 110 || video.readyState < 2 || !video.videoWidth) return;
+  lan_cuoi = gio;
+  let lm = null;
+  try { lm = tt.may.detectForVideo(video, gio).landmarks[0]; } catch { return; }
+  const m = QT.so_do(lm);
+  if (m.co && gio - them_luc > 450) { them_luc = gio; try { them = phan_tich_anh(video, video.videoWidth, video.videoHeight, m); } catch { them = {}; } }
+  const ds = QT.danh_gia(m, tt.kieu, tt.bo_cuc, m.co ? { ...them, nghieng: nghieng_hien() } : null);
+  ve_lop($("ve-luyen"), m, ds, null);
+  const ma = ds.length ? ds[0].ma + ds[0].noi : "tot";
+  if (ma !== ma_ung) { ma_ung = ma; ung_tu = gio; }
+  if (ma !== ma_hien && gio - ung_tu > 450) { ma_hien = ma; hien(ds, m); }
+}
+async function bat_camera() {
+  const nut = $("nut-bat"), chu = $("cho-chu");
+  bat_cam_bien();
+  nut.disabled = true; chu.textContent = "Đang mở camera và nạp bộ nhận diện (lần đầu mất vài giây)…";
+  try {
+    if (!navigator.mediaDevices?.getUserMedia) throw Object.assign(new Error(), { name: "NotAllowedError" });
+    tt.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 960 } }, audio: false });
+  } catch (e) {
+    nut.disabled = false;
+    chu.textContent = e.name === "NotFoundError" ? "Không tìm thấy camera trên thiết bị này. Hãy dùng trang Chấm ảnh."
+      : "Camera không dùng được. Hãy cho phép trang dùng camera (trên iPhone: Cài đặt > Safari > Camera), hoặc dùng trang Chấm ảnh (ở đó chụp bằng camera của máy).";
+    return;
+  }
+  video.srcObject = tt.stream;
+  try { await video.play(); } catch {}
+  try { await tao_may(); await che_do("VIDEO"); } catch (e) {
+    chu.textContent = "Không nạp được bộ nhận diện dáng người. Tải lại trang rồi thử lại."; nut.disabled = false; tat_camera(); return;
+  }
+  const dat = () => { if (video.videoWidth) $("khung-luyen").style.setProperty("--ti-le", video.videoWidth / video.videoHeight); };
+  dat(); video.addEventListener("loadedmetadata", dat); video.addEventListener("resize", dat);
+  $("cho-luyen").hidden = true; $("nut-chup").disabled = false;
+  $("noi").textContent = "Hướng máy vào người cần chụp"; $("vi-sao").textContent = "Camera đang chạy.";
+  chay = true; ma_hien = null; vong();
+}
+function tat_camera() { chay = false; tt.stream?.getTracks().forEach((t) => t.stop()); tt.stream = null; }
+addEventListener("pagehide", tat_camera);
+
+function chup() {
+  if (!video.videoWidth) return;
+  const cv = document.createElement("canvas"); cv.width = video.videoWidth; cv.height = video.videoHeight;
+  cv.getContext("2d").drawImage(video, 0, 0);
+  cv.toBlob((b) => {
+    if (!b) return;
+    const img = $("anh-chup"); if (img.src.startsWith("blob:")) URL.revokeObjectURL(img.src);
+    img.src = URL.createObjectURL(b); $("kq-luyen").hidden = false;
+    $("kq-luyen").scrollIntoView({ behavior: "smooth", block: "nearest" });
+  }, "image/jpeg", 0.92);
+}
+
+/* ---------- chấm ảnh ---------- */
+async function cham(tep) {
+  const ds_el = $("nhan-xet"); ds_el.textContent = "";
+  const bao = (lop, dam, nhat) => { const li = document.createElement("li"); if (lop) li.className = lop; const b = document.createElement("b"); b.textContent = dam; const s = document.createElement("span"); s.textContent = nhat; li.append(b, s); ds_el.append(li); };
+  bao("tot", "Đang xem ảnh…", "Lần đầu cần nạp bộ nhận diện, mất vài giây.");
+  let anh;
+  try {
+    const url = URL.createObjectURL(tep); anh = new Image(); anh.src = url; await anh.decode(); URL.revokeObjectURL(url);
+  } catch { ds_el.textContent = ""; bao("", "Không đọc được ảnh này", "Hãy chọn ảnh JPEG hoặc PNG. Ảnh HEIC của iPhone thường tự đổi khi chọn từ Thư viện ảnh."); return; }
+  const ti = Math.min(1, 1400 / Math.max(anh.naturalWidth, anh.naturalHeight));
+  const cv = document.createElement("canvas"); cv.width = Math.round(anh.naturalWidth * ti); cv.height = Math.round(anh.naturalHeight * ti);
+  cv.getContext("2d").drawImage(anh, 0, 0, cv.width, cv.height);
+  let m;
+  try { await tao_may(); await che_do("IMAGE"); m = QT.so_do(tt.may.detect(cv).landmarks[0]); }
+  catch { ds_el.textContent = ""; bao("", "Không nạp được bộ nhận diện", "Tải lại trang rồi thử lại."); return; }
+  finally { if (tt.may && chay) try { await che_do("VIDEO"); } catch {} }
+  const them_a = m.co ? phan_tich_anh(cv, cv.width, cv.height, m) : null;
+  const ds = QT.danh_gia(m, tt.kieu, tt.bo_cuc, them_a);
+  $("khung-cham").style.setProperty("--ti-le", cv.width / cv.height);
+  $("cho-cham").hidden = true; $("nut-anh-khac").hidden = false;
+  requestAnimationFrame(() => ve_lop($("ve-cham"), m, ds, cv));
+  ds_el.textContent = "";
+  if (m.co && !ds.length) bao("tot", "Bố cục ổn", "Vị trí người, kích thước và ánh sáng đều đạt theo kiểu chụp đang chọn.");
+  for (const d of ds) bao("", d.noi, d.vi_sao);
+  $("cham-kieu").textContent = `Chấm theo kiểu ${{ toan_than: "toàn thân", nua_nguoi: "nửa người" }[tt.kieu === "tu_dong" && m.co ? QT.kieu_tu_dong(m) : tt.kieu] || "tự động"}, bố cục ${tt.bo_cuc === "lech" ? "lệch 1/3" : "giữa"}. Đổi ở trang Luyện chụp.`;
+}
+
+/* ---------- điều khiển ---------- */
+function ve_nut() {
+  document.querySelectorAll("[data-kieu]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.kieu === tt.kieu)));
+  document.querySelectorAll("[data-bc]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.bc === tt.bo_cuc)));
+  $("nut-tieng").setAttribute("aria-pressed", String(tt.tieng));
+  $("nut-tieng").textContent = "Đọc lời nhắc: " + (tt.tieng ? "bật" : "tắt");
+}
+document.querySelectorAll("[data-kieu]").forEach((b) => b.addEventListener("click", () => { tt.kieu = b.dataset.kieu; ma_hien = null; luu(); ve_nut(); }));
+document.querySelectorAll("[data-bc]").forEach((b) => b.addEventListener("click", () => { tt.bo_cuc = b.dataset.bc; ma_hien = null; luu(); ve_nut(); }));
+$("nut-tieng").addEventListener("click", () => { tt.tieng = !tt.tieng; if (!tt.tieng) { try { tts?.stop(); speechSynthesis.cancel(); } catch {} } luu(); ve_nut(); });
+$("nut-bat").addEventListener("click", bat_camera);
+$("nut-chup").addEventListener("click", chup);
+$("tep").addEventListener("change", (e) => { const f = e.target.files[0]; if (f) cham(f); e.target.value = ""; });
+document.querySelectorAll(".tab button").forEach((b) => b.addEventListener("click", () => {
+  tt.trang = b.dataset.trang;
+  document.querySelectorAll(".tab button").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
+  for (const t of ["luyen", "cham", "the"]) $("trang-" + t).hidden = t !== tt.trang;
+}));
+ve_nut(); ve_mui(null);
+window.__tro_ly = { tt, cham };                                       // để kiểm thử

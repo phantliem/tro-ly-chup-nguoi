@@ -1,0 +1,106 @@
+<!DOCTYPE html>
+<html lang="vi">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<meta name="theme-color" content="#101413">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="Trợ lý chụp">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<title>Trợ lý chụp người</title>
+<meta name="claude:search" content="Công cụ luyện chụp ảnh người bằng điện thoại. Bật camera, trang nhận diện dáng người và nhắc bằng chữ, mũi tên và giọng nói: lùi ra, lại gần, đưa máy sang trái hoặc phải, ngửa hay chúc máy. Có chế độ chấm ảnh đã chụp và các thẻ nhắc bố cục. Giao diện tối giống ứng dụng camera với lưới 3×3. Còn gọi là camera coach, hướng dẫn bố cục chân dung.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header class="dau">
+  <h1>Trợ lý chụp người</h1>
+  <nav class="tab" role="tablist">
+    <button role="tab" id="tab-luyen" aria-selected="true" data-trang="luyen">Luyện chụp</button>
+    <button role="tab" id="tab-cham" aria-selected="false" data-trang="cham">Chấm ảnh</button>
+    <button role="tab" id="tab-the" aria-selected="false" data-trang="the">Thẻ nhắc</button>
+  </nav>
+</header>
+
+<main>
+  <section id="trang-luyen" class="trang">
+    <div class="khung" id="khung-luyen">
+      <video id="video" playsinline muted autoplay></video>
+      <canvas id="ve-luyen"></canvas>
+      <div class="cho" id="cho-luyen">
+        <p id="cho-chu">Bật camera rồi hướng vào người cần chụp. Trang sẽ nhắc bạn lùi, tiến, sang trái, sang phải.</p>
+        <button class="chinh" id="nut-bat">Bật camera</button>
+      </div>
+    </div>
+    <div class="nhac" id="nhac-luyen" data-tt="cho" aria-live="polite">
+      <div class="mui-ten" id="mui-ten" aria-hidden="true"></div>
+      <div>
+        <p class="noi" id="noi">Chưa bật camera</p>
+        <p class="vi-sao" id="vi-sao">Ảnh không gửi đi đâu, mọi xử lý nằm trên máy của bạn.</p>
+      </div>
+    </div>
+    <div class="dieu-khien">
+      <div class="nhom" role="group" aria-label="Kiểu chụp">
+        <button id="kieu-tu" data-kieu="tu_dong" aria-pressed="true">Tự động</button>
+        <button id="kieu-toan" data-kieu="toan_than" aria-pressed="false">Toàn thân</button>
+        <button id="kieu-nua" data-kieu="nua_nguoi" aria-pressed="false">Nửa người</button>
+      </div>
+      <div class="nhom" role="group" aria-label="Bố cục">
+        <button id="bc-lech" data-bc="lech" aria-pressed="true">Lệch 1/3</button>
+        <button id="bc-giua" data-bc="giua" aria-pressed="false">Giữa</button>
+      </div>
+      <button id="nut-tieng" class="phu" aria-pressed="true">Đọc lời nhắc: bật</button>
+      <button id="nut-chup" class="chinh" disabled>Chụp thử</button>
+    </div>
+    <div class="ket-qua" id="kq-luyen" hidden>
+      <img id="anh-chup" alt="Ảnh vừa chụp thử">
+      <p class="ghi">Nhấn giữ vào ảnh để lưu. Muốn ảnh nét nhất, giữ nguyên vị trí rồi chuyển sang ứng dụng Camera của máy để chụp.</p>
+    </div>
+  </section>
+
+  <section id="trang-cham" class="trang" hidden>
+    <div class="khung" id="khung-cham">
+      <canvas id="ve-cham"></canvas>
+      <div class="cho" id="cho-cham">
+        <p>Chọn một tấm ảnh chụp người (hoặc chụp mới bằng camera của máy). Trang sẽ chỉ ra chỗ cần sửa cho tấm sau.</p>
+        <label class="chinh nut-tep" for="tep">Chọn hoặc chụp ảnh</label>
+      </div>
+    </div>
+    <input type="file" id="tep" accept="image/*" class="an">
+    <div class="dieu-khien">
+      <p class="ghi" id="cham-kieu">Kiểu chụp và bố cục lấy theo lựa chọn ở trang Luyện chụp.</p>
+      <label class="phu nut-tep" for="tep" id="nut-anh-khac" hidden>Chọn ảnh khác</label>
+    </div>
+    <ul class="nhan-xet" id="nhan-xet"></ul>
+  </section>
+
+  <section id="trang-the" class="trang" hidden>
+    <h2>Thấy gì trên màn hình thì làm gì</h2>
+    <ul class="the">
+      <li><b>Cắt đầu hoặc cắt chân</b><span>Lùi ra đến khi còn khoảng trống nhỏ trên đầu và dưới chân.</span></li>
+      <li><b>Người nhỏ, xung quanh thừa nhiều</b><span>Bước lại gần hoặc bấm 2x. Không kéo zoom bằng hai ngón tay.</span></li>
+      <li><b>Mặt, tay chân méo to</b><span>Đang quá gần hoặc đang ở 0.5x. Lùi ra, chuyển 1x hoặc 2x.</span></li>
+      <li><b>Sàn chiếm nửa khung, người trông lùn</b><span>Ngửa máy lên cho chân gần mép dưới, zoom khoảng 1,5x.</span></li>
+      <li><b>Người sát mép hoặc chính giữa mà cảnh đẹp</b><span>Đưa máy sang ngang cho người vào vạch lưới một phần ba, phần còn lại để cảnh.</span></li>
+      <li><b>Cột, tháp, cây mọc trên đầu</b><span>Người chụp bước ngang một hai bước, người mẫu đứng yên.</span></li>
+      <li><b>Mặt tối, nền chói</b><span>Đi vòng sang phía đối diện để nguồn sáng ở sau lưng mình.</span></li>
+      <li><b>Hậu cảnh rối</b><span>Bật chế độ Chân dung, hoặc cho người mẫu bước ra xa hậu cảnh.</span></li>
+    </ul>
+    <h2>Bốn cách chụp cạnh lan can, bờ sông</h2>
+    <ol class="the so">
+      <li><b>Người bị lùn</b><span>Đứng thẳng dậy, zoom 1,6x, đặt người vào 4 ô lưới góc dưới bên trái.</span></li>
+      <li><b>Chụp dọc lan can</b><span>Hạ thấp máy một chút, zoom 1,5x, đặt người trên vạch một phần ba bên phải để lan can chạy chéo vào.</span></li>
+      <li><b>Tháp mọc trên đầu</b><span>Bật Chân dung 2x, đặt người ở giao điểm dưới bên trái, chạm lấy nét vào cảnh xa để cả người và cảnh đều rõ.</span></li>
+      <li><b>Người và cảnh cân nhau</b><span>Đứng cách khoảng 2 m dọc lan can, zoom 2x, người một nửa khung, cảnh nửa còn lại.</span></li>
+    </ol>
+    <p class="ghi">Trên iPhone không có nấc 1,5x: giữ ngón tay lên nút 1x rồi kéo vòng zoom, hoặc bấm 2x và lùi thêm một bước.</p>
+  </section>
+</main>
+
+<script src="rules.js"></script>
+<script type="module" src="app.js"></script>
+</body>
+</html>
