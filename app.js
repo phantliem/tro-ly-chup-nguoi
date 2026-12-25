@@ -2,7 +2,7 @@ import { FilesetResolver, PoseLandmarker } from "./vendor/vision_bundle.mjs";
 
 const $ = (id) => document.getElementById(id);
 const QT = window.QuyTac;
-const tt = { kieu: "tu_dong", bo_cuc: "lech", tieng: true, trang: "luyen", stream: null, may: null, che_do: null };
+const tt = { zoom: 1, zoom_so: 1, kieu: "tu_dong", bo_cuc: "lech", tieng: true, trang: "luyen", stream: null, may: null, che_do: null };
 try {
   const l = JSON.parse(localStorage.getItem("tro-ly-chup") || "{}");
   if (l.kieu) tt.kieu = l.kieu; if (l.bo_cuc) tt.bo_cuc = l.bo_cuc; if (l.tieng === false) tt.tieng = false;
@@ -129,6 +129,26 @@ function bat_cam_bien() {
 }
 const nghieng_hien = () => (nghieng && performance.now() - nghieng.luc < 1500 && innerHeight >= innerWidth ? nghieng : null);
 
+/* ---------- zoom: dùng zoom của camera nếu máy cho phép, không thì cắt giữa khung hình ---------- */
+const cat = document.createElement("canvas");
+function nguon() {
+  const w = video.videoWidth, h = video.videoHeight, z = tt.zoom_so;
+  if (z <= 1) return { src: video, w, h, cat: false };
+  const cw = Math.round(w / z), ch = Math.round(h / z);
+  if (cat.width !== cw || cat.height !== ch) { cat.width = cw; cat.height = ch; }
+  cat.getContext("2d").drawImage(video, (w - cw) / 2, (h - ch) / 2, cw, ch, 0, 0, cw, ch);
+  return { src: cat, w: cw, h: ch, cat: true };
+}
+async function dat_zoom(z) {
+  tt.zoom = z; tt.zoom_so = z; ma_hien = null;
+  document.querySelectorAll("[data-zoom]").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.zoom === z)));
+  const tr = tt.stream?.getVideoTracks()[0];
+  try {
+    const kn = tr?.getCapabilities?.().zoom;
+    if (kn && kn.max >= z && kn.min <= z) { await tr.applyConstraints({ advanced: [{ zoom: z }] }); if (tt.zoom === z) tt.zoom_so = 1; }
+  } catch {}
+}
+
 /* ---------- camera ---------- */
 const video = $("video");
 let ma_hien = null, ma_ung = null, ung_tu = 0, lan_cuoi = 0, them_luc = 0, them = {}, chay = false;
@@ -139,11 +159,12 @@ function vong() {
   if (tt.trang !== "luyen" || gio - lan_cuoi < 110 || video.readyState < 2 || !video.videoWidth) return;
   lan_cuoi = gio;
   let lm = null;
-  try { lm = tt.may.detectForVideo(video, gio).landmarks[0]; } catch { return; }
+  const ng = nguon();
+  try { lm = tt.may.detectForVideo(ng.src, gio).landmarks[0]; } catch { return; }
   const m = QT.so_do(lm);
-  if (m.co && gio - them_luc > 450) { them_luc = gio; try { them = phan_tich_anh(video, video.videoWidth, video.videoHeight, m); } catch { them = {}; } }
-  const ds = QT.danh_gia(m, tt.kieu, tt.bo_cuc, m.co ? { ...them, nghieng: nghieng_hien() } : null);
-  ve_lop($("ve-luyen"), m, ds, null);
+  if (m.co && gio - them_luc > 450) { them_luc = gio; try { them = phan_tich_anh(ng.src, ng.w, ng.h, m); } catch { them = {}; } }
+  const ds = QT.danh_gia(m, tt.kieu, tt.bo_cuc, m.co ? { ...them, nghieng: nghieng_hien(), zoom: tt.zoom } : null);
+  ve_lop($("ve-luyen"), m, ds, ng.cat ? ng.src : null);
   const ma = ds.length ? ds[0].ma + ds[0].noi : "tot";
   if (ma !== ma_ung) { ma_ung = ma; ung_tu = gio; }
   if (ma !== ma_hien && gio - ung_tu > 450) { ma_hien = ma; hien(ds, m); }
@@ -177,8 +198,9 @@ addEventListener("pagehide", tat_camera);
 
 function chup() {
   if (!video.videoWidth) return;
-  const cv = document.createElement("canvas"); cv.width = video.videoWidth; cv.height = video.videoHeight;
-  cv.getContext("2d").drawImage(video, 0, 0);
+  const ng = nguon();
+  const cv = document.createElement("canvas"); cv.width = ng.w; cv.height = ng.h;
+  cv.getContext("2d").drawImage(ng.src, 0, 0);
   cv.toBlob((b) => {
     if (!b) return;
     const img = $("anh-chup"); if (img.src.startsWith("blob:")) URL.revokeObjectURL(img.src);
@@ -224,6 +246,7 @@ function ve_nut() {
 document.querySelectorAll("[data-kieu]").forEach((b) => b.addEventListener("click", () => { tt.kieu = b.dataset.kieu; ma_hien = null; luu(); ve_nut(); }));
 document.querySelectorAll("[data-bc]").forEach((b) => b.addEventListener("click", () => { tt.bo_cuc = b.dataset.bc; ma_hien = null; luu(); ve_nut(); }));
 $("nut-tieng").addEventListener("click", () => { tt.tieng = !tt.tieng; if (!tt.tieng) { try { tts?.stop(); speechSynthesis.cancel(); } catch {} } luu(); ve_nut(); });
+document.querySelectorAll("[data-zoom]").forEach((b) => b.addEventListener("click", () => dat_zoom(+b.dataset.zoom)));
 $("nut-bat").addEventListener("click", bat_camera);
 $("nut-chup").addEventListener("click", chup);
 $("tep").addEventListener("change", (e) => { const f = e.target.files[0]; if (f) cham(f); e.target.value = ""; });

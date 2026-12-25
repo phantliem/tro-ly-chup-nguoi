@@ -50,6 +50,7 @@
       return kq;
     }
     const cat_dau = m.dau_tren < 0.02;
+    const gan = (them_.zoom || 1) >= 2 ? "Lại gần hơn" : "Lại gần, hoặc bấm nút 2x";
     if (kieu === "tu_dong") kieu = kieu_tu_dong(m);
 
     if (kieu === "toan_than") {
@@ -60,13 +61,13 @@
       else if (cat_chan) n("cat_chan", "Lùi ra", "Chưa thấy hết chân.", "lui");
       else if (cat_dau && m.chan_y < 0.85) n("cat_dau", "Ngửa máy lên một chút", "Đang cắt đầu, phía dưới chân còn thừa.", "len");
       else if (cat_dau) n("cat_dau", "Lùi ra", "Đang cắt đầu.", "lui");
-      else if (m.cao < 0.45) n("nho", "Lại gần, hoặc zoom lên 2x", "Người quá nhỏ trong khung.", "tien");
+      else if (m.cao < 0.45) n("nho", gan, "Người quá nhỏ trong khung.", "tien");
       else if (m.cao > 0.9) n("to", "Lùi ra một bước", "Người sát mép khung, cần chừa khoảng trống trên đầu và dưới chân.", "lui");
       else if (m.chan_y < 0.72) n("san", "Ngửa máy lên, cho chân gần mép dưới", "Sàn phía trước chiếm nhiều khung, người trông lùn.", "len");
     } else {
       if (cat_dau && m.k > 0.2) n("cat_dau", "Lùi ra một chút", "Đang cắt đầu.", "lui");
       else if (cat_dau) n("cat_dau", "Ngửa máy lên một chút", "Đang cắt đầu.", "len");
-      else if (m.k < 0.13) n("nho", "Lại gần, hoặc zoom lên 2x", "Người còn nhỏ so với ảnh nửa người.", "tien");
+      else if (m.k < 0.13) n("nho", gan, "Người còn nhỏ so với ảnh nửa người.", "tien");
       else if (m.k > 0.27) n("to", "Lùi ra một chút", "Mặt quá sát, dễ méo.", "lui");
       else if (m.mat_y > 0.46) n("thap", "Chúc máy xuống một chút", "Mắt nên nằm gần vạch lưới phía trên.", "xuong");
       else if (m.mat_y < 0.17) n("cao", "Ngửa máy lên một chút", "Phía trên đầu còn quá ít.", "len");
