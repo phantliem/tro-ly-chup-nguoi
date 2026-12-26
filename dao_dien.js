@@ -44,11 +44,11 @@
         { ai: "tho", noi: "Lùi ra cho thấy cả người, từ đầu đến chân", them: "Chừa một khoảng nhỏ trên đầu và dưới chân.", kiem: K.ca_nguoi },
         { ai: "tho", noi: "Hạ máy xuống ngang bụng, dựng thẳng máy", them: "Máy thấp và thẳng làm chân dài hơn, không méo người.", kiem: K.may_thang },
         { ai: "mau", noi: "Xoay người chéo khoảng bốn mươi lăm độ so với máy", them: "Đứng thẳng chính diện làm người to ngang.", kiem: K.xoay_cheo },
-        { ai: "mau", noi: "Dồn người vào chân sau, chân gần máy bước lên nửa bước, hơi chùng gối", them: "Hông lệch nhẹ tạo đường cong, mũi chân trước hướng về máy.", kiem: K.goi_chung },
-        { ai: "mau", noi: "Một tay đưa lên chạm tóc hoặc cầm quai túi, tay kia thả lỏng", them: "Khuỷu tay tách khỏi thân cho eo thon, bàn tay mềm, đừng nắm chặt.", kiem: K.tay_len },
+        { ai: "mau", noi: "Bắt chéo chân, mũi chân trước duỗi chéo sang một bên", them: "Đứng hai chân song song trông chân rất ngắn. Hoặc đặt chân trước sau và kiễng mũi chân.", kiem: K.goi_chung },
+        { ai: "mau", noi: "Một tay vuốt tóc, tay kia đặt thấp hơn hoặc cầm túi", them: "Hai tay một cao một thấp. Khuỷu tay tách khỏi thân, bàn tay mềm.", kiem: K.tay_len },
         { ai: "mau", noi: "Quay mặt về máy, hạ cằm một chút, cười nhẹ", them: "Vai thả lỏng, thở ra rồi mới cười.", kiem: K.mat_ve_may },
         { cuoi: true },
-      ], sau: "Chụp thêm một tấm người mẫu nhìn sang bên, một tấm đang bước tới." },
+      ], sau: "Chụp thêm một tấm nghiêng đầu nhìn về phía xa, một tấm đánh hông một bên cao một bên thấp, hai tay cầm túi phía trước." },
     { ma: "lan_can", ten: "Tựa lan can", mo_ta: "Nửa người, ngắm cảnh sông, phố", kieu: "nua_nguoi",
       buoc: [
         { ai: "tho", noi: "Đứng dọc theo lan can, cách người mẫu khoảng hai mét, bấm nút 2x", them: "Lan can sẽ chạy chéo từ góc khung vào người.", kiem: K.nua_nguoi },
@@ -56,7 +56,7 @@
         { ai: "mau", noi: "Quay mặt nhìn ra xa về phía cảnh, cằm hơi nâng", them: "Mắt nhìn vào một điểm thật, đừng nhìn vô định.", kiem: K.nhin_xa },
         { ai: "tho", noi: "Hạ máy một chút, để cảnh chiếm nửa khung còn lại", them: "Xem sau đầu người mẫu có cột, tháp nào không; có thì bước ngang." },
         { cuoi: true },
-      ], sau: "Giữ nguyên chỗ, bảo người mẫu quay nhìn máy và cười, chụp thêm một tấm." },
+      ], sau: "Tấm nữa: người mẫu dang hai tay vịn lan can, hai chân đặt trước sau, kiễng gót lên, mặt quay nghiêng." },
     { ma: "can_mat", ten: "Chân dung cận", mo_ta: "Từ ngực trở lên, rõ khuôn mặt", kieu: "nua_nguoi",
       buoc: [
         { ai: "tho", noi: "Bấm nút 2x, đứng cách người mẫu chừng một mét rưỡi", them: "Đứng sát ở 1x làm mặt bị méo.", kiem: K.can_mat },
@@ -74,7 +74,7 @@
         { ai: "tho", noi: "Ngồi xuống, hạ máy ngang ngực người mẫu, dựng thẳng máy", them: "Chụp từ trên xuống làm đầu to, chân ngắn.", kiem: K.may_thang },
         { ai: "mau", noi: "Vai thả lỏng, quay mặt về máy", them: "", kiem: K.mat_ve_may },
         { cuoi: true },
-      ], sau: "Chụp thêm một tấm người mẫu nhìn xuống vai hoặc nhìn ra xa." },
+      ], sau: "Tấm nữa: vắt chéo hai chân, một tay chạm túi, một tay đặt lên đùi, hơi nghiêng đầu." },
     { ma: "buoc_di", ten: "Bước đi", mo_ta: "Toàn thân, đang chuyển động", kieu: "toan_than",
       buoc: [
         { ai: "tho", noi: "Lùi xa, thấy cả người và còn chỗ trống phía trước mặt người mẫu", them: "Người đi về hướng nào thì chừa trống phía đó.", kiem: K.ca_nguoi },
@@ -83,16 +83,50 @@
         { ai: "mau", noi: "Mắt nhìn ra xa hoặc nhìn xuống vai, đừng nhìn máy", them: "Trông như đang đi thật chứ không tạo dáng." },
         { cuoi: true },
       ], sau: "Trong ứng dụng Camera của máy, giữ nút chụp để chụp liên tiếp rồi chọn tấm chân bước dài nhất." },
+    // Các kiểu dưới đây soạn theo clip của kênh Facebook "Chụp Ảnh Dễ Quá Đi" (xem README)
+    { ma: "tua_tuong", ten: "Tựa tường", mo_ta: "Toàn thân, có bức tường phía sau", kieu: "toan_than",
+      buoc: [
+        { ai: "tho", noi: "Lùi ra cho thấy cả người, từ đầu đến chân", them: "Đứng chéo so với bức tường để tường chạy xiên vào khung.", kiem: K.ca_nguoi },
+        { ai: "mau", noi: "Đừng tựa sát cả người vào tường. Bước chân ra ngoài một bước, chỉ tựa vai và lưng", them: "Tựa sát tường làm dáng cứng và người ngắn lại." },
+        { ai: "mau", noi: "Co một chân lên, gót chạm tường", them: "Chân co tạo đường gấp, chân còn lại duỗi thẳng cho dài.", kiem: K.goi_chung },
+        { ai: "mau", noi: "Một tay vuốt tóc, tay kia cầm túi thả xuống, hơi nghiêng đầu", them: "", kiem: K.tay_len },
+        { cuoi: true },
+      ], sau: "Tấm nữa: giữ dáng, quay mặt nhìn ra xa." },
+    { ma: "ngoi_bac", ten: "Ngồi bậc thang", mo_ta: "Ngồi trên bậc thềm, cầu thang", kieu: "toan_than", cao_min: 0.3,
+      buoc: [
+        { ai: "mau", noi: "Ngồi lên bậc thang, đừng chụm hai gối thẳng về phía máy", them: "Ngồi chính diện, hai gối chụm trước ngực làm người co lại.", kiem: K.ngoi },
+        { ai: "mau", noi: "Khép hai chân lại rồi xếp nghiêng sang một bên", them: "Chân xếp nghiêng trông dài và gọn hơn." },
+        { ai: "mau", noi: "Một tay chống cằm, khuỷu tay tì lên gối", them: "", kiem: K.tay_len },
+        { ai: "tho", noi: "Ngồi thấp xuống, máy ngang ngực người mẫu, dựng thẳng máy", them: "", kiem: K.may_thang },
+        { cuoi: true },
+      ], sau: "Tấm nữa: duỗi một chân xuống bậc dưới, chân kia co, một tay chạm nhẹ lên tóc, một tay đặt lên đầu gối." },
+    { ma: "ngoi_dat", ten: "Ngồi dưới đất", mo_ta: "Ngồi bệt trên sàn, bãi cỏ", kieu: "toan_than", cao_min: 0.3,
+      buoc: [
+        { ai: "mau", noi: "Ngồi xuống, đừng ôm gối trước ngực", them: "Ôm gối làm người thành một khối tròn.", kiem: K.ngoi },
+        { ai: "mau", noi: "Ngả hai chân sang một bên", them: "" },
+        { ai: "mau", noi: "Hai tay khép lại đặt sang bên kia, nghiêng đầu", them: "Tay và chân về hai phía cho dáng cân." },
+        { ai: "tho", noi: "Hạ máy thấp ngang mặt người mẫu, dựng thẳng máy", them: "Chụp từ trên xuống làm đầu to, chân ngắn.", kiem: K.may_thang },
+        { cuoi: true },
+      ], sau: "Tấm nữa: duỗi hai chân ra bắt chéo lại về phía máy, một tay chống cằm." },
+    { ma: "tim_sang", ten: "Tìm ánh sáng bằng bàn tay", mo_ta: "Cận mặt ngoài trời, mặt đang tối", kieu: "nua_nguoi",
+      buoc: [
+        { ai: "mau", noi: "Giơ một bàn tay ra trước mặt, lòng bàn tay hướng vào mình", them: "Bàn tay cho thấy ánh sáng rơi lên mặt như thế nào." },
+        { ai: "mau", noi: "Xoay người từ từ, nhìn vào bàn tay. Dừng lại khi cả bàn tay sáng đều, không còn nửa sáng nửa tối", them: "Đó là hướng đứng mà mặt sáng đẹp nhất." },
+        { ai: "tho", noi: "Đi vòng theo, đứng trước mặt người mẫu, bấm nút 1,5x", them: "", kiem: K.sang_mat },
+        { ai: "tho", noi: "Canh cho trán người mẫu nằm ngang vạch lưới thứ nhất từ trên xuống", them: "", kiem: (c) => Math.abs(c.m.dau_tren + 0.35 * c.m.k - 1 / 3) < 0.06 },
+        { ai: "mau", noi: "Vuốt hết tóc sang phía có nắng, hơi nghiêng đầu", them: "Tóc bắt nắng sẽ bóng mượt hơn.", kiem: K.tay_len },
+        { cuoi: true },
+      ], sau: "Tấm nữa: một tay đưa lên che nắng ngang trán, cười." },
   ];
   // Nhận dạng tình huống trong khung hình -> các kiểu ảnh hợp (chỉ số trong KIEU, kiểu hợp nhất đứng đầu)
   function nhan_dang(c) {
     const m = c.m;
     if (!m.co) return null;
-    if (K.ngoi(c)) return { ma: "ngoi", ten: "người đang ngồi", goi_y: [3, 2] };
+    if (K.ngoi(c)) return { ma: "ngoi", ten: "người đang ngồi", goi_y: [6, 7, 3] };
     if (m.thay_chan && K.buoc_dai(c)) return { ma: "buoc", ten: "người đang bước đi, thấy cả người", goi_y: [4, 0] };
-    if (m.thay_chan || m.thay_goi) return { ma: "dung", ten: "người đang đứng, thấy gần hết người", goi_y: [0, 4, 1] };
-    if (m.thay_hong && m.k < 0.2) return { ma: "nua", ten: "khung nửa người", goi_y: [1, 2, 0] };
-    return { ma: "can", ten: "khung cận mặt", goi_y: [2, 1] };
+    if (m.thay_chan || m.thay_goi) return { ma: "dung", ten: "người đang đứng, thấy gần hết người", goi_y: [0, 5, 4] };
+    if (m.thay_hong && m.k < 0.2) return { ma: "nua", ten: "khung nửa người", goi_y: [1, 8, 2] };
+    return { ma: "can", ten: "khung cận mặt", goi_y: [8, 2] };
   }
   const DaoDien = { KIEU, K, nhan_dang };
   if (typeof module !== "undefined" && module.exports) module.exports = DaoDien;
