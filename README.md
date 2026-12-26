@@ -10,5 +10,5 @@ Mọi xử lý nằm trên máy người dùng; không gửi ảnh đi đâu.
 ## Nguồn lời chỉ đạo
 
 Một phần lời chỉ đạo ở chế độ Đạo diễn (bắt chéo chân, tựa tường, ngồi bậc thang, ngồi dưới đất, tìm ánh sáng bằng bàn tay,
-các tấm gợi ý tiếp theo) được tóm lại bằng lời của mình từ các clip hướng dẫn công khai của kênh Facebook "Chụp Ảnh Dễ Quá Đi".
+các tấm gợi ý tiếp theo) được tóm lại bằng lời của mình từ các clip hướng dẫn công khai của hai trang Facebook "Chụp Ảnh Dễ Quá Đi" và "Chụp Lúc Được Lúc Không".
 App không chứa hình hay video của kênh.
