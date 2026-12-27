@@ -15,6 +15,7 @@ Mã reel đầy đủ nằm trong `nguon.json`.
 | Tips Chụp Ảnh | Sửa dáng sai |
 | Tiến Đà Lạt | Thợ chụp làm mẫu dáng cho khách nữ |
 | Khung Hình Đắt View | Bố cục chụp bằng điện thoại |
+| Trần Văn Luận (thợ chụp ảnh Đà Lạt) | Thợ chụp làm mẫu dáng cho khách nữ |
 
 ## Trang "Chụp Ảnh Dễ Quá Đi"
 
@@ -46,12 +47,13 @@ Mã reel đầy đủ nằm trong `nguon.json`.
 | Ảnh đón giao thừa (chụp đôi) | Đã xem, chưa đưa vào app (app chỉ nhận một người) |
 | Ảnh sinh nhật với số tuổi | Đã xem, chưa đưa vào app (cần đạo cụ riêng) |
 
-## Reel của các trang "Tips Chụp Ảnh", "Tiến Đà Lạt", "Khung Hình Đắt View"
+## Reel của các trang "Tips Chụp Ảnh", "Tiến Đà Lạt", "Khung Hình Đắt View", "Trần Văn Luận"
 
 | Clip | Đã đưa vào app |
 |---|---|
 | Sửa dáng sai ở quán cà phê | 6 dáng tay ở bàn ăn: ngồi thẳng lưng, cầm ly một tay cạnh mặt, đỡ má một tay |
 | Tạo dáng ở quán cà phê có lan can, Đà Lạt (thợ chụp nam làm mẫu dáng cho khách nữ; clip không có phụ đề từng dáng, mô tả theo hình) | Kiểu 5 dáng ở ban công quán |
+| Tạo dáng cho nữ ở nông trại Đà Lạt, bên hàng rào gỗ và bờ đá (clip không có phụ đề từng dáng, mô tả theo hình) | Kiểu 6 dáng bên hàng rào, bờ đá |
 
 | 4 bố cục chụp một quả cam (đồ vật trên bàn) | Thẻ nhắc "Bốn bố cục chụp đồ vật, đồ ăn trên bàn" (không phải chụp người, không có trong Đạo diễn) |
 

@@ -201,7 +201,17 @@
         { ai: "tho", noi: "Trong khung có lan can, bức tường, mép đường thì đừng chụp chính diện. Bước sang bên, xoay máy cho các đường đó chạy chéo và chụm về phía người mẫu", them: "Các đường hội tụ dẫn mắt người xem vào người mẫu, ảnh có chiều sâu." },
         { ai: "mau", noi: "Đứng thả lỏng, nhìn ra phía cảnh hoặc quay lại nhìn máy", them: "Quay lưng nhìn cảnh cũng là một tấm đẹp." },
         { cuoi: true },
-      ], sau: "Tấm nữa: giữ nguyên khung, người mẫu quay lưng, một tay đưa lên che nắng nhìn về phía cảnh." },
+      ], sau: "Tấm nữa: giữ nguyên khung, người mẫu quay lưng, một tay đưa lên che nắng nhìn về phía cảnh." },    { ma: "hang_rao", ten: "6 dáng bên hàng rào, bờ đá", mo_ta: "Hàng rào gỗ, bờ tường thấp ở nông trại, đồng cỏ", kieu: "toan_than", cao_min: 0.3,
+      buoc: [
+        { ai: "tho", noi: "Đứng chéo so với hàng rào để hàng rào chạy xiên vào khung, lấy căn nhà hoặc đồi cây phía sau làm nền, bấm nút 2x", them: "Dáng chồm lên rào thì chụp nửa người, lại gần thêm cho nền mờ.", kiem: K.may_thang },
+        { ai: "mau", noi: "Dáng 1 trên 6. Chồm người lên hàng rào, hai khuỷu tay tì lên thanh trên, hai bàn tay ôm má, nghiêng đầu cười", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { ai: "mau", noi: "Dáng 2 trên 6. Xoay lưng tựa vào hàng rào, hai khuỷu tay gác ra sau lên thanh rào, một chân co, quay mặt qua vai nhìn máy", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { ai: "mau", noi: "Dáng 3 trên 6. Đứng cạnh cọc rào, một tay đặt lên đầu cọc, tay kia cầm ly nước ngang ngực, nhìn ra xa", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { ai: "mau", noi: "Dáng 4 trên 6. Tựa hông vào hàng rào, một khuỷu tay gác lên cọc, tay cầm ly nước, tay kia đưa lên chạm vai, bắt chéo chân", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { ai: "mau", noi: "Dáng 5 trên 6. Chồm lên hàng rào, hai tay cầm ly nước đưa lên uống, mắt nhìn máy", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { ai: "mau", noi: "Dáng 6 trên 6. Ngồi lên bờ đá thấp, hai tay chống hai bên, một chân duỗi, một chân co gác lên, nghiêng người cười", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { cuoi: true },
+      ], sau: "Đã đủ 6 dáng. Có ly nước, máy ảnh hay bó hoa thì cầm trên tay cho tay có việc để làm." },
   ];
   // Nhận dạng tình huống trong khung hình -> các kiểu ảnh hợp (chỉ số trong KIEU, kiểu hợp nhất đứng đầu)
   function nhan_dang(c) {
@@ -209,7 +219,7 @@
     if (!m.co) return null;
     if (K.ngoi(c)) return { ma: "ngoi", ten: "người đang ngồi", goi_y: [3, 6, 7] };
     if (m.thay_chan && K.buoc_dai(c)) return { ma: "buoc", ten: "người đang bước đi, thấy cả người", goi_y: [4, 0] };
-    if (m.thay_chan || m.thay_goi) return { ma: "dung", ten: "người đang đứng, thấy gần hết người", goi_y: [0, 5, 16, 17] };
+    if (m.thay_chan || m.thay_goi) return { ma: "dung", ten: "người đang đứng, thấy gần hết người", goi_y: [0, 18, 16, 17] };
     if (m.thay_hong && m.k < 0.2) return { ma: "nua", ten: "khung nửa người", goi_y: [1, 9, 14, 13] };
     return { ma: "can", ten: "khung cận mặt", goi_y: [8, 2] };
   }
