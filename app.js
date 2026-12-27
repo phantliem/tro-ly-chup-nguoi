@@ -374,7 +374,38 @@ $("tep").addEventListener("change", (e) => { const f = e.target.files[0]; if (f)
 document.querySelectorAll(".tab button").forEach((b) => b.addEventListener("click", () => {
   tt.trang = b.dataset.trang;
   document.querySelectorAll(".tab button").forEach((x) => x.setAttribute("aria-selected", String(x === b)));
-  for (const t of ["luyen", "cham", "the"]) $("trang-" + t).hidden = t !== tt.trang;
+  for (const t of ["luyen", "cham", "the", "hoc"]) $("trang-" + t).hidden = t !== tt.trang;
+  if (tt.trang === "hoc") tai_ds_hoc();
 }));
 ve_nut(); ve_mui(null);
 window.__tro_ly = { tt, cham };                                       // để kiểm thử
+
+// Trang "Đã học": đọc DA_HOC.md (lịch học hằng ngày cập nhật file này) và dựng thành thẻ.
+let ds_hoc_xong = false;
+async function tai_ds_hoc() {
+  if (ds_hoc_xong) return;
+  const o = document.getElementById("ds-hoc");
+  try {
+    const r = await fetch("DA_HOC.md?t=" + Date.now(), { cache: "no-store" });
+    if (!r.ok) throw new Error(r.status);
+    const sach = (s) => s.replace(/`/g, "").replace(/\*\*/g, "").trim();
+    const them = (the, chu, cha) => { const e = document.createElement(the); if (chu) e.textContent = chu; (cha || o).appendChild(e); return e; };
+    o.textContent = "";
+    let ul = null, dau = false, n = 0;
+    for (const d of (await r.text()).split("\n")) {
+      if (d.startsWith("## ")) { them("h2", sach(d.slice(3))); ul = null; }
+      else if (d.startsWith("|")) {
+        const c = d.split("|").slice(1, -1).map(sach);
+        if (/^[-: ]+$/.test(c.join(""))) { dau = false; continue; }
+        if (!ul) { ul = them("ul"); ul.className = "the"; dau = true; }
+        if (dau) continue;                      // dòng tiêu đề bảng
+        const li = them("li", "", ul); them("b", c[0], li); them("span", c[1] || "", li); n++;
+      } else { if (ul) { ul = null; } if (d.startsWith("- ")) { const p = them("p", sach(d.slice(2))); p.className = "ghi"; } }
+    }
+    ds_hoc_xong = n > 0;
+    if (!n) them("p", "Danh sách đang trống.").className = "ghi";
+  } catch (e) {
+    o.textContent = ""; const p = document.createElement("p"); p.className = "ghi";
+    p.textContent = "Không tải được danh sách (cần có mạng). Bấm lại thẻ Đã học để thử lại."; o.appendChild(p);
+  }
+}

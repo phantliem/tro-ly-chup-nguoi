@@ -16,7 +16,8 @@ Việc của phiên chạy theo lịch mỗi ngày (người dùng yêu cầu 27
    - Không chép hình, video, nguyên văn dài của kênh vào kho mã. Không đẩy file tải về lên GitHub.
 3. Kiểm tra: `node -e "require('./dao_dien.js')"`, rồi `(python3 -m http.server 8766 &)` và `node cong-cu/thu.js` phải in `DAT`.
    Không đạt thì sửa; vẫn không đạt thì bỏ thay đổi của ngày đó (`git checkout -- .`), không đẩy.
-4. Thêm một dòng cho mỗi reel vào bảng của trang đó trong `DA_HOC.md` (clip gì, đưa vào kiểu nào hoặc vì sao chưa đưa).
+4. `DA_HOC.md` được app hiện ở thẻ "Đã học": giữ đúng dạng tiêu đề `## ` và bảng HAI cột, không thêm cột, không dùng định dạng khác.
+   Thêm một dòng cho mỗi reel vào bảng của trang đó trong `DA_HOC.md` (clip gì, đưa vào kiểu nào hoặc vì sao chưa đưa).
    Đạt thì commit (`dao_dien.js`, `nguon.json`, `DA_HOC.md`) và đẩy lên `main` của `phantliem/tro-ly-chup-nguoi` (trang GitHub Pages tự cập nhật).
 5. Báo cáo ngắn bằng tiếng Việt: học reel nào, thêm/sửa kiểu gì, bỏ qua reel nào, lỗi gì. Không có reel mới thì nói không có.
 
