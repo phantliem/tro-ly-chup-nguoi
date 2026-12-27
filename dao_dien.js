@@ -211,7 +211,17 @@
         { ai: "mau", noi: "Dáng 5 trên 6. Chồm lên hàng rào, hai tay cầm ly nước đưa lên uống, mắt nhìn máy", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
         { ai: "mau", noi: "Dáng 6 trên 6. Ngồi lên bờ đá thấp, hai tay chống hai bên, một chân duỗi, một chân co gác lên, nghiêng người cười", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
         { cuoi: true },
-      ], sau: "Đã đủ 6 dáng. Có ly nước, máy ảnh hay bó hoa thì cầm trên tay cho tay có việc để làm." },
+      ], sau: "Đã đủ 6 dáng. Có ly nước, máy ảnh hay bó hoa thì cầm trên tay cho tay có việc để làm." },    { ma: "dong_lua", ten: "Giữa đồng lúa, đồng cỏ", mo_ta: "Cánh đồng rộng, có lối đi hoặc cụm cây xa xa", kieu: "toan_than", cao_min: 0.15,
+      buoc: [
+        { ai: "tho", noi: "Tấm 1. Hạ điện thoại xuống ngang ngọn lúa, để vài ngọn lúa sát ống kính làm tiền cảnh mờ", them: "Đừng đứng thẳng chụp chúc xuống ở 1x: người lùn và mất cả cánh đồng.", kiem: K.may_thang },
+        { ai: "mau", noi: "Đi thong thả về phía máy, hai tay dang nhẹ lướt trên ngọn lúa", them: "Thợ chụp bấm liên tiếp vài tấm lúc người mẫu đang bước." },
+        { ai: "tho", noi: "Tấm 2. Lùi ra xa, bấm nút 2x hoặc 3x, đặt người mẫu nhỏ ở phần dưới khung, cụm cây và bầu trời ở phía trên", them: "Zoom xa kéo cụm cây lại gần và làm cánh đồng trông dày hơn.", kiem: (c) => c.m.dau_tren > 0.3 },
+        { ai: "mau", noi: "Quay lưng lại máy, dang rộng hai tay, ngửa mặt nhìn trời", them: "" },
+        { ai: "tho", noi: "Tấm 3. Xoay ngang máy. Người mẫu đứng lệch một bên, nghiêng người, một tay vuốt tóc hoặc đưa tay về phía cụm cây", them: "Chụp hai tấm ngang rồi ghép trên dưới thành một ảnh dọc cũng đẹp." },
+        { ai: "tho", noi: "Tấm 4. Tìm lối đi giữa đồng, đứng lệch sang bên để lối đi chạy chéo qua khung, bấm 2x", them: "Đường chéo dài dẫn mắt người xem tới người mẫu." },
+        { ai: "mau", noi: "Cứ thong thả bước đi trên lối, không cần nhìn máy", them: "" },
+        { cuoi: true },
+      ], sau: "Đã đủ 4 tấm. Trời nắng gắt thì chụp lúc sáng sớm hoặc chiều muộn cho lúa lên màu đẹp." },
   ];
   // Nhận dạng tình huống trong khung hình -> các kiểu ảnh hợp (chỉ số trong KIEU, kiểu hợp nhất đứng đầu)
   function nhan_dang(c) {
