@@ -246,7 +246,15 @@
         { ai: "tho", noi: "Tấm 3. Đi vòng sang bên hông tòa nhà cho vắng người. Thợ chụp ngồi xổm, người mẫu một nửa khung, tòa nhà một nửa khung", them: "Người mẫu đứng nghiêng, quay mặt nhìn về phía tòa nhà." },
         { ai: "tho", noi: "Tấm nghệ thuật: chuyển sang Camera của máy, bật Chân dung 2x, chạm lấy nét vào tòa nhà để người mẫu mờ nhẹ ở tiền cảnh", them: "App này không làm mờ được nên tấm này phải chụp bằng Camera của máy." },
         { cuoi: true },
-      ], sau: "Đã đủ 3 tấm. Chỗ quá đông thì đợi vài giây cho người đi khuất sau lưng người mẫu rồi bấm." },
+      ], sau: "Đã đủ 3 tấm. Chỗ quá đông thì đợi vài giây cho người đi khuất sau lưng người mẫu rồi bấm." },    { ma: "hoa_thap", ten: "Bên luống hoa thấp", mo_ta: "Hoa mọc thấp ven đường, thảm hoa, bồn hoa", kieu: "nua_nguoi",
+      buoc: [
+        { ai: "mau", noi: "Tấm 1. Ngồi xuống sát mép luống hoa, đừng đứng. Một tay đặt lên gối, tay kia đưa lên chạm tóc", them: "Đứng chụp ở 1x thì hoa thấp tít dưới chân, chỉ thấy đường đất." },
+        { ai: "tho", noi: "Đứng chếch sang bên, giơ cao điện thoại chụp chúc xuống, bấm nút 2x, kéo thanh Sáng lên một chút", them: "Góc cao lấp đầy khung bằng hoa, trông như đang ngồi giữa rừng hoa.", kiem: K.nua_nguoi },
+        { ai: "tho", noi: "Tấm 2. Xoay ngang máy, vẫn 2x. Đặt mặt người mẫu ở một điểm giao lưới, hoa lấp phần còn lại", them: "Chụp hai tấm ngang hai dáng khác nhau rồi ghép trên dưới thành một ảnh." },
+        { ai: "tho", noi: "Tấm 3. Trở lại máy dọc, đứng chếch, giơ cao máy, 2x. Chia khung làm đôi: người một nửa, hoa một nửa", them: "Người mẫu chống hai tay lên gối, nghiêng đầu cười.", kiem: (c) => Math.abs(c.m.x_giua - 0.5) > 0.1 },
+        { ai: "mau", noi: "Tấm 4. Luống hoa có khe hở thì đừng bỏ qua. Nằm xuống khe hở đó, một tay đưa lên trán, cười", them: "Đừng nằm đè lên hoa. Thợ chụp đứng thẳng phía trên, chụp thẳng từ trên xuống, để 1x." },
+        { cuoi: true },
+      ], sau: "Đã đủ 4 tấm. Đội vòng hoa hoặc cài một bông lên tóc cho hợp cảnh." },
   ];
   // Nhận dạng tình huống trong khung hình -> các kiểu ảnh hợp (chỉ số trong KIEU, kiểu hợp nhất đứng đầu)
   function nhan_dang(c) {
