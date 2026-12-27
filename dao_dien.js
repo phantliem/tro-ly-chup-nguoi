@@ -229,13 +229,21 @@
         { ai: "tho", noi: "Góc 4. Chính diện: đừng dí máy cận mặt. Lùi điện thoại ra xa, bấm nút 1,5x, giơ cao máy lên một chút", them: "Người mẫu cầm thìa hoặc đũa đưa lên cạnh mặt, nháy mắt.", kiem: K.nua_nguoi },
         { ai: "mau", noi: "Góc 5. Hai tay bưng đĩa món chính, nghiêng mặt đĩa về phía máy, đưa đĩa ra trước", them: "Tấm này cần góc rộng 0,5x: chuyển sang Camera của máy, đặt đĩa ở sáu ô lưới phía dưới, mặt ở phía trên." },
         { cuoi: true },
-      ], sau: "Đã đủ 5 góc. Chụp nhanh trước khi đồ ăn nguội; dọn giấy ăn, điện thoại ra khỏi khung." },
+      ], sau: "Đã đủ 5 góc. Chụp nhanh trước khi đồ ăn nguội; dọn giấy ăn, điện thoại ra khỏi khung." },    { ma: "ghe_da", ten: "4 dáng trên ghế đá công viên", mo_ta: "Ghế dài ở công viên, vườn, sân trường", kieu: "toan_than", cao_min: 0.3,
+      buoc: [
+        { ai: "tho", noi: "Lùi ra cho thấy cả người và cả chiếc ghế, hạ máy ngang ngực người mẫu đang ngồi, bấm nút 2x", them: "Chọn phía có nền cây cỏ xa phía sau cho nền mờ.", kiem: K.may_thang },
+        { ai: "mau", noi: "Dáng 1 trên 4. Ngồi trên ghế, đừng ngồi thẳng hai chân khép. Duỗi một chân chéo sang bên, một tay chống ra sau lên mặt ghế, tay kia đặt lên trước ngực, nghiêng đầu nhìn xuống", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { ai: "mau", noi: "Dáng 2 trên 4. Chụp ngang: đừng ngả lưng vào ghế. Ngồi nhích ra mép ghế, lưng thẳng, hai tay đặt lên đầu gối, ngẩng đầu nhìn ra xa", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { ai: "mau", noi: "Dáng 3 trên 4. Co hai chân lên ghế, ngồi dọc theo ghế. Thẳng lưng lên, một tay đặt lên đầu gối, tay kia đưa lên giữ vành mũ hoặc chạm tóc", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { ai: "mau", noi: "Dáng 4 trên 4. Đứng sau ghế, quay lưng về máy. Bước lên trước một bước, hai tay đặt lên thành tựa ghế, cúi đầu nhìn xuống", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { cuoi: true },
+      ], sau: "Tấm nữa: gối đầu lên cánh tay đặt trên thành ghế, nhắm mắt, thợ chụp lại gần chụp cận. Hoặc đứng cạnh ghế ôm bó hoa, xoay nhẹ cho váy bay." },
   ];
   // Nhận dạng tình huống trong khung hình -> các kiểu ảnh hợp (chỉ số trong KIEU, kiểu hợp nhất đứng đầu)
   function nhan_dang(c) {
     const m = c.m;
     if (!m.co) return null;
-    if (K.ngoi(c)) return { ma: "ngoi", ten: "người đang ngồi", goi_y: [3, 6, 7] };
+    if (K.ngoi(c)) return { ma: "ngoi", ten: "người đang ngồi", goi_y: [3, 21, 6, 7] };
     if (m.thay_chan && K.buoc_dai(c)) return { ma: "buoc", ten: "người đang bước đi, thấy cả người", goi_y: [4, 0] };
     if (m.thay_chan || m.thay_goi) return { ma: "dung", ten: "người đang đứng, thấy gần hết người", goi_y: [0, 18, 16, 17] };
     if (m.thay_hong && m.k < 0.2) return { ma: "nua", ten: "khung nửa người", goi_y: [1, 9, 14, 20] };
