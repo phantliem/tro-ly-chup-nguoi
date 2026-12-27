@@ -184,7 +184,7 @@
         { ai: "mau", noi: "Đứng nghiêng người, nhìn ra xa, hai tay thả lỏng hoặc dang nhẹ", them: "" },
         { cuoi: true },
       ], sau: "Tấm nữa: người mẫu ngồi xổm, thợ chụp cũng ngồi xuống ngang tầm, bấm 2x. Tấm người nhỏ: bấm 1x, đặt người ở điểm giao lưới góc dưới bên phải." },
-    { ma: "nam_lan_can", ten: "5 dáng nam ở ban công quán", mo_ta: "Nam, toàn thân, có lan can và ghế cao", kieu: "toan_than",
+    { ma: "nam_lan_can", ten: "5 dáng ở ban công quán", mo_ta: "Toàn thân, quán có lan can và ghế cao", kieu: "toan_than",
       buoc: [
         { ai: "tho", noi: "Lùi ra cho thấy cả người và cả lan can, hạ máy ngang bụng, dựng thẳng máy", them: "Để vườn cây phía sau làm nền, chừa khoảng trống trên đầu.", kiem: K.ca_nguoi },
         { ai: "mau", noi: "Dáng 1 trên 5. Ngồi lên lan can chắc chắn, hai tay chống hai bên, một chân duỗi, một chân co, quay mặt nhìn sang bên", them: "Người thả lỏng, cười tự nhiên. Thợ chụp bấm chụp, xong bấm Xong, tiếp." },

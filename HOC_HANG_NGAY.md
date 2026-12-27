@@ -10,6 +10,8 @@ Việc của phiên chạy theo lịch mỗi ngày (người dùng yêu cầu 27
      của `dao_dien.js` (xem các kiểu sẵn có: `ai` = "mau" | "tho", `noi` ngắn để đọc to, `them` = lý do, `kiem` chỉ dùng các
      hàm `K.*` đã có, kết thúc bằng `{ cuoi: true }`, có `sau`), hoặc bổ sung vào kiểu sẵn có nếu trùng tình huống.
      Thêm kiểu mới ở CUỐI mảng (chỉ số các kiểu cũ dùng trong `nhan_dang` không được đổi). Ghi mã reel vào `da_hoc`.
+   - Người dùng chủ yếu chụp cho NỮ (chốt 27/12/2026): soạn dáng cho nữ. Clip do thợ chụp nam làm mẫu dáng cho khách vẫn là
+     dáng nữ, trừ khi clip nói rõ là dáng nam.
    - Clip không phải chụp người (đồ ăn, quay video, quảng cáo...): ghi mã vào `bo_qua`, không sửa app.
    - Không chép hình, video, nguyên văn dài của kênh vào kho mã. Không đẩy file tải về lên GitHub.
 3. Kiểm tra: `node -e "require('./dao_dien.js')"`, rồi `(python3 -m http.server 8766 &)` và `node cong-cu/thu.js` phải in `DAT`.
