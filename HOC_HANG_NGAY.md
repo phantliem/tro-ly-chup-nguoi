@@ -1,0 +1,21 @@
+# Học hằng ngày từ các trang Facebook
+
+Việc của phiên chạy theo lịch mỗi ngày (người dùng yêu cầu 27/12/2026). Mỗi lần làm đúng các bước sau, không làm gì khác.
+
+1. Đọc `nguon.json`. Với mỗi trang có `"hoc": true`: `python3 cong-cu/fb.py reels "<reels>"` để lấy mã các reel đang hiện.
+   Reel chưa có trong `da_hoc` / `bo_qua` là reel mới. Mỗi ngày học tối đa 4 reel mới (ưu tiên reel mới nhất, chia đều các trang).
+2. Mỗi reel mới: `python3 cong-cu/fb.py tai <mã> <thư mục tạm ngoài kho mã>`, đọc mô tả, xem `<mã>_a.jpg` và `<mã>_b*.jpg`
+   (phụ đề nằm trên hình). Chỉ có hình và phụ đề, không có tiếng: chỗ nào đọc không rõ thì không đoán.
+   - Clip dạy chụp NGƯỜI (tạo dáng, góc máy, bố cục, ánh sáng): tóm lại bằng lời của mình thành một kiểu mới trong mảng `KIEU`
+     của `dao_dien.js` (xem các kiểu sẵn có: `ai` = "mau" | "tho", `noi` ngắn để đọc to, `them` = lý do, `kiem` chỉ dùng các
+     hàm `K.*` đã có, kết thúc bằng `{ cuoi: true }`, có `sau`), hoặc bổ sung vào kiểu sẵn có nếu trùng tình huống.
+     Thêm kiểu mới ở CUỐI mảng (chỉ số các kiểu cũ dùng trong `nhan_dang` không được đổi). Ghi mã reel vào `da_hoc`.
+   - Clip không phải chụp người (đồ ăn, quay video, quảng cáo...): ghi mã vào `bo_qua`, không sửa app.
+   - Không chép hình, video, nguyên văn dài của kênh vào kho mã. Không đẩy file tải về lên GitHub.
+3. Kiểm tra: `node -e "require('./dao_dien.js')"`, rồi `(python3 -m http.server 8766 &)` và `node cong-cu/thu.js` phải in `DAT`.
+   Không đạt thì sửa; vẫn không đạt thì bỏ thay đổi của ngày đó (`git checkout -- .`), không đẩy.
+4. Đạt thì commit (`dao_dien.js`, `nguon.json`) và đẩy lên `main` của `phantliem/tro-ly-chup-nguoi` (trang GitHub Pages tự cập nhật).
+5. Báo cáo ngắn bằng tiếng Việt: học reel nào, thêm/sửa kiểu gì, bỏ qua reel nào, lỗi gì. Không có reel mới thì nói không có.
+
+Giới hạn: Facebook đòi đăng nhập hoặc mạng chặn máy chủ video thì dừng, ghi rõ trong báo cáo (tên máy chủ bị chặn), không tìm
+cách vượt. Chỉ sửa `dao_dien.js` và `nguon.json`; không sửa giao diện, quy tắc khung hình, không đổi cài đặt kho mã.
