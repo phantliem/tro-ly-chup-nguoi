@@ -237,7 +237,16 @@
         { ai: "mau", noi: "Dáng 3 trên 4. Co hai chân lên ghế, ngồi dọc theo ghế. Thẳng lưng lên, một tay đặt lên đầu gối, tay kia đưa lên giữ vành mũ hoặc chạm tóc", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
         { ai: "mau", noi: "Dáng 4 trên 4. Đứng sau ghế, quay lưng về máy. Bước lên trước một bước, hai tay đặt lên thành tựa ghế, cúi đầu nhìn xuống", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
         { cuoi: true },
-      ], sau: "Tấm nữa: gối đầu lên cánh tay đặt trên thành ghế, nhắm mắt, thợ chụp lại gần chụp cận. Hoặc đứng cạnh ghế ôm bó hoa, xoay nhẹ cho váy bay." },
+      ], sau: "Tấm nữa: gối đầu lên cánh tay đặt trên thành ghế, nhắm mắt, thợ chụp lại gần chụp cận. Hoặc đứng cạnh ghế ôm bó hoa, xoay nhẹ cho váy bay." },    { ma: "kien_truc_co", ten: "Kiến trúc cổ, tránh đám đông", mo_ta: "Chùa, lầu, tháp, cổng thành đông người qua lại", kieu: "nua_nguoi",
+      buoc: [
+        { ai: "tho", noi: "Tấm 1. Đừng đứng thẳng chụp ở 1x, tòa nhà sẽ bé xíu. Lùi lại hai mét, ngồi xổm xuống, hất máy lên, bấm nút 2x", them: "Góc thấp hất lên che bớt người qua lại phía sau và làm tòa nhà cao lớn." },
+        { ai: "tho", noi: "Đưa trọn tòa nhà vào khung, đặt người mẫu ở bốn ô lưới góc dưới", them: "Người mẫu đứng nghiêng, một tay cầm quạt hoặc nón đưa lên ngang vai.", kiem: (c) => c.m.dau_tren > 0.3 },
+        { ai: "mau", noi: "Tấm 2. Lên đứng trên cầu hoặc bậc thềm, tựa nhẹ vào lan can, cách thợ chụp khoảng năm bước", them: "" },
+        { ai: "tho", noi: "Bấm nút 3x. Đặt người mẫu ở góc dưới một bên, mái tòa nhà ở góc trên bên kia, thành một đường chéo", them: "Clip dùng 4x; muốn kéo tòa nhà gần hơn nữa thì chụp bằng Camera của máy.", kiem: (c) => Math.abs(c.m.x_giua - 0.5) > 0.12 },
+        { ai: "tho", noi: "Tấm 3. Đi vòng sang bên hông tòa nhà cho vắng người. Thợ chụp ngồi xổm, người mẫu một nửa khung, tòa nhà một nửa khung", them: "Người mẫu đứng nghiêng, quay mặt nhìn về phía tòa nhà." },
+        { ai: "tho", noi: "Tấm nghệ thuật: chuyển sang Camera của máy, bật Chân dung 2x, chạm lấy nét vào tòa nhà để người mẫu mờ nhẹ ở tiền cảnh", them: "App này không làm mờ được nên tấm này phải chụp bằng Camera của máy." },
+        { cuoi: true },
+      ], sau: "Đã đủ 3 tấm. Chỗ quá đông thì đợi vài giây cho người đi khuất sau lưng người mẫu rồi bấm." },
   ];
   // Nhận dạng tình huống trong khung hình -> các kiểu ảnh hợp (chỉ số trong KIEU, kiểu hợp nhất đứng đầu)
   function nhan_dang(c) {

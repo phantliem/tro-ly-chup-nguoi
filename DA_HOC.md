@@ -33,6 +33,7 @@ Mã reel đầy đủ nằm trong `nguon.json`.
 | Bố cục cảnh tuyết; leo núi tuyết (2 clip) | Kiểu Giữa cảnh rộng |
 | Đi ăn món ngon thì chụp thế này (5 góc máy ở bàn ăn) | Kiểu 5 góc máy ở bàn ăn |
 | Mẹo chụp trên ghế đá công viên | Kiểu 4 dáng trên ghế đá công viên |
+| Mẹo chụp kiến trúc cổ, tránh đám đông | Kiểu Kiến trúc cổ, tránh đám đông |
 | Ảnh sinh nhật với số đính đá | Đã xem, chưa đưa vào app (cần đạo cụ riêng) |
 
 ## Trang "Chụp Lúc Được Lúc Không"
