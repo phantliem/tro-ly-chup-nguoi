@@ -254,7 +254,20 @@
         { ai: "tho", noi: "Tấm 3. Trở lại máy dọc, đứng chếch, giơ cao máy, 2x. Chia khung làm đôi: người một nửa, hoa một nửa", them: "Người mẫu chống hai tay lên gối, nghiêng đầu cười.", kiem: (c) => Math.abs(c.m.x_giua - 0.5) > 0.1 },
         { ai: "mau", noi: "Tấm 4. Luống hoa có khe hở thì đừng bỏ qua. Nằm xuống khe hở đó, một tay đưa lên trán, cười", them: "Đừng nằm đè lên hoa. Thợ chụp đứng thẳng phía trên, chụp thẳng từ trên xuống, để 1x." },
         { cuoi: true },
-      ], sau: "Đã đủ 4 tấm. Đội vòng hoa hoặc cài một bông lên tóc cho hợp cảnh." },
+      ], sau: "Đã đủ 4 tấm. Đội vòng hoa hoặc cài một bông lên tóc cho hợp cảnh." },    { ma: "gian_hoa", ten: "9 dáng bên giàn hoa, tường hoa", mo_ta: "Giàn hoa giấy, tường hoa, con đường hoa", kieu: "nua_nguoi",
+      buoc: [
+        { ai: "tho", noi: "Cho người mẫu đứng sát giàn hoa để hoa phủ kín nền. Bấm nút 2x, mắt người mẫu ngang vạch lưới ngang thứ nhất", them: "Dáng toàn thân thì lùi ra, hạ máy ngang bụng. Dáng cận mặt thì đưa một chùm hoa sát ống kính làm tiền cảnh mờ.", kiem: K.nua_nguoi },
+        { ai: "mau", noi: "Dáng 1 trên 9. Đứng nghiêng người sát giàn hoa, hai tay cầm túi phía trước, ngước nhìn lên phía trước", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { ai: "mau", noi: "Dáng 2 trên 9. Ngồi xổm xuống trước giàn hoa, một tay chống cằm, nhìn máy", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { ai: "mau", noi: "Dáng 3 trên 9. Bước đi dọc lối hoa, lưng về phía máy, rồi quay đầu nhìn lại và cười", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { ai: "mau", noi: "Dáng 4 trên 9. Đứng sau một cành hoa, một tay sờ chùm hoa, ngả đầu nhìn máy", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { ai: "mau", noi: "Dáng 5 trên 9. Ngậm nhẹ một cánh hoa trên môi, hai tay thả lỏng, nhìn thẳng máy", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { ai: "mau", noi: "Dáng 6 trên 9. Đứng nghiêng sát hoa, ngửa mặt lên, nhắm mắt lại", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { ai: "mau", noi: "Dáng 7 trên 9. Ngồi xuống, chắp hai bàn tay áp lên một bên má, nghiêng đầu", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { ai: "mau", noi: "Dáng 8 trên 9. Đứng nghiêng, ngước nhìn lên, đưa một tay lên chạm vào chùm hoa phía trên", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { ai: "mau", noi: "Dáng 9 trên 9. Cầm một cành hoa nhỏ, quay lưng về máy rồi ngoái lại nhìn qua vai", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { cuoi: true },
+      ], sau: "Đã đủ 9 dáng. Mặc áo váy trắng hoặc màu nhạt thì người nổi hẳn trên nền hoa đậm màu." },
   ];
   // Nhận dạng tình huống trong khung hình -> các kiểu ảnh hợp (chỉ số trong KIEU, kiểu hợp nhất đứng đầu)
   function nhan_dang(c) {

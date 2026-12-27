@@ -61,6 +61,7 @@ Mã reel đầy đủ nằm trong `nguon.json`.
 | Tạo dáng cho nữ ở nông trại Đà Lạt, bên hàng rào gỗ và bờ đá (clip không có phụ đề từng dáng, mô tả theo hình) | Kiểu 6 dáng bên hàng rào, bờ đá |
 | Mẹo chụp ảnh ở cánh đồng lúa | Kiểu Giữa đồng lúa, đồng cỏ |
 | 4 mẹo bố cục chụp hoa thấp ven đường | Kiểu Bên luống hoa thấp |
+| Tạo dáng với con đường hoa (9 dáng) | Kiểu 9 dáng bên giàn hoa, tường hoa |
 
 | 4 bố cục chụp một quả cam (đồ vật trên bàn) | Thẻ nhắc "Bốn bố cục chụp đồ vật, đồ ăn trên bàn" (không phải chụp người, không có trong Đạo diễn) |
 
