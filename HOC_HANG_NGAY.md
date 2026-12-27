@@ -2,6 +2,8 @@
 
 Việc của phiên chạy theo lịch mỗi ngày (người dùng yêu cầu 27/12/2026). Mỗi lần làm đúng các bước sau, không làm gì khác.
 
+0. `nguon.json` có mảng `cho_hoc` (reel người dùng gửi mà Facebook đòi đăng nhập): mỗi ngày thử `fb.py tai <mã>` MỘT lần cho mỗi reel.
+   Tải được thì học như reel mới, xóa khỏi `cho_hoc` và chuyển dòng của nó trong `DA_HOC.md` sang bảng phù hợp. Vẫn đòi đăng nhập thì để nguyên, không tìm cách vượt.
 1. Đọc `nguon.json`. Với mỗi trang có `"hoc": true`: `python3 cong-cu/fb.py reels "<reels>"` để lấy mã các reel đang hiện.
    Reel chưa có trong `da_hoc` / `bo_qua` là reel mới. Mỗi ngày học tối đa 4 reel mới (ưu tiên reel mới nhất, chia đều các trang).
 2. Mỗi reel mới: `python3 cong-cu/fb.py tai <mã> <thư mục tạm ngoài kho mã>`, đọc mô tả, xem `<mã>_a.jpg` và `<mã>_b*.jpg`

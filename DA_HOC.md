@@ -72,3 +72,10 @@ Mã reel đầy đủ nằm trong `nguon.json`.
 | Chọn đúng mức zoom, ảnh đẹp hơn hẳn | Thẻ nhắc "Chọn mức zoom nào" |
 
 Các reel dạy chụp đồ ăn và quay video của trang này thì bỏ qua.
+
+## Reel đã lưu, chưa học được
+
+| Clip | Tình trạng |
+|---|---|
+| Reel gửi 27/12/2026 (mã 1879390403426533) | Facebook đòi đăng nhập, chưa xem được. Lịch hằng ngày sẽ thử lại |
+| Reel gửi 27/12/2026 (mã 1439031604686342) | Facebook đòi đăng nhập, chưa xem được. Lịch hằng ngày sẽ thử lại |
