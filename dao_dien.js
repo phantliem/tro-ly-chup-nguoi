@@ -221,7 +221,15 @@
         { ai: "tho", noi: "Tấm 4. Tìm lối đi giữa đồng, đứng lệch sang bên để lối đi chạy chéo qua khung, bấm 2x", them: "Đường chéo dài dẫn mắt người xem tới người mẫu." },
         { ai: "mau", noi: "Cứ thong thả bước đi trên lối, không cần nhìn máy", them: "" },
         { cuoi: true },
-      ], sau: "Đã đủ 4 tấm. Trời nắng gắt thì chụp lúc sáng sớm hoặc chiều muộn cho lúa lên màu đẹp." },
+      ], sau: "Đã đủ 4 tấm. Trời nắng gắt thì chụp lúc sáng sớm hoặc chiều muộn cho lúa lên màu đẹp." },    { ma: "goc_ban_an", ten: "5 góc máy ở bàn ăn", mo_ta: "Nhà hàng, bàn nhiều món, chụp cả người lẫn đồ ăn", kieu: "nua_nguoi",
+      buoc: [
+        { ai: "tho", noi: "Góc 1. Ngồi đối diện, để 1x, đừng dùng góc rộng. Căn mắt người mẫu ngang vạch lưới ngang thứ nhất, đồ ăn nằm ở ba ô phía dưới", them: "Góc rộng 0,5x từ xa làm người nhỏ xíu, bàn méo.", kiem: K.nua_nguoi },
+        { ai: "tho", noi: "Góc 2. Đứng dậy, bước sang góc chéo bên cạnh bàn, giơ cao điện thoại. Đặt mặt người mẫu ở điểm giao lưới phía trên bên phải", them: "Người mẫu nâng ly hoặc chén lên ngang má, cười." },
+        { ai: "tho", noi: "Góc 3. Người mẫu ngồi nghiêng, quay mặt lại. Thợ chụp lùi ra phía sau bên cạnh, giơ cao máy, bấm nút 2x. Người một nửa khung, đồ ăn một nửa", them: "Người mẫu chống tay lên cằm, nhìn xuống bàn hoặc nhìn máy.", kiem: (c) => Math.abs(c.m.x_giua - 0.5) > 0.1 },
+        { ai: "tho", noi: "Góc 4. Chính diện: đừng dí máy cận mặt. Lùi điện thoại ra xa, bấm nút 1,5x, giơ cao máy lên một chút", them: "Người mẫu cầm thìa hoặc đũa đưa lên cạnh mặt, nháy mắt.", kiem: K.nua_nguoi },
+        { ai: "mau", noi: "Góc 5. Hai tay bưng đĩa món chính, nghiêng mặt đĩa về phía máy, đưa đĩa ra trước", them: "Tấm này cần góc rộng 0,5x: chuyển sang Camera của máy, đặt đĩa ở sáu ô lưới phía dưới, mặt ở phía trên." },
+        { cuoi: true },
+      ], sau: "Đã đủ 5 góc. Chụp nhanh trước khi đồ ăn nguội; dọn giấy ăn, điện thoại ra khỏi khung." },
   ];
   // Nhận dạng tình huống trong khung hình -> các kiểu ảnh hợp (chỉ số trong KIEU, kiểu hợp nhất đứng đầu)
   function nhan_dang(c) {
@@ -230,7 +238,7 @@
     if (K.ngoi(c)) return { ma: "ngoi", ten: "người đang ngồi", goi_y: [3, 6, 7] };
     if (m.thay_chan && K.buoc_dai(c)) return { ma: "buoc", ten: "người đang bước đi, thấy cả người", goi_y: [4, 0] };
     if (m.thay_chan || m.thay_goi) return { ma: "dung", ten: "người đang đứng, thấy gần hết người", goi_y: [0, 18, 16, 17] };
-    if (m.thay_hong && m.k < 0.2) return { ma: "nua", ten: "khung nửa người", goi_y: [1, 9, 14, 13] };
+    if (m.thay_hong && m.k < 0.2) return { ma: "nua", ten: "khung nửa người", goi_y: [1, 9, 14, 20] };
     return { ma: "can", ten: "khung cận mặt", goi_y: [8, 2] };
   }
   const DaoDien = { KIEU, K, nhan_dang };

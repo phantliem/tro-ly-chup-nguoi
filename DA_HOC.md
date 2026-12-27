@@ -31,6 +31,7 @@ Mã reel đầy đủ nằm trong `nguon.json`.
 | 3 bố cục với công trình kiến trúc | Kiểu Trước công trình cao |
 | Chụp với cây thông Noel (2 clip) | Kiểu Bên cây thông, cây lớn |
 | Bố cục cảnh tuyết; leo núi tuyết (2 clip) | Kiểu Giữa cảnh rộng |
+| Đi ăn món ngon thì chụp thế này (5 góc máy ở bàn ăn) | Kiểu 5 góc máy ở bàn ăn |
 | Ảnh sinh nhật với số đính đá | Đã xem, chưa đưa vào app (cần đạo cụ riêng) |
 
 ## Trang "Chụp Lúc Được Lúc Không"
