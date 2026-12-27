@@ -42,27 +42,43 @@
     {
       "ten": "Tạp Hoá Digital",
       "reels": "https://www.facebook.com/profile.php?id=61560985132074&sk=reels_tab",
-      "hoc": false,
-      "ly_do": "Trang chủ yếu dạy chụp đồ ăn và quay video; chỉ học các reel người dùng gửi lẻ (đã học reel bố cục ảnh du lịch).",
+      "hoc": true,
+      "ly_do": "Trang có cả clip chụp đồ ăn, quay video: chỉ học reel về chụp người, bố cục, ánh sáng, chỉnh màu; reel khác ghi vào bo_qua.",
       "da_hoc": [
         "1836584900961339",
         "1631532162091104",
         "1648301286734438"
       ],
       "bo_qua": []
-    }
-  ],
-  "reel_le": [
+    },
     {
-      "ma": "1862704111556368",
+      "ten": "Tips Chụp Ảnh",
+      "reels": "https://www.facebook.com/profile.php?id=100066423072608&sk=reels_tab",
+      "hoc": true,
+      "da_hoc": [
+        "1862704111556368"
+      ],
+      "bo_qua": [],
       "ghi_chu": "Người dùng gửi 27/12/2026: sửa dáng sai ở quán cà phê (không gù lưng, cầm ly một tay, đỡ má một tay)."
     },
     {
-      "ma": "2163295204396760",
+      "ten": "Tiến Đà Lạt",
+      "reels": "https://www.facebook.com/profile.php?id=100068686688652&sk=reels_tab",
+      "hoc": true,
+      "da_hoc": [
+        "2163295204396760"
+      ],
+      "bo_qua": [],
       "ghi_chu": "Người dùng gửi 27/12/2026: dáng (cho nữ, thợ chụp nam làm mẫu) ở quán cà phê có lan can, ghế cao; clip không có phụ đề từng dáng, mô tả theo hình."
     },
     {
-      "ma": "1719297629743408",
+      "ten": "Khung Hình Đắt View",
+      "reels": "https://www.facebook.com/profile.php?id=61597656526717&sk=reels_tab",
+      "hoc": true,
+      "da_hoc": [
+        "1719297629743408"
+      ],
+      "bo_qua": [],
       "ghi_chu": "Người dùng gửi 27/12/2026: 4 bố cục chụp một quả cam (đồ vật trên bàn) -> thẻ nhắc, không phải chụp người."
     }
   ]

@@ -3,6 +3,19 @@
 Các clip đã xem (chỉ hình và phụ đề, không có tiếng) và nội dung đã đưa vào chế độ Đạo diễn của app. Cập nhật mỗi lần học.
 Mã reel đầy đủ nằm trong `nguon.json`.
 
+## Các trang đang học hằng ngày
+
+Địa chỉ đầy đủ nằm trong `nguon.json`. Mỗi sáng lịch tự động mở mục Reels của từng trang, học tối đa 4 reel mới.
+
+| Trang | Nội dung |
+|---|---|
+| Chụp Ảnh Dễ Quá Đi | Bố cục, tạo dáng theo cảnh |
+| Chụp Lúc Được Lúc Không | Tạo dáng, bố cục ở quán, điểm du lịch |
+| Tạp Hoá Digital | Bố cục, lỗi cần tránh, chỉnh màu (bỏ qua clip đồ ăn, quay video) |
+| Tips Chụp Ảnh | Sửa dáng sai |
+| Tiến Đà Lạt | Thợ chụp làm mẫu dáng cho khách nữ |
+| Khung Hình Đắt View | Bố cục chụp bằng điện thoại |
+
 ## Trang "Chụp Ảnh Dễ Quá Đi"
 
 | Clip | Đã đưa vào app |
@@ -33,7 +46,7 @@ Mã reel đầy đủ nằm trong `nguon.json`.
 | Ảnh đón giao thừa (chụp đôi) | Đã xem, chưa đưa vào app (app chỉ nhận một người) |
 | Ảnh sinh nhật với số tuổi | Đã xem, chưa đưa vào app (cần đạo cụ riêng) |
 
-## Reel lẻ người dùng gửi
+## Reel của các trang "Tips Chụp Ảnh", "Tiến Đà Lạt", "Khung Hình Đắt View"
 
 | Clip | Đã đưa vào app |
 |---|---|
@@ -42,7 +55,7 @@ Mã reel đầy đủ nằm trong `nguon.json`.
 
 | 4 bố cục chụp một quả cam (đồ vật trên bàn) | Thẻ nhắc "Bốn bố cục chụp đồ vật, đồ ăn trên bàn" (không phải chụp người, không có trong Đạo diễn) |
 
-## Trang "Tạp Hoá Digital" (chỉ học reel người dùng gửi lẻ)
+## Trang "Tạp Hoá Digital"
 
 | Clip | Đã đưa vào app |
 |---|---|
@@ -50,4 +63,4 @@ Mã reel đầy đủ nằm trong `nguon.json`.
 | Những lỗi cần tránh khi chụp ảnh (6 lỗi) | Thẻ nhắc "Sáu lỗi cần tránh khi chụp người" |
 | Công thức chỉnh màu cho người mới | Thẻ nhắc "Chỉnh màu sau khi chụp" |
 
-Các reel khác của trang này dạy chụp đồ ăn và quay video, chưa học.
+Các reel dạy chụp đồ ăn và quay video của trang này thì bỏ qua.
