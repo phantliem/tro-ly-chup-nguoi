@@ -133,6 +133,20 @@
         { ai: "mau", noi: "Đứng nghiêng người, quay mặt nhìn về phía địa danh", them: "Có thể cầm một món đồ nhỏ, tay thả lỏng." },
         { cuoi: true },
       ], sau: "Tấm nữa: đặt người và địa danh cùng ở vùng giữa khung, người quay lưng nhìn về địa danh." },
+    { ma: "bien_ten", ten: "Bên biển tên địa danh", mo_ta: "8 dáng liên tiếp cạnh biển tên, bức tường check-in", kieu: "toan_than",
+      buoc: [
+        { ai: "tho", noi: "Lùi ra, bấm nút 2x, lấy cả người và trọn biển tên vào khung", them: "Đừng cắt mất chữ trên biển và bàn chân người mẫu.", kiem: K.ca_nguoi },
+        { ai: "mau", noi: "Đứng sát một bên biển tên, đừng đứng che chữ, người hơi nghiêng về phía biển", them: "Đứng thẳng đơ giơ hai ngón tay là dáng nên bỏ." },
+        { ai: "mau", noi: "Dáng 1 trên 8. Một tay đưa lên che nắng ngang trán, đá nhẹ một chân ra trước", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp để sang dáng kế." },
+        { ai: "mau", noi: "Dáng 2 trên 8. Một tay giơ cao lên trời, nâng một chân ra sau", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp để sang dáng kế." },
+        { ai: "mau", noi: "Dáng 3 trên 8. Đưa hai tay chỉ về phía biển tên", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp để sang dáng kế." },
+        { ai: "mau", noi: "Dáng 4 trên 8. Đưa một ngón tay chỉ vào biển tên, mặt quay nhìn biển", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp để sang dáng kế." },
+        { ai: "mau", noi: "Dáng 5 trên 8. Bắn tim bằng ngón tay ở sát má", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp để sang dáng kế." },
+        { ai: "mau", noi: "Dáng 6 trên 8. Một tay che miệng cười, nâng một chân ra sau", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp để sang dáng kế." },
+        { ai: "mau", noi: "Dáng 7 trên 8. Một tay giữ vành mũ, hơi cúi đầu", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp để sang dáng kế." },
+        { ai: "mau", noi: "Dáng 8 trên 8. Một tay bắn tim, tay kia cầm túi buông xuống", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp để sang dáng kế." },
+        { cuoi: true },
+      ], sau: "Đã đủ 8 dáng. Xem lại và chụp bù dáng nào chưa ưng." },
   ];
   // Nhận dạng tình huống trong khung hình -> các kiểu ảnh hợp (chỉ số trong KIEU, kiểu hợp nhất đứng đầu)
   function nhan_dang(c) {
@@ -140,7 +154,7 @@
     if (!m.co) return null;
     if (K.ngoi(c)) return { ma: "ngoi", ten: "người đang ngồi", goi_y: [3, 6, 7] };
     if (m.thay_chan && K.buoc_dai(c)) return { ma: "buoc", ten: "người đang bước đi, thấy cả người", goi_y: [4, 0] };
-    if (m.thay_chan || m.thay_goi) return { ma: "dung", ten: "người đang đứng, thấy gần hết người", goi_y: [0, 5, 10] };
+    if (m.thay_chan || m.thay_goi) return { ma: "dung", ten: "người đang đứng, thấy gần hết người", goi_y: [0, 5, 11, 10] };
     if (m.thay_hong && m.k < 0.2) return { ma: "nua", ten: "khung nửa người", goi_y: [1, 9, 8] };
     return { ma: "can", ten: "khung cận mặt", goi_y: [8, 2] };
   }
