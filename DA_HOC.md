@@ -1,0 +1,44 @@
+# Danh sách đã học
+
+Các clip đã xem (chỉ hình và phụ đề, không có tiếng) và nội dung đã đưa vào chế độ Đạo diễn của app. Cập nhật mỗi lần học.
+Mã reel đầy đủ nằm trong `nguon.json`.
+
+## Trang "Chụp Ảnh Dễ Quá Đi"
+
+| Clip | Đã đưa vào app |
+|---|---|
+| Mẹo chụp khi gặp lan can | Thẻ nhắc 4 cách chụp cạnh lan can; kiểu Tựa lan can |
+| Không biết tạo dáng thì thử cách này | Đứng nghiêng (bắt chéo chân), Tựa tường, Ngồi bậc thang, Ngồi dưới đất |
+| 5 tư thế ở thị trấn cổ | Các "tấm tiếp theo" của Tựa lan can, Đứng nghiêng, Ngồi ghế dài |
+| Tìm ánh sáng bằng bàn tay | Kiểu Tìm ánh sáng bằng bàn tay |
+| Chụp thon gọn ở quán tráng miệng | Dáng tay đỡ mặt, ngồi nghiêng duỗi chân (gộp vào các kiểu ngồi) |
+| 8 dáng ở biển tên địa danh | Kiểu Bên biển tên địa danh |
+| 3 bố cục với công trình kiến trúc | Kiểu Trước công trình cao |
+| Chụp với cây thông Noel (2 clip) | Kiểu Bên cây thông, cây lớn |
+| Bố cục cảnh tuyết; leo núi tuyết (2 clip) | Kiểu Giữa cảnh rộng |
+| Ảnh sinh nhật với số đính đá | Đã xem, chưa đưa vào app (cần đạo cụ riêng) |
+
+## Trang "Chụp Lúc Được Lúc Không"
+
+| Clip | Đã đưa vào app |
+|---|---|
+| Tư thế ngồi thon gọn, chân dài | Kiểu Ngồi ghế dài |
+| Bố cục check-in địa danh | Kiểu Check-in địa danh |
+| Bố cục ở quán cà phê | Kiểu Ngồi bàn quán cà phê |
+| Tư thế ở điểm du lịch | "Tấm tiếp theo" của Đứng nghiêng |
+| Tạo dáng tại nhà hàng | Kiểu 6 dáng tay ở bàn ăn |
+| Chụp khi dùng bữa tại nhà hàng | "Tấm tiếp theo" của 6 dáng tay ở bàn ăn (giơ máy cao, 1,5x) |
+| Mẹo chụp Giáng sinh | "Tấm tiếp theo" của Ngồi dưới đất (tay chống ra sau, túi che đùi) |
+| Góc rộng khi đội mũ | Đã xem, chưa đưa vào app (cần góc rộng 0,5x, app không có) |
+| Ảnh đón giao thừa (chụp đôi) | Đã xem, chưa đưa vào app (app chỉ nhận một người) |
+| Ảnh sinh nhật với số tuổi | Đã xem, chưa đưa vào app (cần đạo cụ riêng) |
+
+## Reel lẻ người dùng gửi
+
+| Clip | Đã đưa vào app |
+|---|---|
+| Sửa dáng sai ở quán cà phê | 6 dáng tay ở bàn ăn: ngồi thẳng lưng, cầm ly một tay cạnh mặt, đỡ má một tay |
+
+## Trang đã lưu nhưng chưa học
+
+- "Tạp Hoá Digital": chụp đồ ăn và quay video, không dạy chụp người.

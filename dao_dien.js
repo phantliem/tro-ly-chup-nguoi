@@ -107,7 +107,7 @@
         { ai: "mau", noi: "Hai tay khép lại đặt sang bên kia, nghiêng đầu", them: "Tay và chân về hai phía cho dáng cân." },
         { ai: "tho", noi: "Hạ máy thấp ngang mặt người mẫu, dựng thẳng máy", them: "Chụp từ trên xuống làm đầu to, chân ngắn.", kiem: K.may_thang },
         { cuoi: true },
-      ], sau: "Tấm nữa: duỗi hai chân ra bắt chéo lại về phía máy, một tay chống cằm." },
+      ], sau: "Tấm nữa: duỗi hai chân ra bắt chéo lại về phía máy, một tay chống cằm. Hoặc hai tay chống ra phía sau, đặt túi xách che phần đùi." },
     { ma: "tim_sang", ten: "Tìm ánh sáng bằng bàn tay", mo_ta: "Cận mặt ngoài trời, mặt đang tối", kieu: "nua_nguoi",
       buoc: [
         { ai: "mau", noi: "Giơ một bàn tay ra trước mặt, lòng bàn tay hướng vào mình", them: "Bàn tay cho thấy ánh sáng rơi lên mặt như thế nào." },
@@ -147,6 +147,43 @@
         { ai: "mau", noi: "Dáng 8 trên 8. Một tay bắn tim, tay kia cầm túi buông xuống", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp để sang dáng kế." },
         { cuoi: true },
       ], sau: "Đã đủ 8 dáng. Xem lại và chụp bù dáng nào chưa ưng." },
+    { ma: "cong_trinh", ten: "Trước công trình cao", mo_ta: "Tháp, tòa nhà, tượng đài ngay phía sau", kieu: "toan_than", cao_min: 0.25,
+      buoc: [
+        { ai: "mau", noi: "Đừng đứng chính giữa che công trình. Đứng lệch sang một bên", them: "Người đứng thẳng hàng với tháp thì tháp như mọc trên đầu." },
+        { ai: "tho", noi: "Lùi lại ba bước rồi bấm nút 2x", them: "Lùi ra và zoom lên kéo công trình lại gần người, cả hai cùng to rõ." },
+        { ai: "tho", noi: "Đặt người mẫu trên vạch lưới một phần ba, công trình ở phần còn lại", them: "", kiem: (c) => Math.min(Math.abs(c.m.x_giua - 1 / 3), Math.abs(c.m.x_giua - 2 / 3)) < 0.09 },
+        { ai: "tho", noi: "Hạ thấp máy cho đến khi thấy trọn đỉnh công trình, dựng thẳng máy", them: "Người mẫu đang ngồi thì thợ chụp cũng lùi ba bước và hạ máy thấp hơn nữa.", kiem: K.may_thang },
+        { ai: "mau", noi: "Nghiêng người về phía công trình, một tay đưa lên, cười", them: "", kiem: K.tay_len },
+        { cuoi: true },
+      ], sau: "Công trình quá cao không lọt khung: chuyển sang Camera của máy, bật góc rộng 0,5x và hạ thấp máy." },
+    { ma: "cay_cao", ten: "Bên cây thông, cây lớn", mo_ta: "Cây thông Noel, cây hoa, cổng trang trí", kieu: "nua_nguoi",
+      buoc: [
+        { ai: "mau", noi: "Đừng đứng chính diện ngay trước cây. Đứng sang bên cạnh, bước chéo ra phía trước một bước", them: "Đứng dán vào cây làm người chìm vào nền." },
+        { ai: "tho", noi: "Hạ máy xuống ngang bụng người mẫu, bấm nút 1,5x", them: "Máy thấp cho thấy ngọn cây và làm người cao lên." },
+        { ai: "tho", noi: "Chia khung làm hai nửa: người một nửa, cây một nửa", them: "Chụp toàn thân thì đặt người trên vạch lưới một phần ba.", kiem: (c) => Math.abs(c.m.x_giua - 0.5) > 0.12 },
+        { ai: "mau", noi: "Xoay vai chéo về phía máy, một tay đưa lên chạm cành cây hoặc đồ trang trí", them: "", kiem: K.tay_len },
+        { cuoi: true },
+      ], sau: "Tấm nữa: thợ chụp đưa một cành cây sát ống kính làm tiền cảnh mờ. Hoặc người mẫu ngồi xuống, thợ chụp đi sang góc chéo, đặt người ở các ô lưới phía dưới." },
+    { ma: "dang_ban_an", ten: "6 dáng tay ở bàn ăn", mo_ta: "Ngồi nhà hàng, quán nước, có đồ ăn trên bàn", kieu: "nua_nguoi",
+      buoc: [
+        { ai: "tho", noi: "Ngồi đối diện, cách hai sải tay, nâng máy ngang trán người mẫu, bấm nút 1,5x", them: "Lấy cả đĩa đồ ăn ở phần dưới khung.", kiem: K.nua_nguoi },
+        { ai: "mau", noi: "Ngồi thẳng lưng, dùng tay chống nhẹ lên bàn để nâng người, đừng gù lưng", them: "Gù lưng làm vai to và cổ ngắn." },
+        { ai: "mau", noi: "Dáng 1 trên 6. Một tay chống lên bàn, tay kia chống cằm", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp để sang dáng kế." },
+        { ai: "mau", noi: "Dáng 2 trên 6. Một tay chạm cốc nước, tay kia cầm thìa áp nhẹ vào má", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp để sang dáng kế." },
+        { ai: "mau", noi: "Dáng 3 trên 6. Hai tay gác lên thành ghế, ngồi nghiêng sang một bên", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp để sang dáng kế." },
+        { ai: "mau", noi: "Dáng 4 trên 6. Một tay đặt nhẹ lên bàn, tay kia chống hờ dưới cằm", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp để sang dáng kế." },
+        { ai: "mau", noi: "Dáng 5 trên 6. Đan hai bàn tay vào nhau, chống nhẹ dưới cằm", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp để sang dáng kế." },
+        { ai: "mau", noi: "Dáng 6 trên 6. Một tay cầm ly đưa lên cạnh mặt, đừng cầm ly bằng cả hai tay", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp để sang dáng kế." },
+        { cuoi: true },
+      ], sau: "Chờ đồ ăn lên: thợ chụp giơ máy lên cao, bấm 1,5x; người mẫu chạm nhẹ bàn tay lên má rồi cúi đầu. Đỡ má thì chỉ dùng một tay." },
+    { ma: "canh_rong", ten: "Giữa cảnh rộng", mo_ta: "Núi, tuyết, biển, đồng trống", kieu: "toan_than", cao_min: 0.18,
+      buoc: [
+        { ai: "tho", noi: "Đứng cách người mẫu khoảng bốn mét, bấm nút 3x", them: "Chụp sát ở 1x làm người chiếm hết khung, mất cảnh." },
+        { ai: "tho", noi: "Đặt người mẫu ở hai ô lưới giữa phía dưới, cảnh chiếm phần trên", them: "Có con dốc hay bờ suối thì đặt người ở phía dưới dốc, trên một vạch lưới.", kiem: (c) => c.m.thay_chan && c.m.dau_tren > 0.3 },
+        { ai: "tho", noi: "Hạ thấp máy để lấy cả núi và trời, dựng thẳng máy", them: "Chụp chúc xuống chỉ thấy mặt đất, không thấy hậu cảnh.", kiem: K.may_thang },
+        { ai: "mau", noi: "Đứng nghiêng người, nhìn ra xa, hai tay thả lỏng hoặc dang nhẹ", them: "" },
+        { cuoi: true },
+      ], sau: "Tấm nữa: người mẫu ngồi xổm, thợ chụp cũng ngồi xuống ngang tầm, bấm 2x. Tấm người nhỏ: bấm 1x, đặt người ở điểm giao lưới góc dưới bên phải." },
   ];
   // Nhận dạng tình huống trong khung hình -> các kiểu ảnh hợp (chỉ số trong KIEU, kiểu hợp nhất đứng đầu)
   function nhan_dang(c) {
@@ -154,8 +191,8 @@
     if (!m.co) return null;
     if (K.ngoi(c)) return { ma: "ngoi", ten: "người đang ngồi", goi_y: [3, 6, 7] };
     if (m.thay_chan && K.buoc_dai(c)) return { ma: "buoc", ten: "người đang bước đi, thấy cả người", goi_y: [4, 0] };
-    if (m.thay_chan || m.thay_goi) return { ma: "dung", ten: "người đang đứng, thấy gần hết người", goi_y: [0, 5, 11, 10] };
-    if (m.thay_hong && m.k < 0.2) return { ma: "nua", ten: "khung nửa người", goi_y: [1, 9, 8] };
+    if (m.thay_chan || m.thay_goi) return { ma: "dung", ten: "người đang đứng, thấy gần hết người", goi_y: [0, 5, 11, 12] };
+    if (m.thay_hong && m.k < 0.2) return { ma: "nua", ten: "khung nửa người", goi_y: [1, 9, 14, 13] };
     return { ma: "can", ten: "khung cận mặt", goi_y: [8, 2] };
   }
   const DaoDien = { KIEU, K, nhan_dang };

@@ -1,14 +1,57 @@
 {
   "ghi_chu": "Các trang Facebook người dùng gửi để học cách chụp hình, tạo dáng. da_hoc = reel đã xem và đã đưa vào dao_dien.js; bo_qua = đã xem tiêu đề, không phải chụp người.",
   "trang": [
-    { "ten": "Chụp Ảnh Dễ Quá Đi", "reels": "https://www.facebook.com/profile.php?id=61569233846393&sk=reels_tab", "hoc": true,
-      "da_hoc": ["4737635516495323", "1761852245274599", "1476496207273431", "1208442294871889", "2686015971828096", "1853333849144959"],
-      "bo_qua": [] },
-    { "ten": "Chụp Lúc Được Lúc Không", "reels": "https://www.facebook.com/chuplucduocluckhong/reels/", "hoc": true,
-      "da_hoc": ["29629092226771954", "1548967413813784", "1189518423581969", "1159091277008548"],
-      "bo_qua": [] },
-    { "ten": "Tạp Hoá Digital", "reels": "https://www.facebook.com/profile.php?id=61560985132074&sk=reels_tab", "hoc": false,
+    {
+      "ten": "Chụp Ảnh Dễ Quá Đi",
+      "reels": "https://www.facebook.com/profile.php?id=61569233846393&sk=reels_tab",
+      "hoc": true,
+      "da_hoc": [
+        "4737635516495323",
+        "1761852245274599",
+        "1476496207273431",
+        "1208442294871889",
+        "2686015971828096",
+        "1853333849144959",
+        "1582679250364466",
+        "29241644952203791",
+        "1145104571730493",
+        "2205735600052001",
+        "1016629677709349",
+        "1598485338829491"
+      ],
+      "bo_qua": []
+    },
+    {
+      "ten": "Chụp Lúc Được Lúc Không",
+      "reels": "https://www.facebook.com/chuplucduocluckhong/reels/",
+      "hoc": true,
+      "da_hoc": [
+        "29629092226771954",
+        "1548967413813784",
+        "1189518423581969",
+        "1159091277008548",
+        "2391250858379931",
+        "29923876697249752",
+        "1824489595440148",
+        "1186199163944189",
+        "2166187114769822",
+        "1528607049188573"
+      ],
+      "bo_qua": []
+    },
+    {
+      "ten": "Tạp Hoá Digital",
+      "reels": "https://www.facebook.com/profile.php?id=61560985132074&sk=reels_tab",
+      "hoc": false,
       "ly_do": "Trang dạy chụp đồ ăn và quay video, không dạy chụp người; chờ người dùng quyết định có thêm mục chụp đồ ăn không.",
-      "da_hoc": [], "bo_qua": [] }
+      "da_hoc": [],
+      "bo_qua": []
+    }
+  ],
+  "reel_le": [
+    {
+      "ma": "1862704111556368",
+      "ghi_chu": "Người dùng gửi 27/12/2026: sửa dáng sai ở quán cà phê (không gù lưng, cầm ly một tay, đỡ má một tay)."
+    }
   ]
 }
