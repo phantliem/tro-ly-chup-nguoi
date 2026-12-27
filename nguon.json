@@ -43,8 +43,10 @@
       "ten": "Tạp Hoá Digital",
       "reels": "https://www.facebook.com/profile.php?id=61560985132074&sk=reels_tab",
       "hoc": false,
-      "ly_do": "Trang dạy chụp đồ ăn và quay video, không dạy chụp người; chờ người dùng quyết định có thêm mục chụp đồ ăn không.",
-      "da_hoc": [],
+      "ly_do": "Trang chủ yếu dạy chụp đồ ăn và quay video; chỉ học các reel người dùng gửi lẻ (đã học reel bố cục ảnh du lịch).",
+      "da_hoc": [
+        "1836584900961339"
+      ],
       "bo_qua": []
     }
   ],

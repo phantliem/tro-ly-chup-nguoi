@@ -194,6 +194,14 @@
         { ai: "mau", noi: "Dáng 5 trên 5. Tựa hờ vào ghế cao, một chân duỗi thẳng, chân kia co đặt lên thanh ghế, một tay vuốt tóc", them: "Người thả lỏng, cười tự nhiên. Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
         { cuoi: true },
       ], sau: "Đã đủ 5 dáng. Chỉ ngồi lên lan can khi lan can chắc và thấp; không chắc thì bỏ dáng 1." },
+    { ma: "du_lich", ten: "Ảnh du lịch có chiều sâu", mo_ta: "Người và cảnh đẹp phía sau: hoàng hôn, biển, cây, cầu", kieu: "toan_than", cao_min: 0.2,
+      buoc: [
+        { ai: "tho", noi: "Hậu cảnh có một vật nổi bật như cái cây, ngọn tháp, cây cầu: đặt vật đó trên vạch lưới dọc một bên, người mẫu trên vạch dọc bên kia", them: "Hậu cảnh chỉ đẹp chung như hoàng hôn, mặt biển: để cảnh lấp đầy nửa trên khung, người mẫu đứng giữa." },
+        { ai: "tho", noi: "Đặt người mẫu hơi thấp xuống trong khung, đầu nằm dưới vạch lưới ngang thứ nhất", them: "Phần trên dành cho cảnh, ảnh sẽ rõ cả người lẫn cảnh và có không khí hơn.", kiem: (c) => c.m.dau_tren > 0.3 },
+        { ai: "tho", noi: "Trong khung có lan can, bức tường, mép đường thì đừng chụp chính diện. Bước sang bên, xoay máy cho các đường đó chạy chéo và chụm về phía người mẫu", them: "Các đường hội tụ dẫn mắt người xem vào người mẫu, ảnh có chiều sâu." },
+        { ai: "mau", noi: "Đứng thả lỏng, nhìn ra phía cảnh hoặc quay lại nhìn máy", them: "Quay lưng nhìn cảnh cũng là một tấm đẹp." },
+        { cuoi: true },
+      ], sau: "Tấm nữa: giữ nguyên khung, người mẫu quay lưng, một tay đưa lên che nắng nhìn về phía cảnh." },
   ];
   // Nhận dạng tình huống trong khung hình -> các kiểu ảnh hợp (chỉ số trong KIEU, kiểu hợp nhất đứng đầu)
   function nhan_dang(c) {
@@ -201,7 +209,7 @@
     if (!m.co) return null;
     if (K.ngoi(c)) return { ma: "ngoi", ten: "người đang ngồi", goi_y: [3, 6, 7] };
     if (m.thay_chan && K.buoc_dai(c)) return { ma: "buoc", ten: "người đang bước đi, thấy cả người", goi_y: [4, 0] };
-    if (m.thay_chan || m.thay_goi) return { ma: "dung", ten: "người đang đứng, thấy gần hết người", goi_y: [0, 5, 16, 11] };
+    if (m.thay_chan || m.thay_goi) return { ma: "dung", ten: "người đang đứng, thấy gần hết người", goi_y: [0, 5, 16, 17] };
     if (m.thay_hong && m.k < 0.2) return { ma: "nua", ten: "khung nửa người", goi_y: [1, 9, 14, 13] };
     return { ma: "can", ten: "khung cận mặt", goi_y: [8, 2] };
   }
