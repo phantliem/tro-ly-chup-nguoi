@@ -38,6 +38,7 @@ Mã reel đầy đủ nằm trong `nguon.json`.
 | Clip | Đã đưa vào app |
 |---|---|
 | Sửa dáng sai ở quán cà phê | 6 dáng tay ở bàn ăn: ngồi thẳng lưng, cầm ly một tay cạnh mặt, đỡ má một tay |
+| Tạo dáng nam ở quán cà phê có lan can (clip không có phụ đề từng dáng, mô tả theo hình) | Kiểu 5 dáng nam ở ban công quán |
 
 ## Trang đã lưu nhưng chưa học
 

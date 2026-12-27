@@ -184,6 +184,16 @@
         { ai: "mau", noi: "Đứng nghiêng người, nhìn ra xa, hai tay thả lỏng hoặc dang nhẹ", them: "" },
         { cuoi: true },
       ], sau: "Tấm nữa: người mẫu ngồi xổm, thợ chụp cũng ngồi xuống ngang tầm, bấm 2x. Tấm người nhỏ: bấm 1x, đặt người ở điểm giao lưới góc dưới bên phải." },
+    { ma: "nam_lan_can", ten: "5 dáng nam ở ban công quán", mo_ta: "Nam, toàn thân, có lan can và ghế cao", kieu: "toan_than",
+      buoc: [
+        { ai: "tho", noi: "Lùi ra cho thấy cả người và cả lan can, hạ máy ngang bụng, dựng thẳng máy", them: "Để vườn cây phía sau làm nền, chừa khoảng trống trên đầu.", kiem: K.ca_nguoi },
+        { ai: "mau", noi: "Dáng 1 trên 5. Ngồi lên lan can chắc chắn, hai tay chống hai bên, một chân duỗi, một chân co, quay mặt nhìn sang bên", them: "Người thả lỏng, cười tự nhiên. Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { ai: "mau", noi: "Dáng 2 trên 5. Đứng tựa lưng vào lan can, một tay khoác lên lan can, bắt chéo chân, tay kia đưa lên chạm gáy", them: "Người thả lỏng, cười tự nhiên. Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { ai: "mau", noi: "Dáng 3 trên 5. Đứng nghiêng, một tay vịn lan can, bước chéo một chân lên trước, tay kia nắm vạt áo, ngước nhìn lên", them: "Người thả lỏng, cười tự nhiên. Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { ai: "mau", noi: "Dáng 4 trên 5. Chống khuỷu tay lên lưng ghế, tay kia chống cằm, một chân duỗi ra sau", them: "Người thả lỏng, cười tự nhiên. Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { ai: "mau", noi: "Dáng 5 trên 5. Tựa hờ vào ghế cao, một chân duỗi thẳng, chân kia co đặt lên thanh ghế, một tay vuốt tóc", them: "Người thả lỏng, cười tự nhiên. Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { cuoi: true },
+      ], sau: "Đã đủ 5 dáng. Chỉ ngồi lên lan can khi lan can chắc và thấp; không chắc thì bỏ dáng 1." },
   ];
   // Nhận dạng tình huống trong khung hình -> các kiểu ảnh hợp (chỉ số trong KIEU, kiểu hợp nhất đứng đầu)
   function nhan_dang(c) {
@@ -191,7 +201,7 @@
     if (!m.co) return null;
     if (K.ngoi(c)) return { ma: "ngoi", ten: "người đang ngồi", goi_y: [3, 6, 7] };
     if (m.thay_chan && K.buoc_dai(c)) return { ma: "buoc", ten: "người đang bước đi, thấy cả người", goi_y: [4, 0] };
-    if (m.thay_chan || m.thay_goi) return { ma: "dung", ten: "người đang đứng, thấy gần hết người", goi_y: [0, 5, 11, 12] };
+    if (m.thay_chan || m.thay_goi) return { ma: "dung", ten: "người đang đứng, thấy gần hết người", goi_y: [0, 5, 16, 11] };
     if (m.thay_hong && m.k < 0.2) return { ma: "nua", ten: "khung nửa người", goi_y: [1, 9, 14, 13] };
     return { ma: "can", ten: "khung cận mặt", goi_y: [8, 2] };
   }
