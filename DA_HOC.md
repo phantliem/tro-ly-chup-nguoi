@@ -48,5 +48,6 @@ Mã reel đầy đủ nằm trong `nguon.json`.
 |---|---|
 | Mẹo chụp ảnh du lịch đẹp và có chiều sâu | Kiểu Ảnh du lịch có chiều sâu |
 | Những lỗi cần tránh khi chụp ảnh (6 lỗi) | Thẻ nhắc "Sáu lỗi cần tránh khi chụp người" |
+| Công thức chỉnh màu cho người mới | Thẻ nhắc "Chỉnh màu sau khi chụp" |
 
 Các reel khác của trang này dạy chụp đồ ăn và quay video, chưa học.
