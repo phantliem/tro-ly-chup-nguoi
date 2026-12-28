@@ -232,10 +232,10 @@
       ], sau: "Đã đủ 5 góc. Chụp nhanh trước khi đồ ăn nguội; dọn giấy ăn, điện thoại ra khỏi khung." },    { ma: "ghe_da", ten: "4 dáng trên ghế đá công viên", mo_ta: "Ghế dài ở công viên, vườn, sân trường", kieu: "toan_than", cao_min: 0.3,
       buoc: [
         { ai: "tho", noi: "Lùi ra cho thấy cả người và cả chiếc ghế, hạ máy ngang ngực người mẫu đang ngồi, bấm nút 2x", them: "Chọn phía có nền cây cỏ xa phía sau cho nền mờ.", kiem: K.may_thang },
-        { ai: "mau", noi: "Dáng 1 trên 4. Ngồi trên ghế, đừng ngồi thẳng hai chân khép. Duỗi một chân chéo sang bên, một tay chống ra sau lên mặt ghế, tay kia đặt lên trước ngực, nghiêng đầu nhìn xuống", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
-        { ai: "mau", noi: "Dáng 2 trên 4. Chụp ngang: đừng ngả lưng vào ghế. Ngồi nhích ra mép ghế, lưng thẳng, hai tay đặt lên đầu gối, ngẩng đầu nhìn ra xa", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
-        { ai: "mau", noi: "Dáng 3 trên 4. Co hai chân lên ghế, ngồi dọc theo ghế. Thẳng lưng lên, một tay đặt lên đầu gối, tay kia đưa lên giữ vành mũ hoặc chạm tóc", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
-        { ai: "mau", noi: "Dáng 4 trên 4. Đứng sau ghế, quay lưng về máy. Bước lên trước một bước, hai tay đặt lên thành tựa ghế, cúi đầu nhìn xuống", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { ai: "mau", hinh: "ghe_da_1", noi: "Dáng 1 trên 4. Ngồi trên ghế, đừng ngồi thẳng hai chân khép. Duỗi một chân chéo sang bên, một tay chống ra sau lên mặt ghế, tay kia đặt lên trước ngực, nghiêng đầu nhìn xuống", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { ai: "mau", hinh: "ghe_da_2", noi: "Dáng 2 trên 4. Chụp ngang: đừng ngả lưng vào ghế. Ngồi nhích ra mép ghế, lưng thẳng, hai tay đặt lên đầu gối, ngẩng đầu nhìn ra xa", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { ai: "mau", hinh: "ghe_da_3", noi: "Dáng 3 trên 4. Co hai chân lên ghế, ngồi dọc theo ghế. Thẳng lưng lên, một tay đặt lên đầu gối, tay kia đưa lên giữ vành mũ hoặc chạm tóc", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { ai: "mau", hinh: "ghe_da_4", noi: "Dáng 4 trên 4. Ra đứng sau lưng ghế, quay lưng về phía ghế và máy; thợ chụp đứng bên mặt ghế. Đừng tựa vào ghế: bước ra một bước, hai tay đưa ra sau đặt lên thành tựa ghế, quay mặt sang một bên cho thấy góc nghiêng, cúi nhìn xuống", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
         { cuoi: true },
       ], sau: "Tấm nữa: gối đầu lên cánh tay đặt trên thành ghế, nhắm mắt, thợ chụp lại gần chụp cận. Hoặc đứng cạnh ghế ôm bó hoa, xoay nhẹ cho váy bay." },    { ma: "kien_truc_co", ten: "Kiến trúc cổ, tránh đám đông", mo_ta: "Chùa, lầu, tháp, cổng thành đông người qua lại", kieu: "nua_nguoi",
       buoc: [
