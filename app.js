@@ -133,7 +133,9 @@ function dd_hien() {
   $("buoc-lui").disabled = tt.buoc === 0; $("buoc-toi").hidden = !!b.cuoi;
   document.querySelectorAll("[data-kich]").forEach((x) => x.setAttribute("aria-pressed", String(+x.dataset.kich === tt.kich)));
   ma_hien = null; dd_dat_tu = 0;
+  if (b.cuoi) dd_hinh(null);
   if (b.cuoi) { $("ai").hidden = false; $("ai").textContent = "Thợ chụp · canh khung lần cuối"; $("noi").textContent = "Giữ nguyên dáng"; $("vi-sao").textContent = "Đang kiểm tra khung hình…"; ve_mui("tho"); doc("Người mẫu giữ nguyên dáng. Thợ chụp canh khung.", true); return; }
+  dd_hinh(b.hinh);
   const ten = b.ai === "mau" ? "Người mẫu" : "Thợ chụp";
   $("nhac-luyen").dataset.tt = "dd"; $("khung-luyen").dataset.tt = "sua";
   $("ai").hidden = false; $("ai").textContent = ten;
@@ -141,6 +143,10 @@ function dd_hien() {
   $("vi-sao").textContent = (b.them ? b.them + " " : "") + (b.kiem && chay ? "Làm đúng thì app tự chuyển bước." : "Làm xong bấm Xong, tiếp.");
   ve_mui(b.ai);
   doc(ten + ". " + b.noi, true);
+}
+function dd_hinh(ma) {                                                 // hình minh họa dáng cạnh lời nhắc
+  const o = $("hinh-dang"), h = ma && window.HinhDang ? window.HinhDang.ve(ma) : "";
+  o.innerHTML = h; o.hidden = !h; $("nhac-luyen").classList.toggle("co-hinh", !!h);
 }
 function dd_chon(i) { tt.kich = i; tt.buoc = 0; dd_goi_y(null); dd_hien(); }
 let nd_ma = null, nd_ung = null, nd_tu = 0;
