@@ -321,7 +321,36 @@
     if (m.thay_hong && m.k < 0.2) return { ma: "nua", ten: "khung nửa người", goi_y: [1, 9, 14, 20] };
     return { ma: "can", ten: "khung cận mặt", goi_y: [8, 2] };
   }
-  const DaoDien = { KIEU, K, nhan_dang };
+  // Bối cảnh -> các kiểu hợp (theo mã kiểu, kiểu hợp nhất đứng đầu). Người dùng tự chọn, hoặc app đoán theo màu nền.
+  const CANH = [
+    { ma: "hoa", ten: "Hoa, vườn hoa", kieu: ["gian_hoa", "hoa_thap", "bien_hoa", "cay_cao"] },
+    { ma: "quan", ten: "Quán, bàn ăn", kieu: ["nam_lan_can", "ban_an", "dang_ban_an", "goc_ban_an"] },
+    { ma: "cong_trinh", ten: "Công trình, địa danh", kieu: ["cong_trinh", "nam_cong_trinh", "kien_truc_co", "dia_danh", "bien_ten"] },
+    { ma: "canh_rong", ten: "Núi, biển, đồng", kieu: ["canh_rong", "du_lich", "dong_lua", "hang_rao"] },
+    { ma: "cong_vien", ten: "Công viên, cây xanh", kieu: ["ghe_da", "rung_la", "cay_cao", "hang_rao", "ngoi_dat"] },
+    { ma: "pho", ten: "Phố, tường, bậc thềm", kieu: ["bon_the", "tua_tuong", "ngoi_bac", "buoc_di", "lan_can"] },
+  ];
+  const kieu_cua_canh = (ma) => { const c = CANH.find((x) => x.ma === ma); return c ? c.kieu.map((k) => KIEU.findIndex((x) => x.ma === k)).filter((i) => i >= 0) : []; };
+  // Đoán bối cảnh theo màu nền (ngoài khung người). d: dữ liệu RGBA của ảnh W x H; hop: [x0, y0, x1, y1] khung người theo tỉ lệ 0..1.
+  // Chỉ đoán được ba loại rõ màu: hoa (hồng, đỏ, tím), cảnh rộng (nhiều trời), cây xanh. Còn lại trả về null.
+  function doan_canh(d, W, H, hop) {
+    let n = 0, hoa = 0, xanh = 0, nt = 0, troi = 0;
+    for (let y = 0; y < H; y++) for (let x = 0; x < W; x++) {
+      if (hop && x / W > hop[0] && x / W < hop[2] && y / H > hop[1] && y / H < hop[3]) continue;
+      const i = (y * W + x) * 4, r = d[i] / 255, g2 = d[i + 1] / 255, b = d[i + 2] / 255, mx = Math.max(r, g2, b), mn = Math.min(r, g2, b), c = mx - mn;
+      const s = mx ? c / mx : 0; let h = 0;
+      if (c > 0) { h = mx === r ? ((g2 - b) / c) % 6 : mx === g2 ? (b - r) / c + 2 : (r - g2) / c + 4; h *= 60; if (h < 0) h += 360; }
+      n++;
+      if (mx > 0.4 && ((h >= 275 && h <= 350 && s > 0.35) || ((h > 350 || h < 12) && s > 0.6))) hoa++;
+      else if (h >= 65 && h <= 170 && s > 0.2 && mx > 0.15) xanh++;
+      if (y < H / 2) { nt++; if ((h >= 185 && h <= 250 && s > 0.15 && mx > 0.5) || (mx > 0.86 && s < 0.12)) troi++; }
+    }
+    if (n < W * H * 0.2) return { ma: null, hoa: 0, xanh: 0, troi: 0 };
+    const kq = { hoa: hoa / n, xanh: xanh / n, troi: nt ? troi / nt : 0 };
+    kq.ma = kq.hoa >= 0.035 ? "hoa" : kq.troi >= 0.45 ? "canh_rong" : kq.xanh >= 0.4 ? "cong_vien" : null;
+    return kq;
+  }
+  const DaoDien = { KIEU, K, nhan_dang, CANH, kieu_cua_canh, doan_canh };
   if (typeof module !== "undefined" && module.exports) module.exports = DaoDien;
   g.DaoDien = DaoDien;
 })(typeof window !== "undefined" ? window : globalThis);
