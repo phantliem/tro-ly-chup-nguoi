@@ -35,6 +35,7 @@ Mã reel đầy đủ nằm trong `nguon.json`.
 | Đi ăn món ngon thì chụp thế này (5 góc máy ở bàn ăn) | Kiểu 5 góc máy ở bàn ăn |
 | Mẹo chụp trên ghế đá công viên | Kiểu 4 dáng trên ghế đá công viên |
 | Mẹo chụp kiến trúc cổ, tránh đám đông | Kiểu Kiến trúc cổ, tránh đám đông |
+| 5 mẹo bố cục với công trình kiến trúc nổi tiếng | Kiểu 5 bố cục với công trình nổi tiếng |
 | Ảnh sinh nhật với số đính đá | Đã xem, chưa đưa vào app (cần đạo cụ riêng) |
 
 ## Trang "Chụp Lúc Được Lúc Không"
@@ -48,6 +49,7 @@ Mã reel đầy đủ nằm trong `nguon.json`.
 | Tạo dáng tại nhà hàng | Kiểu 6 dáng tay ở bàn ăn |
 | Chụp khi dùng bữa tại nhà hàng | "Tấm tiếp theo" của 6 dáng tay ở bàn ăn (giơ máy cao, 1,5x) |
 | Mẹo chụp Giáng sinh | "Tấm tiếp theo" của Ngồi dưới đất (tay chống ra sau, túi che đùi) |
+| 4 kỹ thuật bố cục dùng ở nhiều khung cảnh | Kiểu 4 bố cục dùng ở đâu cũng được |
 | Góc rộng khi đội mũ | Đã xem, chưa đưa vào app (cần góc rộng 0,5x, app không có) |
 | Ảnh đón giao thừa (chụp đôi) | Đã xem, chưa đưa vào app (app chỉ nhận một người) |
 | Ảnh sinh nhật với số tuổi | Đã xem, chưa đưa vào app (cần đạo cụ riêng) |
@@ -62,6 +64,8 @@ Mã reel đầy đủ nằm trong `nguon.json`.
 | Mẹo chụp ảnh ở cánh đồng lúa | Kiểu Giữa đồng lúa, đồng cỏ |
 | 4 mẹo bố cục chụp hoa thấp ven đường | Kiểu Bên luống hoa thấp |
 | Tạo dáng với con đường hoa (9 dáng) | Kiểu 9 dáng bên giàn hoa, tường hoa |
+| Hậu trường và thành phẩm: chụp ở công viên lá đỏ (clip không có phụ đề từng dáng, mô tả theo hình) | Kiểu 7 dáng trong công viên nhiều lá |
+| 6 dáng chụp ở biển hoa | Kiểu 6 dáng giữa biển hoa |
 
 | 4 bố cục chụp một quả cam (đồ vật trên bàn) | Thẻ nhắc "Bốn bố cục chụp đồ vật, đồ ăn trên bàn" (không phải chụp người, không có trong Đạo diễn) |
 
