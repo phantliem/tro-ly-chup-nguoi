@@ -39,4 +39,4 @@ lấy theo clip. Ghi nguyên câu tiếng Anh của bộ đồ vào từng khố
 | Nhà hàng, bàn nhiều món | goc_ban_an | dusty rose fine-knit cardigan top with small pearl buttons, thin gold necklace, small pearl earrings, no bag, no sunglasses; tóc: long hair worn down in loose soft waves, side-parted without bangs, a small pearl hair clip on one side |
 | Cận mặt | can_mat, tim_sang | bộ của bối cảnh đang chụp; không mũ, không kính |
 
-Đã có hình (bộ chuẩn): gian_hoa 9, nam_lan_can 5, ghe_da 4, hang_rao 6, hoa_thap 4 (không túi, không kính), buoc_di 1. Bộ địa danh (váy đỏ đô + mũ lưỡi trai kem): bien_ten 8. Bộ hiện đại (blazer kem, tóc đuôi ngựa, ly nước): kien_truc_co 3.
+Đã có hình (bộ chuẩn): gian_hoa 9, nam_lan_can 5, ghe_da 4, hang_rao 6, hoa_thap 4 (không túi, không kính), buoc_di 1. Bộ địa danh (váy đỏ đô + mũ lưỡi trai kem): bien_ten 8. Bộ hiện đại (blazer kem, tóc đuôi ngựa, ly nước): kien_truc_co 3. Bộ nhà hàng (áo len hồng đất, tóc xõa kẹp ngọc trai): goc_ban_an 5.

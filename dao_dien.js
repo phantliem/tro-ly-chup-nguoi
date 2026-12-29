@@ -223,11 +223,11 @@
         { cuoi: true },
       ], sau: "Đã đủ 4 tấm. Trời nắng gắt thì chụp lúc sáng sớm hoặc chiều muộn cho lúa lên màu đẹp." },    { ma: "goc_ban_an", ten: "5 góc máy ở bàn ăn", mo_ta: "Nhà hàng, bàn nhiều món, chụp cả người lẫn đồ ăn", kieu: "nua_nguoi",
       buoc: [
-        { ai: "tho", noi: "Góc 1. Ngồi đối diện, để 1x, đừng dùng góc rộng. Căn mắt người mẫu ngang vạch lưới ngang thứ nhất, đồ ăn nằm ở ba ô phía dưới", them: "Góc rộng 0,5x từ xa làm người nhỏ xíu, bàn méo.", kiem: K.nua_nguoi },
-        { ai: "tho", noi: "Góc 2. Đứng dậy, bước sang góc chéo bên cạnh bàn, giơ cao điện thoại. Đặt mặt người mẫu ở điểm giao lưới phía trên bên phải", them: "Người mẫu nâng ly hoặc chén lên ngang má, cười." },
-        { ai: "tho", noi: "Góc 3. Người mẫu ngồi nghiêng, quay mặt lại. Thợ chụp lùi ra phía sau bên cạnh, giơ cao máy, bấm nút 2x. Người một nửa khung, đồ ăn một nửa", them: "Người mẫu chống tay lên cằm, nhìn xuống bàn hoặc nhìn máy.", kiem: (c) => Math.abs(c.m.x_giua - 0.5) > 0.1 },
-        { ai: "tho", noi: "Góc 4. Chính diện: đừng dí máy cận mặt. Lùi điện thoại ra xa, bấm nút 1,5x, giơ cao máy lên một chút", them: "Người mẫu cầm thìa hoặc đũa đưa lên cạnh mặt, nháy mắt.", kiem: K.nua_nguoi },
-        { ai: "mau", noi: "Góc 5. Hai tay bưng đĩa món chính, nghiêng mặt đĩa về phía máy, đưa đĩa ra trước", them: "Tấm này cần góc rộng 0,5x: chuyển sang Camera của máy, đặt đĩa ở sáu ô lưới phía dưới, mặt ở phía trên." },
+        { ai: "tho", hinh: "goc_ban_an_1", noi: "Góc 1. Ngồi đối diện, để 1x, đừng dùng góc rộng. Căn mắt người mẫu ngang vạch lưới ngang thứ nhất, đồ ăn nằm ở ba ô phía dưới", them: "Góc rộng 0,5x từ xa làm người nhỏ xíu, bàn méo. Người mẫu cầm đũa hoặc thìa đưa lên cạnh mặt, cười với máy.", kiem: K.nua_nguoi },
+        { ai: "tho", hinh: "goc_ban_an_2", noi: "Góc 2. Đứng dậy, bước sang góc chéo bên cạnh bàn, giơ cao điện thoại. Đặt mặt người mẫu ở điểm giao lưới phía trên bên phải", them: "Người mẫu nâng ly hoặc chén lên ngang má, cười." },
+        { ai: "tho", hinh: "goc_ban_an_3", noi: "Góc 3. Người mẫu ngồi nghiêng, quay mặt lại. Thợ chụp lùi ra phía sau bên cạnh, giơ cao máy, bấm nút 2x. Người một nửa khung, đồ ăn một nửa", them: "Người mẫu chống tay lên cằm, nhìn xuống bàn hoặc nhìn máy.", kiem: (c) => Math.abs(c.m.x_giua - 0.5) > 0.1 },
+        { ai: "tho", hinh: "goc_ban_an_4", noi: "Góc 4. Chính diện: đừng dí máy cận mặt. Lùi điện thoại ra xa, bấm nút 1,5x, giơ cao máy lên một chút", them: "Người mẫu cầm thìa hoặc đũa đưa lên cạnh mặt, nháy mắt.", kiem: K.nua_nguoi },
+        { ai: "mau", hinh: "goc_ban_an_5", noi: "Góc 5. Hai tay bưng đĩa món chính, nghiêng mặt đĩa về phía máy, đưa đĩa ra trước", them: "Tấm này cần góc rộng 0,5x: chuyển sang Camera của máy, đặt đĩa ở sáu ô lưới phía dưới, mặt ở phía trên." },
         { cuoi: true },
       ], sau: "Đã đủ 5 góc. Chụp nhanh trước khi đồ ăn nguội; dọn giấy ăn, điện thoại ra khỏi khung." },    { ma: "ghe_da", ten: "4 dáng trên ghế đá công viên", mo_ta: "Ghế dài ở công viên, vườn, sân trường", kieu: "toan_than", cao_min: 0.3,
       buoc: [
