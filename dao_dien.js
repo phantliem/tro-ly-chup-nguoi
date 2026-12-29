@@ -204,12 +204,12 @@
       ], sau: "Tấm nữa: giữ nguyên khung, người mẫu quay lưng, một tay đưa lên che nắng nhìn về phía cảnh." },    { ma: "hang_rao", ten: "6 dáng bên hàng rào, bờ đá", mo_ta: "Hàng rào gỗ, bờ tường thấp ở nông trại, đồng cỏ", kieu: "toan_than", cao_min: 0.3,
       buoc: [
         { ai: "tho", noi: "Đứng chéo so với hàng rào để hàng rào chạy xiên vào khung, lấy căn nhà hoặc đồi cây phía sau làm nền, bấm nút 2x", them: "Dáng chồm lên rào thì chụp nửa người, lại gần thêm cho nền mờ.", kiem: K.may_thang },
-        { ai: "mau", noi: "Dáng 1 trên 6. Chồm người lên hàng rào, hai khuỷu tay tì lên thanh trên, hai bàn tay ôm má, nghiêng đầu cười", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
-        { ai: "mau", noi: "Dáng 2 trên 6. Xoay lưng tựa vào hàng rào, hai khuỷu tay gác ra sau lên thanh rào, một chân co, quay mặt qua vai nhìn máy", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
-        { ai: "mau", noi: "Dáng 3 trên 6. Đứng cạnh cọc rào, một tay đặt lên đầu cọc, tay kia cầm ly nước ngang ngực, nhìn ra xa", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
-        { ai: "mau", noi: "Dáng 4 trên 6. Tựa hông vào hàng rào, một khuỷu tay gác lên cọc, tay cầm ly nước, tay kia đưa lên chạm vai, bắt chéo chân", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
-        { ai: "mau", noi: "Dáng 5 trên 6. Chồm lên hàng rào, hai tay cầm ly nước đưa lên uống, mắt nhìn máy", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
-        { ai: "mau", noi: "Dáng 6 trên 6. Ngồi lên bờ đá thấp, hai tay chống hai bên, một chân duỗi, một chân co gác lên, nghiêng người cười", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { ai: "mau", hinh: "hang_rao_1", noi: "Dáng 1 trên 6. Chồm người lên hàng rào, hai khuỷu tay tì lên thanh trên, hai bàn tay ôm má, nghiêng đầu cười", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { ai: "mau", hinh: "hang_rao_2", noi: "Dáng 2 trên 6. Quay mặt vào hàng rào, lưng về phía máy. Chồm tới tì hai cẳng tay lên thanh trên, một chân co bắt chéo ra sau, rồi ngoái đầu qua vai nhìn máy", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { ai: "mau", hinh: "hang_rao_3", noi: "Dáng 3 trên 6. Đứng cạnh cọc rào, một tay đặt lên đầu cọc, tay kia cầm ly nước ngang ngực, nhìn ra xa", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { ai: "mau", hinh: "hang_rao_4", noi: "Dáng 4 trên 6. Đứng sau hàng rào, gác một khuỷu tay lên đầu cọc, bàn tay đó đưa lên gần cằm; tay kia cầm ly nước ngang ngực, nhìn máy", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { ai: "mau", hinh: "hang_rao_5", noi: "Dáng 5 trên 6. Chồm lên hàng rào, hai tay cầm ly nước đưa lên uống, mắt nhìn máy", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { ai: "mau", hinh: "hang_rao_6", noi: "Dáng 6 trên 6. Ngồi lên mép bờ đá thấp, hai tay chống hai bên, một chân duỗi chạm đất, chân kia gác chéo lên, hơi chồm người tới trước và cười", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
         { cuoi: true },
       ], sau: "Đã đủ 6 dáng. Có ly nước, máy ảnh hay bó hoa thì cầm trên tay cho tay có việc để làm." },    { ma: "dong_lua", ten: "Giữa đồng lúa, đồng cỏ", mo_ta: "Cánh đồng rộng, có lối đi hoặc cụm cây xa xa", kieu: "toan_than", cao_min: 0.15,
       buoc: [
