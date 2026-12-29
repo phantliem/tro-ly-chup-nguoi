@@ -18,6 +18,7 @@ Mã reel đầy đủ nằm trong `nguon.json`.
 | Trần Văn Luận (thợ chụp ảnh Đà Lạt) | Thợ chụp làm mẫu dáng cho khách nữ |
 | Chụp Đâu Cũng Đẹp | Mẹo chụp bằng điện thoại theo cảnh |
 | Học Làm Nhiếp Ảnh | Mẹo bố cục (chỉ học clip chụp bằng điện thoại) |
+| Nay Mình Chụp Gì | Mẹo bố cục chụp bằng điện thoại theo cảnh |
 
 ## Trang "Chụp Ảnh Dễ Quá Đi"
 
@@ -36,6 +37,7 @@ Mã reel đầy đủ nằm trong `nguon.json`.
 | Mẹo chụp trên ghế đá công viên | Kiểu 4 dáng trên ghế đá công viên |
 | Mẹo chụp kiến trúc cổ, tránh đám đông | Kiểu Kiến trúc cổ, tránh đám đông |
 | 5 mẹo bố cục với công trình kiến trúc nổi tiếng | Kiểu 5 bố cục với công trình nổi tiếng |
+| 5 tư thế chụp mùa thu ở công viên | Kiểu 5 dáng ở công viên mùa thu |
 | Ảnh sinh nhật với số đính đá | Đã xem, chưa đưa vào app (cần đạo cụ riêng) |
 
 ## Trang "Chụp Lúc Được Lúc Không"
@@ -54,6 +56,7 @@ Mã reel đầy đủ nằm trong `nguon.json`.
 | Ảnh đón giao thừa (chụp đôi) | Đã xem, chưa đưa vào app (app chỉ nhận một người) |
 | Ảnh sinh nhật với số tuổi | Đã xem, chưa đưa vào app (cần đạo cụ riêng) |
 | Chụp đôi với bạn thân: tay hình chữ C, chữ L rồi ghép hai ảnh | Đã xem, chưa đưa vào app (chụp đôi, cần hiệu ứng và ghép ảnh ở ứng dụng khác) |
+| 7 mẹo chụp ảnh ở bãi biển | Kiểu 7 kiểu chụp ở bãi biển |
 
 ## Reel của các trang "Tips Chụp Ảnh", "Tiến Đà Lạt", "Khung Hình Đắt View", "Trần Văn Luận", "Chụp Đâu Cũng Đẹp", "Học Làm Nhiếp Ảnh"
 
@@ -70,6 +73,8 @@ Mã reel đầy đủ nằm trong `nguon.json`.
 | 6 tư thế đứng khi đi check-in quán (Tips Chụp Ảnh) | Kiểu 6 dáng đứng trước cửa quán |
 | Tạo dáng ngồi trên đá (Chụp Đâu Cũng Đẹp) | Kiểu 5 dáng ngồi trên tảng đá, gốc cây |
 | Tạo dáng quay video Hong Kong ở chợ Đà Lạt (Tiến Đà Lạt) | Bỏ qua (clip hướng dẫn quay video) |
+| 5 dáng bên cây to ở công viên (Chụp Đâu Cũng Đẹp) | Kiểu 6 dáng bên gốc cây to |
+| 3 mẹo chụp lối đi bộ dài (Nay Mình Chụp Gì) | Kiểu 3 cách chụp trên lối đi dài |
 
 | 4 bố cục chụp một quả cam (đồ vật trên bàn) | Thẻ nhắc "Bốn bố cục chụp đồ vật, đồ ăn trên bàn" (không phải chụp người, không có trong Đạo diễn) |
 
