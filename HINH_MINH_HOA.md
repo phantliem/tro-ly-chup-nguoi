@@ -38,4 +38,4 @@ lấy theo clip. Ghi nguyên câu tiếng Anh của bộ đồ vào từng khố
 | Kiến trúc cổ (chùa, lầu, tháp), kiểu hiện đại (người dùng chốt 29/12/2026, không áo dài) | kien_truc_co | cream oversized linen blazer over a white fitted top, light beige high-waisted wide-leg trousers, white sneakers, small gold hoop earrings, small white leather shoulder bag, a clear plastic takeaway cup of iced tea with a straw in hand; tóc: long straight hair in a sleek high ponytail with curtain bangs |
 | Cận mặt | can_mat, tim_sang | bộ của bối cảnh đang chụp; không mũ, không kính |
 
-Đã có hình (bộ chuẩn): gian_hoa 9, nam_lan_can 5, ghe_da 4, hang_rao 6, hoa_thap 4 (không túi, không kính), buoc_di 1. Bộ địa danh (váy đỏ đô + mũ lưỡi trai kem): bien_ten 8.
+Đã có hình (bộ chuẩn): gian_hoa 9, nam_lan_can 5, ghe_da 4, hang_rao 6, hoa_thap 4 (không túi, không kính), buoc_di 1. Bộ địa danh (váy đỏ đô + mũ lưỡi trai kem): bien_ten 8. Bộ hiện đại (blazer kem, tóc đuôi ngựa, ly nước): kien_truc_co 3.
