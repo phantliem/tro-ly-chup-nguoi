@@ -76,6 +76,7 @@ Mã reel đầy đủ nằm trong `nguon.json`.
 | Tạo dáng quay video Hong Kong ở chợ Đà Lạt (Tiến Đà Lạt) | Bỏ qua (clip hướng dẫn quay video) |
 | 5 dáng bên cây to ở công viên (Chụp Đâu Cũng Đẹp) | Kiểu 6 dáng bên gốc cây to |
 | 3 mẹo chụp lối đi bộ dài (Nay Mình Chụp Gì) | Kiểu 3 cách chụp trên lối đi dài |
+| Hướng dẫn tạo dáng khi đi cà phê, 6 dáng (Học Làm Nhiếp Ảnh) | Kiểu 6 dáng khi đi cà phê |
 
 | 4 bố cục chụp một quả cam (đồ vật trên bàn) | Thẻ nhắc "Bốn bố cục chụp đồ vật, đồ ăn trên bàn" (không phải chụp người, không có trong Đạo diễn) |
 

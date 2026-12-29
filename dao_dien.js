@@ -391,6 +391,17 @@
         { ai: "mau", noi: "Dáng 4 trên 4. Ngồi tựa người ra sau, một khuỷu tay gác lên thành tựa ghế, tay kia vuốt tóc sau tai, ngẩng mặt nhìn ra xa", them: "Mũ đặt trên ghế bên cạnh. Thợ chụp lại gần, đứng chếch một bên, bấm 2x lấy nửa người." },
         { cuoi: true },
       ], sau: "Đã đủ 4 dáng. Tấm nữa: đứng cạnh ghế xoay một vòng cho váy bay, hoặc cầm mũ che mặt, một tay nhấc nhẹ tà váy." },
+    { ma: "di_cafe", ten: "6 dáng khi đi cà phê", mo_ta: "Quán có sân vườn, hiên, ghế tựa, bậc đá, bàn thấp", kieu: "toan_than", cao_min: 0.3,
+      buoc: [
+        { ai: "tho", noi: "Lùi ra cho thấy cả người và chỗ ngồi, hạ máy ngang ngực người mẫu, dựng thẳng máy", them: "Chọn góc có cây, tường đá hoặc hiên nhà phía sau. Dáng 2 lại gần hơn, lấy từ gối trở lên.", kiem: K.may_thang },
+        { ai: "mau", noi: "Dáng 1 trên 6. Ngồi lên bậc đá hoặc ghế thấp. Hai tay đặt trong lòng, một chân co, chân kia duỗi nhẹ ra trước, nghiêng đầu nhìn xuống sang một bên", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { ai: "mau", noi: "Dáng 2 trên 6. Ngồi ghế tựa, co gối khép hai chân. Một tay chống nghiêng lên tay ghế, tay kia cầm ly cà phê trước ngực, cúi nhìn ly và cười", them: "Thợ chụp lại gần, lấy từ gối trở lên." },
+        { ai: "mau", noi: "Dáng 3 trên 6. Ngồi nghiêng trên ghế, bắt chéo chân, chân dưới duỗi dài ra. Một khuỷu tay gác lên lưng ghế, bàn tay tựa đầu, tay kia đặt lên đùi hoặc cầm ly", them: "Thợ chụp lùi ra lấy cả người, cả mũi chân đang duỗi." },
+        { ai: "mau", noi: "Dáng 4 trên 6. Đứng cạnh ghế, một tay vịn nhẹ lên lưng ghế, đầu gối hơi chùng. Nghiêng đầu, tay kia vuốt tóc sau tai, nhìn xuống", them: "Chỉ vịn hờ, đừng dồn cả người lên ghế." },
+        { ai: "mau", noi: "Dáng 5 trên 6. Nửa ngồi nửa tựa lên mép bàn thấp hoặc bậc hiên, xoay ngang so với máy. Một tay chống ra sau, co một gối lên, tay kia duỗi dài đặt lên gối, ngửa đầu cười", them: "Xem bàn có vững không trước khi tựa. Thợ chụp đứng ngang, lấy cả người." },
+        { ai: "mau", noi: "Dáng 6 trên 6. Đứng thẳng lưng, một chân bước chéo sang trước chân kia. Hai tay đưa lên ôm sau gáy, khuỷu tay mở rộng, nghiêng nửa thân trên sang một bên, cười", them: "Thợ chụp lùi xa lấy từ đầu đến chân." },
+        { cuoi: true },
+      ], sau: "Đã đủ 6 dáng. Mặc áo sẫm với quần hoặc váy sáng màu cho người nổi trên nền cây." },
   ];
   // Nhận dạng tình huống trong khung hình -> các kiểu ảnh hợp (chỉ số trong KIEU, kiểu hợp nhất đứng đầu)
   function nhan_dang(c) {
@@ -405,7 +416,7 @@
   // Bối cảnh -> các kiểu hợp (theo mã kiểu, kiểu hợp nhất đứng đầu). Người dùng tự chọn, hoặc app đoán theo màu nền.
   const CANH = [
     { ma: "hoa", ten: "Hoa, vườn hoa", kieu: ["gian_hoa", "hoa_thap", "bien_hoa", "cay_cao"] },
-    { ma: "quan", ten: "Quán, bàn ăn", kieu: ["nam_lan_can", "ban_an", "dang_ban_an", "goc_ban_an", "truoc_quan"] },
+    { ma: "quan", ten: "Quán, bàn ăn", kieu: ["nam_lan_can", "di_cafe", "ban_an", "dang_ban_an", "goc_ban_an", "truoc_quan"] },
     { ma: "cong_trinh", ten: "Công trình, địa danh", kieu: ["cong_trinh", "nam_cong_trinh", "kien_truc_co", "dia_danh", "bien_ten"] },
     { ma: "canh_rong", ten: "Núi, biển, đồng", kieu: ["canh_rong", "bai_bien", "loi_di", "du_lich", "dong_lua", "hang_rao"] },
     { ma: "cong_vien", ten: "Công viên, cây xanh", kieu: ["ghe_da", "ghe_ke_chuyen", "rung_la", "thu_cong_vien", "goc_cay", "loi_di", "cay_cao", "hang_rao", "ngoi_dat", "ngoi_da"] },
