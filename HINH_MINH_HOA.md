@@ -19,6 +19,9 @@ không dùng hình hay khung hình của các kênh đã học.
 Cô gái trẻ người Việt, tóc nâu sẫm uốn sóng ngang vai, có mái thưa. Câu dùng trong mọi khối:
 `keep exactly the same young woman (same face, same shoulder-length wavy dark brown hair with bangs)`.
 
+Kiểu tóc và phụ trang được đổi theo từng kiểu chụp cho đỡ lặp (người dùng yêu cầu 29/12/2026); khuôn mặt giữ nguyên. Khi đổi tóc, thay câu
+trên bằng `keep exactly the same young woman (same face)` rồi tả kiểu tóc mới.
+
 ## Trang phục theo bối cảnh (người dùng giao soạn 29/12/2026)
 
 Nguyên tắc: màu trơn, không chữ, không logo; nổi trên nền của bối cảnh; cả một kiểu dùng một bộ; đạo cụ (ly nước, mũ, hoa)
@@ -29,9 +32,10 @@ lấy theo clip. Ghi nguyên câu tiếng Anh của bộ đồ vào từng khố
 | Hoa, quán, công viên, nông trại (bộ chuẩn) | gian_hoa, nam_lan_can, ghe_da, hang_rao, hoa_thap, bien_hoa, buoc_di | white sleeveless knee-length sundress, brown leather crossbody bag, beige flat sandals, sunglasses pushed up on her head |
 | Bàn ăn, quán cà phê (nửa người) | ban_an, dang_ban_an, goc_ban_an | cream fine-knit short-sleeve top, small pearl earrings, thin gold necklace, no bag, no sunglasses |
 | Phố, tường, bậc thềm | bon_the, tua_tuong, ngoi_bac, dung, lan_can | white oversized cotton shirt half-tucked into light blue wide-leg jeans, white sneakers, beige canvas tote bag |
-| Công trình, địa danh, kiến trúc cổ | cong_trinh, nam_cong_trinh, kien_truc_co, dia_danh, bien_ten | plain burgundy red midi dress with short sleeves, beige ballet flats, small brown leather shoulder bag |
+| Công trình, địa danh | cong_trinh, nam_cong_trinh, dia_danh, bien_ten | plain burgundy red midi dress with short sleeves, beige ballet flats, small brown leather shoulder bag |
 | Núi, biển, đồng | canh_rong, du_lich, dong_lua | pale yellow flowy maxi dress, wide-brim straw hat, brown leather sandals, woven rattan bag |
 | Công viên lá vàng, cây thông, trời lạnh | rung_la, cay_cao | cream knitted sweater, brown plaid wool midi skirt, brown ankle boots, beige beret |
+| Kiến trúc cổ (chùa, lầu, tháp) | kien_truc_co | pale jade green silk Vietnamese ao dai with white wide-leg trousers, small pearl earrings, a round paper fan; tóc: long hair gathered into a low bun with a wooden hairpin, soft bangs |
 | Cận mặt | can_mat, tim_sang | bộ của bối cảnh đang chụp; không mũ, không kính |
 
 Đã có hình (bộ chuẩn): gian_hoa 9, nam_lan_can 5, ghe_da 4, hang_rao 6, hoa_thap 4 (không túi, không kính), buoc_di 1. Bộ địa danh (váy đỏ đô + mũ lưỡi trai kem): bien_ten 8.
