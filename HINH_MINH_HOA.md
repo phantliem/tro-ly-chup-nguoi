@@ -31,7 +31,7 @@ lấy theo clip. Ghi nguyên câu tiếng Anh của bộ đồ vào từng khố
 |---|---|---|
 | Hoa, quán, công viên, nông trại (bộ chuẩn) | gian_hoa, nam_lan_can, ghe_da, hang_rao, hoa_thap, bien_hoa, buoc_di | white sleeveless knee-length sundress, brown leather crossbody bag, beige flat sandals, sunglasses pushed up on her head |
 | Bàn ăn, quán cà phê (nửa người) | ban_an, dang_ban_an, goc_ban_an | cream fine-knit short-sleeve top, small pearl earrings, thin gold necklace, no bag, no sunglasses |
-| Phố, tường, bậc thềm | bon_the, tua_tuong, ngoi_bac, dung, lan_can | white oversized cotton shirt half-tucked into light blue wide-leg jeans, white sneakers, beige canvas tote bag |
+| Phố, tường, bậc thềm | bon_the, tua_tuong, ngoi_bac, dung, lan_can | white oversized cotton shirt half-tucked into light blue wide-leg jeans, white sneakers, beige canvas tote bag, small silver hoop earrings, thin silver necklace; tóc: sleek chin-length bob with wispy bangs |
 | Công trình, địa danh | cong_trinh, nam_cong_trinh, dia_danh, bien_ten | plain burgundy red midi dress with short sleeves, beige ballet flats, small brown leather shoulder bag |
 | Núi, biển, đồng | canh_rong, du_lich, dong_lua | pale yellow flowy maxi dress, wide-brim straw hat, brown leather sandals, woven rattan bag |
 | Công viên lá vàng, cây thông, trời lạnh | rung_la, cay_cao | cream knitted sweater, brown plaid wool midi skirt, brown ankle boots, beige beret |
