@@ -1,0 +1,37 @@
+# Hình minh họa dáng (chế độ Đạo diễn)
+
+Hình cạnh lời nhắc là hình AI do người dùng tự tạo (ChatGPT / Gemini) từ lời mô tả soạn sẵn. Không dùng hình người thật,
+không dùng hình hay khung hình của các kênh đã học.
+
+## Cách làm một kiểu
+
+1. Mở lại clip gốc của kiểu, lấy ẢNH THÀNH PHẨM CUỐI CÙNG của từng dáng (không lấy khung đang chỉnh dáng); sửa lời nhắc
+   trong `dao_dien.js` nếu lệch ảnh thành phẩm.
+2. Viết lời mô tả tiếng Anh, MỖI DÁNG MỘT KHỐI tự đủ (không tách phần chung): nhân vật, trang phục theo bảng dưới, bối cảnh,
+   cỡ khung (toàn thân / nửa người / cận) đúng như ảnh thành phẩm, vị trí máy, tư thế; ghi rõ điều KHÔNG được (NOT sitting…).
+3. Người dùng tạo mỗi dáng trong một cuộc trò chuyện mới, đính kèm hình nhân vật chuẩn; cả kiểu dùng một công cụ.
+4. Nhận hình: đối chiếu với ảnh thành phẩm (ghép bảng so sánh trái clip / phải hình AI, chỉ gửi trong phiên, không lưu kho),
+   `ffmpeg -vf scale=480:-1 -q:v 4` -> `hinh/<mã>_<n>.jpg`, thêm mã vào `CO` trong `hinh.js`, thêm `hinh: "<mã>_<n>"` vào bước.
+5. `node cong-cu/thu.js` phải in `DAT`; người dùng duyệt bảng so sánh rồi mới đẩy.
+
+## Nhân vật chuẩn (người dùng chốt 28/12/2026)
+
+Cô gái trẻ người Việt, tóc nâu sẫm uốn sóng ngang vai, có mái thưa. Câu dùng trong mọi khối:
+`keep exactly the same young woman (same face, same shoulder-length wavy dark brown hair with bangs)`.
+
+## Trang phục theo bối cảnh (người dùng giao soạn 29/12/2026)
+
+Nguyên tắc: màu trơn, không chữ, không logo; nổi trên nền của bối cảnh; cả một kiểu dùng một bộ; đạo cụ (ly nước, mũ, hoa)
+lấy theo clip. Ghi nguyên câu tiếng Anh của bộ đồ vào từng khối, thêm `Change her outfit to exactly this` nếu khác hình chuẩn.
+
+| Bối cảnh | Kiểu | Bộ đồ (ghi vào lời mô tả) |
+|---|---|---|
+| Hoa, quán, công viên, nông trại (bộ chuẩn) | gian_hoa, nam_lan_can, ghe_da, hang_rao, hoa_thap, bien_hoa, buoc_di | white sleeveless knee-length sundress, brown leather crossbody bag, beige flat sandals, sunglasses pushed up on her head |
+| Bàn ăn, quán cà phê (nửa người) | ban_an, dang_ban_an, goc_ban_an | cream fine-knit short-sleeve top, small pearl earrings, thin gold necklace, no bag, no sunglasses |
+| Phố, tường, bậc thềm | bon_the, tua_tuong, ngoi_bac, dung, lan_can | white oversized cotton shirt half-tucked into light blue wide-leg jeans, white sneakers, beige canvas tote bag |
+| Công trình, địa danh, kiến trúc cổ | cong_trinh, nam_cong_trinh, kien_truc_co, dia_danh, bien_ten | plain burgundy red midi dress with short sleeves, beige ballet flats, small brown leather shoulder bag |
+| Núi, biển, đồng | canh_rong, du_lich, dong_lua | pale yellow flowy maxi dress, wide-brim straw hat, brown leather sandals, woven rattan bag |
+| Công viên lá vàng, cây thông, trời lạnh | rung_la, cay_cao | cream knitted sweater, brown plaid wool midi skirt, brown ankle boots, beige beret |
+| Cận mặt | can_mat, tim_sang | bộ của bối cảnh đang chụp; không mũ, không kính |
+
+Đã có hình (bộ chuẩn): gian_hoa 9, nam_lan_can 5, ghe_da 4, buoc_di 1.
