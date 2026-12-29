@@ -382,6 +382,15 @@
         { ai: "tho", noi: "Tấm 5, khung trong khung. Đứng trong chỗ tối chụp ra ô cửa sáng, người mẫu nghiêng mặt đứng gọn trong ô cửa", them: "Muốn ảnh mơ màng thì đưa một chùm lá, chùm hoa sát ống kính cho mờ quanh khung." },
         { cuoi: true },
       ], sau: "Đã đủ 5 tấm. Nền rối quá thì cho người mẫu mặc màu nổi hẳn so với xung quanh." },
+    { ma: "ghe_ke_chuyen", ten: "4 dáng kể chuyện trên ghế dài", mo_ta: "Ghế gỗ, ghế đá ven đường, trước bụi hoa hay hàng cây", kieu: "toan_than", cao_min: 0.3,
+      buoc: [
+        { ai: "tho", noi: "Đứng ngang với chiếc ghế, lùi ra cho thấy cả người và cả ghế, hạ máy ngang ngực người mẫu đang ngồi, bấm nút 2x", them: "Chọn phía có bụi hoa, hàng cây ngay sau ghế làm nền. Cả bốn dáng người mẫu không nhìn vào máy.", kiem: K.may_thang },
+        { ai: "mau", noi: "Dáng 1 trên 4. Ngồi xoay nghiêng so với máy, vắt chéo chân. Một tay đặt lên đùi, tay kia đưa lên đỡ trán hoặc chạm vành mũ, cúi mặt nhìn xuống", them: "Ngồi thẳng mặt về máy, hai tay đặt lên gối trông như chụp ảnh thẻ. Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { ai: "mau", noi: "Dáng 2 trên 4. Ra đứng sau ghế, quay lưng về máy. Hai tay đưa ra sau đặt lên thành tựa ghế, quay mặt nghiêng sang một bên, cúi đầu", them: "Thợ chụp đứng phía mặt ghế, lùi xa bấm 1x, lấy cả chiếc ghế và bụi hoa phía trên." },
+        { ai: "mau", noi: "Dáng 3 trên 4. Ngồi dọc theo ghế, lưng về một đầu ghế, hai chân co lên duỗi về phía trước trên mặt ghế. Hai tay khoanh lại ôm đầu gối, ngẩng đầu, nhắm mắt", them: "Có thể tháo giày đặt dưới đất cạnh ghế. Thợ chụp đứng ngang, lấy cả người và cả ghế." },
+        { ai: "mau", noi: "Dáng 4 trên 4. Ngồi tựa người ra sau, một khuỷu tay gác lên thành tựa ghế, tay kia vuốt tóc sau tai, ngẩng mặt nhìn ra xa", them: "Mũ đặt trên ghế bên cạnh. Thợ chụp lại gần, đứng chếch một bên, bấm 2x lấy nửa người." },
+        { cuoi: true },
+      ], sau: "Đã đủ 4 dáng. Tấm nữa: đứng cạnh ghế xoay một vòng cho váy bay, hoặc cầm mũ che mặt, một tay nhấc nhẹ tà váy." },
   ];
   // Nhận dạng tình huống trong khung hình -> các kiểu ảnh hợp (chỉ số trong KIEU, kiểu hợp nhất đứng đầu)
   function nhan_dang(c) {
@@ -399,7 +408,7 @@
     { ma: "quan", ten: "Quán, bàn ăn", kieu: ["nam_lan_can", "ban_an", "dang_ban_an", "goc_ban_an", "truoc_quan"] },
     { ma: "cong_trinh", ten: "Công trình, địa danh", kieu: ["cong_trinh", "nam_cong_trinh", "kien_truc_co", "dia_danh", "bien_ten"] },
     { ma: "canh_rong", ten: "Núi, biển, đồng", kieu: ["canh_rong", "bai_bien", "loi_di", "du_lich", "dong_lua", "hang_rao"] },
-    { ma: "cong_vien", ten: "Công viên, cây xanh", kieu: ["ghe_da", "rung_la", "thu_cong_vien", "goc_cay", "loi_di", "cay_cao", "hang_rao", "ngoi_dat", "ngoi_da"] },
+    { ma: "cong_vien", ten: "Công viên, cây xanh", kieu: ["ghe_da", "ghe_ke_chuyen", "rung_la", "thu_cong_vien", "goc_cay", "loi_di", "cay_cao", "hang_rao", "ngoi_dat", "ngoi_da"] },
     { ma: "pho", ten: "Phố, tường, bậc thềm", kieu: ["bon_the", "tua_tuong", "ngoi_bac", "buoc_di", "lan_can", "truoc_quan", "dan_mat"] },
   ];
   const kieu_cua_canh = (ma) => { const c = CANH.find((x) => x.ma === ma); return c ? c.kieu.map((k) => KIEU.findIndex((x) => x.ma === k)).filter((i) => i >= 0) : []; };
