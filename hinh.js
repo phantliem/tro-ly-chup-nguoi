@@ -1,7 +1,7 @@
 // Hình minh họa dáng hiện cạnh lời chỉ đạo. Hình do người dùng tự tạo bằng AI (nhân vật không phải người thật).
 // Bước nào trong dao_dien.js có khóa hinh: "<mã>" thì hiện file hinh/<mã>.jpg.
 (function (g) {
-  const CO = new Set(["gian_hoa_1", "gian_hoa_2", "gian_hoa_3", "gian_hoa_4", "gian_hoa_5", "gian_hoa_6", "gian_hoa_7", "gian_hoa_8", "gian_hoa_9", "buoc_di_1", "ban_cong_1", "ban_cong_2", "ban_cong_3", "ban_cong_4", "ban_cong_5", "ghe_da_1", "ghe_da_2", "ghe_da_3", "ghe_da_4", "hang_rao_1", "hang_rao_2", "hang_rao_3", "hang_rao_4", "hang_rao_5", "hang_rao_6", "bien_ten_1", "bien_ten_2", "bien_ten_3", "bien_ten_4", "bien_ten_5", "bien_ten_6", "bien_ten_7", "bien_ten_8"]);
+  const CO = new Set(["gian_hoa_1", "gian_hoa_2", "gian_hoa_3", "gian_hoa_4", "gian_hoa_5", "gian_hoa_6", "gian_hoa_7", "gian_hoa_8", "gian_hoa_9", "buoc_di_1", "ban_cong_1", "ban_cong_2", "ban_cong_3", "ban_cong_4", "ban_cong_5", "ghe_da_1", "ghe_da_2", "ghe_da_3", "ghe_da_4", "hang_rao_1", "hang_rao_2", "hang_rao_3", "hang_rao_4", "hang_rao_5", "hang_rao_6", "bien_ten_1", "bien_ten_2", "bien_ten_3", "bien_ten_4", "bien_ten_5", "bien_ten_6", "bien_ten_7", "bien_ten_8", "hoa_thap_1", "hoa_thap_2", "hoa_thap_3", "hoa_thap_4"]);
   function ve(ma) { return CO.has(ma) ? `<img src="hinh/${ma}.jpg" alt="Hình minh họa dáng" loading="lazy">` : ""; }
   g.HinhDang = { ve };
 })(typeof window !== "undefined" ? window : globalThis);

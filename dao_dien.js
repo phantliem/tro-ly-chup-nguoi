@@ -248,11 +248,11 @@
         { cuoi: true },
       ], sau: "Đã đủ 3 tấm. Chỗ quá đông thì đợi vài giây cho người đi khuất sau lưng người mẫu rồi bấm." },    { ma: "hoa_thap", ten: "Bên luống hoa thấp", mo_ta: "Hoa mọc thấp ven đường, thảm hoa, bồn hoa", kieu: "nua_nguoi",
       buoc: [
-        { ai: "mau", noi: "Tấm 1. Ngồi xuống sát mép luống hoa, đừng đứng. Một tay đặt lên gối, tay kia đưa lên chạm tóc", them: "Đứng chụp ở 1x thì hoa thấp tít dưới chân, chỉ thấy đường đất." },
+        { ai: "mau", hinh: "hoa_thap_1", noi: "Tấm 1. Ngồi xuống sát mép luống hoa, đừng đứng. Hai tay đặt lên gối, ngửa mặt lên, nhắm mắt như đang đón nắng", them: "Đứng chụp ở 1x thì hoa thấp tít dưới chân, chỉ thấy đường đất." },
         { ai: "tho", noi: "Đứng chếch sang bên, giơ cao điện thoại chụp chúc xuống, bấm nút 2x, kéo thanh Sáng lên một chút", them: "Góc cao lấp đầy khung bằng hoa, trông như đang ngồi giữa rừng hoa.", kiem: K.nua_nguoi },
-        { ai: "tho", noi: "Tấm 2. Xoay ngang máy, vẫn 2x. Đặt mặt người mẫu ở một điểm giao lưới, hoa lấp phần còn lại", them: "Chụp hai tấm ngang hai dáng khác nhau rồi ghép trên dưới thành một ảnh." },
-        { ai: "tho", noi: "Tấm 3. Trở lại máy dọc, đứng chếch, giơ cao máy, 2x. Chia khung làm đôi: người một nửa, hoa một nửa", them: "Người mẫu chống hai tay lên gối, nghiêng đầu cười.", kiem: (c) => Math.abs(c.m.x_giua - 0.5) > 0.1 },
-        { ai: "mau", noi: "Tấm 4. Luống hoa có khe hở thì đừng bỏ qua. Nằm xuống khe hở đó, một tay đưa lên trán, cười", them: "Đừng nằm đè lên hoa. Thợ chụp đứng thẳng phía trên, chụp thẳng từ trên xuống, để 1x." },
+        { ai: "tho", hinh: "hoa_thap_2", noi: "Tấm 2. Xoay ngang máy, vẫn 2x. Đặt mặt người mẫu ở một điểm giao lưới, hoa lấp phần còn lại", them: "Người mẫu một tay đưa lên chạm tóc, cười với máy. Chụp thêm tấm nữa tay che miệng cười rồi ghép trên dưới thành một ảnh." },
+        { ai: "tho", hinh: "hoa_thap_3", noi: "Tấm 3. Trở lại máy dọc, đứng chếch, giơ cao máy, 2x. Chia khung làm đôi: người một nửa, hoa một nửa", them: "Người mẫu ngồi co gối, duỗi hai tay gác lên gối, nghiêng đầu ngước nhìn máy và cười.", kiem: (c) => Math.abs(c.m.x_giua - 0.5) > 0.1 },
+        { ai: "mau", hinh: "hoa_thap_4", noi: "Tấm 4. Luống hoa có khe hở thì đừng bỏ qua. Nằm xuống khe hở đó, một tay đưa lên trán, cười", them: "Đừng nằm đè lên hoa. Thợ chụp đứng thẳng phía trên, chụp thẳng từ trên xuống, để 1x." },
         { cuoi: true },
       ], sau: "Đã đủ 4 tấm. Đội vòng hoa hoặc cài một bông lên tóc cho hợp cảnh." },    { ma: "gian_hoa", ten: "9 dáng bên giàn hoa, tường hoa", mo_ta: "Giàn hoa giấy, tường hoa, con đường hoa", kieu: "nua_nguoi",
       buoc: [
