@@ -69,7 +69,7 @@ function ve_lop(cv, m, ds, nen) {
   const c = cv.getContext("2d");
   c.setTransform(dpr, 0, 0, dpr, 0, 0);
   c.clearRect(0, 0, W, H);
-  if (nen) c.drawImage(nen, 0, 0, W, H);
+  if (nen) { if (nen.sw) c.drawImage(video, nen.sx, nen.sy, nen.sw, nen.sh, 0, 0, W, H); else c.drawImage(nen, 0, 0, W, H); }
   c.strokeStyle = "rgba(255,255,255,.45)"; c.lineWidth = 1;
   for (const t of [1 / 3, 2 / 3]) { c.beginPath(); c.moveTo(t * W, 0); c.lineTo(t * W, H); c.moveTo(0, t * H); c.lineTo(W, t * H); c.stroke(); }
   if (!m || !m.co) return;
@@ -247,6 +247,8 @@ const nghieng_hien = () => (nghieng && performance.now() - nghieng.luc < 1500 &&
 
 /* ---------- zoom: dùng zoom của camera nếu máy cho phép, không thì cắt giữa khung hình ---------- */
 const cat = document.createElement("canvas");
+// Vùng của video đang hiện trong khung ngắm (cắt giữa theo zoom phần mềm): vẽ thẳng một lần, không qua canvas trung gian.
+function vung() { const w = video.videoWidth, h = video.videoHeight, z = Math.max(1, tt.zoom_so), sw = w / z, sh = h / z; return { sx: (w - sw) / 2, sy: (h - sh) / 2, sw, sh }; }
 function nguon() {
   const w = video.videoWidth, h = video.videoHeight, z = tt.zoom_so;
   if (z <= 1) return { src: video, w, h, cat: false };
@@ -255,15 +257,30 @@ function nguon() {
   cat.getContext("2d").drawImage(video, (w - cw) / 2, (h - ch) / 2, cw, ch, 0, 0, cw, ch);
   return { src: cat, w: cw, h: ch, cat: true };
 }
-async function dat_zoom(z) {
-  tt.zoom = z; tt.zoom_so = z; ma_hien = null;
+// tt.zoom = mức zoom đang hiện; tt.zoom_cung = zoom do camera làm (nếu máy cho phép); tt.zoom_so = phần còn lại, cắt giữa khung hình.
+function hien_zoom(z) {
   document.querySelectorAll("[data-zoom]").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.zoom === z)));
-  const sz = $("so-zoom"), co_nut = [1, 1.5, 2, 3].includes(z); sz.hidden = co_nut; if (!co_nut) sz.textContent = String(z).replace(".", ",") + "x";
+  const sz = $("so-zoom"), co_nut = [1, 1.5, 2, 3].includes(z); sz.hidden = co_nut; if (!co_nut) sz.textContent = z.toFixed(1).replace(".", ",") + "x";
+}
+async function dat_zoom(z) {                                           // bấm nút: ưu tiên zoom của camera
+  const cung = tt.zoom_cung || 1;
+  tt.zoom = z; tt.zoom_so = z / cung; ma_hien = null; hien_zoom(z);
   const tr = tt.stream?.getVideoTracks()[0];
   try {
     const kn = tr?.getCapabilities?.().zoom;
-    if (kn && kn.max >= z && kn.min <= z) { await tr.applyConstraints({ advanced: [{ zoom: z }] }); if (tt.zoom === z) tt.zoom_so = 1; }
+    if (kn && kn.max >= z && kn.min <= z) { await tr.applyConstraints({ advanced: [{ zoom: z }] }); tt.zoom_cung = z; tt.zoom_so = tt.zoom / z; }
+    else if (kn && cung !== 1) { await tr.applyConstraints({ advanced: [{ zoom: 1 }] }); tt.zoom_cung = 1; tt.zoom_so = tt.zoom; }
   } catch {}
+}
+let ha_cung = false;
+function keo_zoom(z) {                                                 // chụm, xòe ngón tay: chỉ đổi phần cắt hình nên mượt, không gọi camera mỗi nhịp
+  const cung = tt.zoom_cung || 1;
+  tt.zoom = z; ma_hien = null;
+  if (z >= cung) { tt.zoom_so = z / cung; return; }
+  tt.zoom_so = 1;                                                      // muốn nhỏ hơn mức camera đang zoom: hạ camera về 1x một lần
+  if (ha_cung) return; ha_cung = true;
+  const tr = tt.stream?.getVideoTracks()[0];
+  Promise.resolve(tr?.applyConstraints({ advanced: [{ zoom: 1 }] })).then(() => { tt.zoom_cung = 1; tt.zoom_so = tt.zoom; }).catch(() => {}).finally(() => { ha_cung = false; });
 }
 
 /* ---------- sáng tối: bù sáng của camera nếu máy cho phép, không thì làm sáng hình bằng phần mềm ---------- */
@@ -303,7 +320,7 @@ function vong() {
   const gio = performance.now();
   if (tt.trang !== "luyen" || video.readyState < 2 || !video.videoWidth) return;
   // Hình camera luôn được vẽ lên lớp canvas ở mọi khung hình (kín cả khung ngắm); nhận diện dáng chỉ chạy khoảng 9 lần mỗi giây.
-  if (gio - lan_cuoi < 110) { if (ve_cuoi) ve_lop($("ve-luyen"), ve_cuoi[0], ve_cuoi[1], nguon().src); return; }
+  if (gio - lan_cuoi < 110) { if (ve_cuoi) ve_lop($("ve-luyen"), ve_cuoi[0], ve_cuoi[1], vung()); return; }
   lan_cuoi = gio;
   let lm = null;
   const ng = nguon();
@@ -312,12 +329,12 @@ function vong() {
   if (m.co && gio - them_luc > 450) { them_luc = gio; try { them = phan_tich_anh(ng.src, ng.w, ng.h, m); } catch { them = {}; } }
   const b = dd_buoc();
   if (tt.che === "dao_dien" && tt.kich == null) {
-    ve_cuoi = [m, []]; ve_lop($("ve-luyen"), m, [], ng.src);
+    ve_cuoi = [m, []]; ve_lop($("ve-luyen"), m, [], vung());
     dd_doan_canh(ng.src, lm, gio);
     dd_nhan_dang({ lm, m, them, nghieng: nghieng_hien(), ar: ng.w / ng.h }, gio); return;
   }
   if (b && !b.cuoi) {                                                  // đang chỉ đạo: chỉ kiểm tra điều kiện của bước
-    ve_cuoi = [m, [b]]; ve_lop($("ve-luyen"), m, [b], ng.src);
+    ve_cuoi = [m, [b]]; ve_lop($("ve-luyen"), m, [b], vung());
     let dat = false;
     if (b.kiem && m.co && lm) { try { dat = b.kiem({ lm, m, them, nghieng: nghieng_hien(), ar: ng.w / ng.h }) === true; } catch { dat = false; } }
     if (!dat) dd_dat_tu = 0; else if (!dd_dat_tu) dd_dat_tu = gio; else if (gio - dd_dat_tu > 900) dd_di(1);
@@ -325,7 +342,7 @@ function vong() {
   }
   const kd = b ? DD.KIEU[tt.kich] : null;
   const ds = QT.danh_gia(m, kd ? kd.kieu : tt.kieu, tt.bo_cuc, m.co ? { ...them, nghieng: nghieng_hien(), zoom: tt.zoom, cao_min: kd && kd.cao_min } : null);
-  ve_cuoi = [m, ds]; ve_lop($("ve-luyen"), m, ds, ng.src);
+  ve_cuoi = [m, ds]; ve_lop($("ve-luyen"), m, ds, vung());
   const ma = ds.length ? ds[0].ma + ds[0].noi : "tot";
   if (ma !== ma_ung) { ma_ung = ma; ung_tu = gio; }
   if (ma !== ma_hien && gio - ung_tu > 450) { ma_hien = ma; hien(ds, m); }
@@ -341,7 +358,7 @@ async function doi_camera() {
   try { tt.stream = await mo_luong(); }
   catch { tt.huong = cu; try { tt.stream = await mo_luong(); } catch { tt.stream = null; chay = false; $("noi").textContent = "Camera không dùng được"; $("vi-sao").textContent = "Tải lại trang rồi bật camera lại."; return; } }
   video.srcObject = tt.stream; try { await video.play(); } catch {}
-  await dat_zoom(1); $("nut-doi").disabled = false;
+  tt.zoom_cung = 1; await dat_zoom(1); $("nut-doi").disabled = false;
 }
 async function bat_camera() {
   const nut = $("nut-bat"), chu = $("cho-chu");
@@ -442,10 +459,10 @@ $("nut-doi").addEventListener("click", doi_camera);
   kh.addEventListener("touchmove", (e) => {
     if (e.touches.length !== 2 || !d0) return;
     e.preventDefault();
-    const z = Math.round(Math.min(5, Math.max(1, z0 * kc2(e) / d0)) * 10) / 10, gio = performance.now();
-    if (z !== tt.zoom && gio - cho > 60 && tt.stream) { cho = gio; dat_zoom(z); }
+    const z = Math.min(5, Math.max(1, z0 * kc2(e) / d0));
+    if (tt.stream) { keo_zoom(z); const gio = performance.now(); if (gio - cho > 120) { cho = gio; hien_zoom(Math.round(z * 10) / 10); } }
   }, { passive: false });
-  kh.addEventListener("touchend", (e) => { if (e.touches.length < 2) d0 = 0; });
+  kh.addEventListener("touchend", (e) => { if (e.touches.length < 2 && d0) { d0 = 0; const z = Math.round(tt.zoom * 10) / 10; keo_zoom(z); hien_zoom(z); } });
   for (const t of ["gesturestart", "gesturechange"]) kh.addEventListener(t, (e) => e.preventDefault());
 }
 $("nut-xem").addEventListener("click", () => { $("xem").hidden = false; });
