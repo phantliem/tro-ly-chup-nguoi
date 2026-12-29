@@ -58,6 +58,7 @@ Mã reel đầy đủ nằm trong `nguon.json`.
 | Ảnh sinh nhật với số tuổi | Đã xem, chưa đưa vào app (cần đạo cụ riêng) |
 | Chụp đôi với bạn thân: tay hình chữ C, chữ L rồi ghép hai ảnh | Đã xem, chưa đưa vào app (chụp đôi, cần hiệu ứng và ghép ảnh ở ứng dụng khác) |
 | 7 mẹo chụp ảnh ở bãi biển | Kiểu 7 kiểu chụp ở bãi biển |
+| Các tư thế chụp ảnh ở đền chùa | Kiểu 5 dáng ở đền chùa |
 
 ## Reel của các trang "Tips Chụp Ảnh", "Tiến Đà Lạt", "Khung Hình Đắt View", "Trần Văn Luận", "Chụp Đâu Cũng Đẹp", "Học Làm Nhiếp Ảnh"
 
@@ -77,6 +78,9 @@ Mã reel đầy đủ nằm trong `nguon.json`.
 | 5 dáng bên cây to ở công viên (Chụp Đâu Cũng Đẹp) | Kiểu 6 dáng bên gốc cây to |
 | 3 mẹo chụp lối đi bộ dài (Nay Mình Chụp Gì) | Kiểu 3 cách chụp trên lối đi dài |
 | Hướng dẫn tạo dáng khi đi cà phê, 6 dáng (Học Làm Nhiếp Ảnh) | Kiểu 6 dáng khi đi cà phê |
+| Khẩu quyết dáng đứng theo góc máy (Chụp Đâu Cũng Đẹp) | Kiểu 5 khẩu quyết đứng theo góc máy |
+| 4 tư thế ngồi giúp chân trông dài hơn (Nay Mình Chụp Gì) | Kiểu 4 dáng ngồi cho chân dài |
+| Cách dùng tấm hắt sáng trong phòng chụp (Tips Chụp Ảnh) | Bỏ qua (dùng đèn và tấm hắt sáng của phòng chụp, không phải chụp bằng điện thoại) |
 
 | 4 bố cục chụp một quả cam (đồ vật trên bàn) | Thẻ nhắc "Bốn bố cục chụp đồ vật, đồ ăn trên bàn" (không phải chụp người, không có trong Đạo diễn) |
 

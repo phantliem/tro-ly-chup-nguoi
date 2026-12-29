@@ -402,6 +402,35 @@
         { ai: "mau", noi: "Dáng 6 trên 6. Đứng thẳng lưng, một chân bước chéo sang trước chân kia. Hai tay đưa lên ôm sau gáy, khuỷu tay mở rộng, nghiêng đầu và nửa thân trên sang một bên, nhắm mắt cười", them: "Thợ chụp lấy từ gối trở lên, chừa khoảng trống phía trên đầu và khuỷu tay." },
         { cuoi: true },
       ], sau: "Đã đủ 6 dáng. Mặc áo sẫm với quần hoặc váy sáng màu cho người nổi trên nền cây." },
+    { ma: "den_chua", ten: "5 dáng ở đền chùa", mo_ta: "Sân đền, chùa có lan can gỗ, lan can đá, bậc thềm, cổng", kieu: "nua_nguoi",
+      buoc: [
+        { ai: "tho", noi: "Đứng thấp hơn người mẫu một chút, hơi ngước máy lên để lấy được mái đền phía sau", them: "Người mẫu đứng lệch một bên khung, mái đền ở bên còn lại. Dáng 1 đến 3 lấy từ đùi trở lên; dáng 4, 5 lùi ra lấy cả người." },
+        { ai: "mau", noi: "Dáng 1 trên 5. Đứng tựa lưng vào lan can gỗ. Một tay duỗi ngang đặt lên lan can, co một chân gác gót lên thanh dưới, nghiêng đầu cúi nhìn xuống cười nhẹ", them: "Tay kia cầm túi thả xuống. Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { ai: "mau", noi: "Dáng 2 trên 5. Đứng trước lan can đá, người xoay chéo. Một tay đút túi, tay kia đưa lên chạm cổ áo, nghiêng đầu nhìn máy", them: "Túi xách đeo ở khuỷu tay bên đút túi." },
+        { ai: "mau", noi: "Dáng 3 trên 5. Đứng thẳng, hai tay cầm quai túi xách phía trước bụng, nhìn thẳng vào máy thật đoan trang, cười mỉm", them: "Dáng nghiêm trang hợp với nơi thờ tự." },
+        { ai: "mau", noi: "Dáng 4 trên 5. Tựa lưng vào lan can đá, một tay duỗi ra sau đặt lên lan can, co một chân tì gót vào tường. Tay kia chạm cổ áo, cúi nhìn xuống", them: "Thợ chụp lùi xa, lấy cả người và ngọn tháp hoặc cây cổ thụ phía sau." },
+        { ai: "mau", noi: "Dáng 5 trên 5. Đứng giữa lối đá trước cổng, hai chân khép. Một tay nắm cổ áo, tay kia cầm túi thả xuống, mắt nhìn sang bên cạnh", them: "Thợ chụp lùi xa, đặt người ở giữa khung, bậc thềm và cổng ở phía sau." },
+        { cuoi: true },
+      ], sau: "Đã đủ 5 dáng. Ở đền chùa nên mặc kín đáo, giữ yên lặng, không leo trèo lên lan can." },
+    { ma: "goc_may_dung", ten: "5 khẩu quyết đứng theo góc máy", mo_ta: "Đứng trên đường, lối đi; đổi dáng theo từng góc máy", kieu: "toan_than",
+      buoc: [
+        { ai: "tho", noi: "Lùi ra cho thấy cả người, từ đầu đến chân, dựng thẳng máy", them: "Mỗi góc máy có một câu dễ nhớ. Thợ chụp đổi góc, người mẫu đổi dáng theo.", kiem: K.ca_nguoi },
+        { ai: "mau", noi: "Dáng 1 trên 5. Chụp chính diện thì cúi đầu. Đứng đối mặt với máy, bắt chéo chân, một tay ôm khuỷu tay kia, bàn tay chạm cằm, cúi mặt nhìn xuống cười", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { ai: "mau", noi: "Dáng 2 trên 5. Chụp nghiêng thì ngẩng đầu. Xoay ngang người so với máy, chùng một gối, kiễng mũi chân. Một tay đút túi quần, tay kia đưa lên chạm tóc trên trán, ngẩng cằm nhìn lên", them: "" },
+        { ai: "mau", noi: "Dáng 3 trên 5. Chụp sau lưng thì ngoái đầu. Quay lưng về máy, hai tay buông tự nhiên, ngoái mặt qua vai cười với máy", them: "Xoay cả vai theo, đừng chỉ quay cái đầu." },
+        { ai: "mau", noi: "Dáng 4 trên 5. Góc thấp thì người vươn ra trước. Thợ chụp hạ máy xuống ngang gối. Người mẫu chùng một gối, một tay đặt lên đùi, nghiêng thân trên vươn về phía máy, nhìn máy cười", them: "Vươn người về máy để đầu không bị nhỏ khi chụp từ dưới lên." },
+        { ai: "mau", noi: "Dáng 5 trên 5. Góc cao thì ngửa đầu ra sau. Thợ chụp giơ máy cao hơn đầu. Người mẫu bắt chéo chân, một tay đút túi quần, tay kia ngửa lòng bàn tay ngang vai, ngửa mặt lên nhìn máy cười", them: "Ngửa mặt lên để máy thấy rõ mặt, không chỉ thấy đỉnh đầu." },
+        { cuoi: true },
+      ], sau: "Đã đủ 5 dáng. Nhớ gọn: chính diện cúi đầu, nghiêng ngẩng đầu, sau lưng ngoái đầu, góc thấp vươn tới, góc cao ngửa mặt." },
+    { ma: "ngoi_chan_dai", ten: "4 dáng ngồi cho chân dài", mo_ta: "Ngồi trên bệ, bậc thềm, mép bồn cây cao ngang ghế", kieu: "toan_than", cao_min: 0.3,
+      buoc: [
+        { ai: "tho", noi: "Lùi ra cho thấy cả người, hạ máy thấp ngang gối người mẫu, dựng thẳng máy", them: "Máy thấp và chân duỗi chéo về phía góc khung làm chân dài hẳn ra. Chừa chỗ ở góc dưới cho mũi chân.", kiem: K.may_thang },
+        { ai: "mau", noi: "Dáng 1 trên 4. Đừng ngồi thẳng, hai gối chụm về máy. Xoay người chéo ra ngoài, một chân duỗi dài theo đường chéo, chân kia co dựng thẳng về phía máy. Một tay chống ra sau, tay kia chạm vành mũ hoặc tóc, cúi nhìn xuống", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { ai: "mau", noi: "Dáng 2 trên 4. Ngồi sát mép bệ, một tay chống xuống mặt bệ phía sau. Một chân duỗi dài về góc chéo trước mặt, chân kia co lên gác ngang qua gối chân duỗi, móc mũi chân lên, nhìn vào máy", them: "Chỉ ngồi ở mép để đùi không bị ép bè ra." },
+        { ai: "mau", noi: "Dáng 3 trên 4. Vẫn ngồi xoay chéo, vắt chân, chân trên duỗi dài xuống góc dưới của khung. Hai tay thả thẳng, đặt chồng lên đùi, cúi nhìn xuống", them: "Tay thả thẳng che bớt phần đùi, trông thon gọn hơn." },
+        { ai: "mau", noi: "Dáng 4 trên 4. Vắt chân rồi duỗi cả hai ra theo đường chéo, nhấc chân phía trên lên cao một chút. Một tay chống ra sau, tay kia đặt lên gối, cúi nhìn xuống", them: "Nhấc chân lên để bắp chân, đùi không bị ép vào nhau." },
+        { cuoi: true },
+      ], sau: "Đã đủ 4 dáng. Mang bốt hoặc giày cùng màu với quần, tất thì chân trông liền và dài hơn." },
   ];
   // Nhận dạng tình huống trong khung hình -> các kiểu ảnh hợp (chỉ số trong KIEU, kiểu hợp nhất đứng đầu)
   function nhan_dang(c) {
@@ -417,10 +446,10 @@
   const CANH = [
     { ma: "hoa", ten: "Hoa, vườn hoa", kieu: ["gian_hoa", "hoa_thap", "bien_hoa", "cay_cao"] },
     { ma: "quan", ten: "Quán, bàn ăn", kieu: ["nam_lan_can", "di_cafe", "ban_an", "dang_ban_an", "goc_ban_an", "truoc_quan"] },
-    { ma: "cong_trinh", ten: "Công trình, địa danh", kieu: ["cong_trinh", "nam_cong_trinh", "kien_truc_co", "dia_danh", "bien_ten"] },
+    { ma: "cong_trinh", ten: "Công trình, địa danh", kieu: ["cong_trinh", "nam_cong_trinh", "kien_truc_co", "den_chua", "dia_danh", "bien_ten"] },
     { ma: "canh_rong", ten: "Núi, biển, đồng", kieu: ["canh_rong", "bai_bien", "loi_di", "du_lich", "dong_lua", "hang_rao"] },
     { ma: "cong_vien", ten: "Công viên, cây xanh", kieu: ["ghe_da", "ghe_ke_chuyen", "rung_la", "thu_cong_vien", "goc_cay", "loi_di", "cay_cao", "hang_rao", "ngoi_dat", "ngoi_da"] },
-    { ma: "pho", ten: "Phố, tường, bậc thềm", kieu: ["bon_the", "tua_tuong", "ngoi_bac", "buoc_di", "lan_can", "truoc_quan", "dan_mat"] },
+    { ma: "pho", ten: "Phố, tường, bậc thềm", kieu: ["bon_the", "tua_tuong", "ngoi_bac", "buoc_di", "lan_can", "truoc_quan", "dan_mat", "goc_may_dung", "ngoi_chan_dai"] },
   ];
   const kieu_cua_canh = (ma) => { const c = CANH.find((x) => x.ma === ma); return c ? c.kieu.map((k) => KIEU.findIndex((x) => x.ma === k)).filter((i) => i >= 0) : []; };
   // Đoán bối cảnh theo màu nền (ngoài khung người). d: dữ liệu RGBA của ảnh W x H; hop: [x0, y0, x1, y1] khung người theo tỉ lệ 0..1.

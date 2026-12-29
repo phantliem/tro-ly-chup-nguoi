@@ -44,7 +44,8 @@
         "1528607049188573",
         "1820062220123665",
         "998433719790218",
-        "1556125329577105"
+        "1556125329577105",
+        "1484720483315836"
       ],
       "bo_qua": []
     },
@@ -71,7 +72,9 @@
         "1903566880839324",
         "1729409012073559"
       ],
-      "bo_qua": [],
+      "bo_qua": [
+        "4536158393299841"
+      ],
       "ghi_chu": "Người dùng gửi 27/12/2026: sửa dáng sai ở quán cà phê (không gù lưng, cầm ly một tay, đỡ má một tay)."
     },
     {
@@ -114,7 +117,8 @@
         "2087262871942887",
         "2426455691524013",
         "1456362596712674",
-        "1440725037825813"
+        "1440725037825813",
+        "1496225449262764"
       ],
       "bo_qua": [],
       "ghi_chu": "Người dùng gửi 27/12/2026: mẹo chụp ở cánh đồng lúa."
@@ -131,7 +135,7 @@
       "bo_qua": [],
       "ghi_chu": "Người dùng gửi 27/12/2026: 4 mẹo bố cục chụp hoa thấp ven đường. Trang có thể có clip dạy máy ảnh rời: chỉ học clip chụp bằng điện thoại."
     },
-    {"ten": "Nay Mình Chụp Gì", "reels": "https://www.facebook.com/profile.php?id=61581311525366&sk=reels_tab", "hoc": true, "da_hoc": ["1659352325684749"], "bo_qua": [], "ghi_chu": "Người dùng gửi 29/12/2026: 3 mẹo chụp lối đi bộ dài. Chỉ học clip chụp bằng điện thoại."}
+    {"ten": "Nay Mình Chụp Gì", "reels": "https://www.facebook.com/profile.php?id=61581311525366&sk=reels_tab", "hoc": true, "da_hoc": ["1659352325684749", "2091983475540470"], "bo_qua": [], "ghi_chu": "Người dùng gửi 29/12/2026: 3 mẹo chụp lối đi bộ dài. Chỉ học clip chụp bằng điện thoại."}
   ],
   "cho_hoc": []
 }
