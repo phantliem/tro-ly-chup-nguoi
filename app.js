@@ -330,13 +330,25 @@ function vong() {
   if (ma !== ma_hien && gio - ung_tu > 450) { ma_hien = ma; hien(ds, m); }
 }
 let ve_cuoi = null;
+// Mở camera ở độ phân giải cao (ảnh chụp nét hơn); tt.huong = "environment" (sau) hoặc "user" (trước).
+const mo_luong = () => navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: tt.huong || "environment" }, width: { ideal: 1920 }, height: { ideal: 1440 } }, audio: false });
+async function doi_camera() {
+  if (!tt.stream) return;
+  const cu = tt.huong || "environment"; tt.huong = cu === "user" ? "environment" : "user";
+  $("nut-doi").disabled = true;
+  tt.stream.getTracks().forEach((t) => t.stop());
+  try { tt.stream = await mo_luong(); }
+  catch { tt.huong = cu; try { tt.stream = await mo_luong(); } catch { tt.stream = null; chay = false; $("noi").textContent = "Camera không dùng được"; $("vi-sao").textContent = "Tải lại trang rồi bật camera lại."; return; } }
+  video.srcObject = tt.stream; try { await video.play(); } catch {}
+  await dat_zoom(1); $("nut-doi").disabled = false;
+}
 async function bat_camera() {
   const nut = $("nut-bat"), chu = $("cho-chu");
   bat_cam_bien();
   nut.disabled = true; chu.textContent = "Đang mở camera và nạp bộ nhận diện (lần đầu mất vài giây)…";
   try {
     if (!navigator.mediaDevices?.getUserMedia) throw Object.assign(new Error(), { name: "NotAllowedError" });
-    tt.stream = await navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: "environment" }, width: { ideal: 1280 }, height: { ideal: 960 } }, audio: false });
+    tt.stream = await mo_luong();
   } catch (e) {
     nut.disabled = false;
     chu.textContent = e.name === "NotFoundError" ? "Không tìm thấy camera trên thiết bị này. Hãy dùng trang Chấm ảnh."
@@ -350,7 +362,7 @@ async function bat_camera() {
   }
   const dat = () => { if (video.videoWidth) $("khung-luyen").style.setProperty("--ti-le", video.videoWidth / video.videoHeight); };
   dat(); video.addEventListener("loadedmetadata", dat); video.addEventListener("resize", dat);
-  $("cho-luyen").hidden = true; $("nut-chup").disabled = false;
+  $("cho-luyen").hidden = true; $("nut-chup").disabled = false; $("nut-doi").disabled = false;
   $("noi").textContent = "Hướng máy vào người cần chụp"; $("vi-sao").textContent = "Camera đang chạy.";
   chay = true; ma_hien = null; vong();
 }
@@ -363,13 +375,14 @@ function chup() {
   const cv = document.createElement("canvas"); cv.width = ng.w; cv.height = ng.h;
   cv.getContext("2d").drawImage(ng.src, 0, 0);
   lam_sang(cv);
+  const ch = $("chop"); ch.classList.remove("chay"); void ch.offsetWidth; ch.classList.add("chay");
   cv.toBlob((b) => {
     if (!b) return;
     const img = $("anh-chup"); if (img.src.startsWith("blob:")) URL.revokeObjectURL(img.src);
-    img.src = URL.createObjectURL(b); $("kq-luyen").hidden = false;
+    tt.anh = b; img.src = URL.createObjectURL(b); $("anh-nho").src = img.src; $("nut-xem").hidden = false;
     if (dd_dang() && DD.KIEU[tt.kich].sau) { $("goi-y-sau").textContent = "Tấm tiếp theo: " + DD.KIEU[tt.kich].sau; doc("Đã chụp. " + DD.KIEU[tt.kich].sau, true); }
     else $("goi-y-sau").textContent = "";
-    $("kq-luyen").scrollIntoView({ behavior: "smooth", block: "nearest" });
+    $("kq-luyen").hidden = !$("goi-y-sau").textContent;
   }, "image/jpeg", 0.92);
 }
 
@@ -419,6 +432,16 @@ $("sang").addEventListener("input", (e) => dat_sang(+e.target.value));
 $("nut-sang-mat").addEventListener("click", sang_theo_mat);
 $("nut-bat").addEventListener("click", bat_camera);
 $("nut-chup").addEventListener("click", chup);
+$("nut-doi").addEventListener("click", doi_camera);
+$("nut-xem").addEventListener("click", () => { $("xem").hidden = false; });
+$("xem-dong").addEventListener("click", () => { $("xem").hidden = true; });
+$("xem-luu").addEventListener("click", async () => {
+  if (!tt.anh) return;
+  const ten = "chup-" + new Date().toISOString().slice(0, 19).replace(/[-:T]/g, "") + ".jpg";
+  const tep = new File([tt.anh], ten, { type: "image/jpeg" });
+  try { if (navigator.canShare?.({ files: [tep] })) { await navigator.share({ files: [tep] }); return; } } catch (e) { if (e.name === "AbortError") return; }
+  const a = document.createElement("a"); a.href = $("anh-chup").src; a.download = ten; a.click();
+});
 $("tep").addEventListener("change", (e) => { const f = e.target.files[0]; if (f) cham(f); e.target.value = ""; });
 document.querySelectorAll(".tab button").forEach((b) => b.addEventListener("click", () => {
   tt.trang = b.dataset.trang;

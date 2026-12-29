@@ -13,7 +13,7 @@
 <meta name="claude:search" content="Công cụ luyện chụp ảnh người bằng điện thoại. Bật camera, trang nhận diện dáng người và nhắc bằng chữ, mũi tên và giọng nói: lùi ra, lại gần, đưa máy sang trái hoặc phải, ngửa hay chúc máy. Có chế độ chấm ảnh đã chụp và các thẻ nhắc bố cục. Giao diện tối giống ứng dụng camera với lưới 3×3. Còn gọi là camera coach, hướng dẫn bố cục chân dung.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2026122904">
+<link rel="stylesheet" href="style.css?v=2026122905">
 </head>
 <body>
 <header class="dau">
@@ -42,7 +42,10 @@
           <button id="zoom-2" data-zoom="2" aria-pressed="false">2x</button>
           <button id="zoom-3" data-zoom="3" aria-pressed="false">3x</button>
         </div>
-        <button id="nut-chup" aria-label="Chụp thử" title="Chụp thử" disabled></button>
+        <button id="nut-xem" aria-label="Xem ảnh vừa chụp" hidden><img id="anh-nho" alt=""></button>
+        <button id="nut-chup" aria-label="Chụp" title="Chụp" disabled></button>
+        <button id="nut-doi" aria-label="Đổi camera trước, sau" title="Đổi camera" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg></button>
+        <div id="chop" aria-hidden="true"></div>
       </div>
       <div class="cho" id="cho-luyen">
         <p id="cho-chu">Bật camera rồi hướng vào người cần chụp. Trang sẽ nhắc bạn lùi, tiến, sang trái, sang phải.</p>
@@ -94,9 +97,15 @@
       </div>
     </details>
     <div class="ket-qua" id="kq-luyen" hidden>
-      <img id="anh-chup" alt="Ảnh vừa chụp thử">
       <p id="goi-y-sau"></p>
-      <p class="ghi">Nhấn giữ vào ảnh để lưu. Muốn ảnh nét nhất, giữ nguyên vị trí rồi chuyển sang ứng dụng Camera của máy để chụp.</p>
+    </div>
+    <div class="xem" id="xem" hidden role="dialog" aria-label="Ảnh vừa chụp">
+      <img id="anh-chup" alt="Ảnh vừa chụp">
+      <div class="xem-nut">
+        <button id="xem-dong">Đóng</button>
+        <button id="xem-luu" class="chinh">Lưu vào Ảnh</button>
+      </div>
+      <p class="ghi" id="xem-ghi">Bấm Lưu vào Ảnh rồi chọn "Lưu hình ảnh". Hoặc nhấn giữ vào ảnh để lưu.</p>
     </div>
   </section>
 
@@ -179,9 +188,9 @@
   </section>
 </main>
 
-<script src="rules.js?v=2026122904"></script>
-<script src="dao_dien.js?v=2026122904"></script>
-<script src="hinh.js?v=2026122904"></script>
-<script type="module" src="app.js?v=2026122904"></script>
+<script src="rules.js?v=2026122905"></script>
+<script src="dao_dien.js?v=2026122905"></script>
+<script src="hinh.js?v=2026122905"></script>
+<script type="module" src="app.js?v=2026122905"></script>
 </body>
 </html>
