@@ -258,6 +258,7 @@ function nguon() {
 async function dat_zoom(z) {
   tt.zoom = z; tt.zoom_so = z; ma_hien = null;
   document.querySelectorAll("[data-zoom]").forEach((b) => b.setAttribute("aria-pressed", String(+b.dataset.zoom === z)));
+  const sz = $("so-zoom"), co_nut = [1, 1.5, 2, 3].includes(z); sz.hidden = co_nut; if (!co_nut) sz.textContent = String(z).replace(".", ",") + "x";
   const tr = tt.stream?.getVideoTracks()[0];
   try {
     const kn = tr?.getCapabilities?.().zoom;
@@ -433,6 +434,20 @@ $("nut-sang-mat").addEventListener("click", sang_theo_mat);
 $("nut-bat").addEventListener("click", bat_camera);
 $("nut-chup").addEventListener("click", chup);
 $("nut-doi").addEventListener("click", doi_camera);
+/* Chụm, xòe hai ngón tay trên khung ngắm: zoom hình bên trong (1x đến 5x), không phóng to cả trang */
+{
+  const kh = $("khung-luyen"); let d0 = 0, z0 = 1, cho = 0;
+  const kc2 = (e) => Math.hypot(e.touches[0].clientX - e.touches[1].clientX, e.touches[0].clientY - e.touches[1].clientY);
+  kh.addEventListener("touchstart", (e) => { if (e.touches.length === 2) { d0 = kc2(e); z0 = tt.zoom; e.preventDefault(); } }, { passive: false });
+  kh.addEventListener("touchmove", (e) => {
+    if (e.touches.length !== 2 || !d0) return;
+    e.preventDefault();
+    const z = Math.round(Math.min(5, Math.max(1, z0 * kc2(e) / d0)) * 10) / 10, gio = performance.now();
+    if (z !== tt.zoom && gio - cho > 60 && tt.stream) { cho = gio; dat_zoom(z); }
+  }, { passive: false });
+  kh.addEventListener("touchend", (e) => { if (e.touches.length < 2) d0 = 0; });
+  for (const t of ["gesturestart", "gesturechange"]) kh.addEventListener(t, (e) => e.preventDefault());
+}
 $("nut-xem").addEventListener("click", () => { $("xem").hidden = false; });
 $("xem-dong").addEventListener("click", () => { $("xem").hidden = true; });
 $("xem-luu").addEventListener("click", async () => {
