@@ -13,7 +13,7 @@
 <meta name="claude:search" content="Công cụ luyện chụp ảnh người bằng điện thoại. Bật camera, trang nhận diện dáng người và nhắc bằng chữ, mũi tên và giọng nói: lùi ra, lại gần, đưa máy sang trái hoặc phải, ngửa hay chúc máy. Có chế độ chấm ảnh đã chụp và các thẻ nhắc bố cục. Giao diện tối giống ứng dụng camera với lưới 3×3. Còn gọi là camera coach, hướng dẫn bố cục chân dung.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2026122902">
+<link rel="stylesheet" href="style.css?v=2026122904">
 </head>
 <body>
 <header class="dau">
@@ -68,24 +68,31 @@
         <button id="buoc-toi" class="chinh">Xong, tiếp</button>
       </div>
     </div>
-    <div class="dieu-khien">
-      <div class="sang">
-        <label for="sang">Tối</label>
-        <input type="range" id="sang" min="-2" max="2" step="0.25" value="0" aria-label="Độ sáng">
-        <span>Sáng</span>
-        <button id="nut-sang-mat" class="phu">Sáng theo mặt</button>
+    <details class="tuy-chinh">
+      <summary>Tùy chỉnh (độ sáng, kiểu khung, giọng đọc)</summary>
+      <div class="dieu-khien">
+        <p class="nhan-muc">Độ sáng của hình</p>
+        <div class="sang">
+          <label for="sang">Tối</label>
+          <input type="range" id="sang" min="-2" max="2" step="0.25" value="0" aria-label="Độ sáng">
+          <span>Sáng</span>
+          <button id="nut-sang-mat" class="phu">Sáng theo mặt</button>
+        </div>
+        <p class="nhan-muc">Muốn lấy bao nhiêu phần người</p>
+        <div class="nhom" role="group" aria-label="Kiểu chụp">
+          <button id="kieu-tu" data-kieu="tu_dong" aria-pressed="true">Tự động</button>
+          <button id="kieu-toan" data-kieu="toan_than" aria-pressed="false">Toàn thân</button>
+          <button id="kieu-nua" data-kieu="nua_nguoi" aria-pressed="false">Nửa người</button>
+        </div>
+        <p class="nhan-muc">Đặt người ở đâu trong khung</p>
+        <div class="nhom" role="group" aria-label="Bố cục">
+          <button id="bc-lech" data-bc="lech" aria-pressed="true">Lệch 1/3</button>
+          <button id="bc-giua" data-bc="giua" aria-pressed="false">Giữa</button>
+        </div>
+        <p class="nhan-muc">Giọng đọc lời nhắc</p>
+        <button id="nut-tieng" class="phu" aria-pressed="true">Đọc lời nhắc: bật</button>
       </div>
-      <div class="nhom" role="group" aria-label="Kiểu chụp">
-        <button id="kieu-tu" data-kieu="tu_dong" aria-pressed="true">Tự động</button>
-        <button id="kieu-toan" data-kieu="toan_than" aria-pressed="false">Toàn thân</button>
-        <button id="kieu-nua" data-kieu="nua_nguoi" aria-pressed="false">Nửa người</button>
-      </div>
-      <div class="nhom" role="group" aria-label="Bố cục">
-        <button id="bc-lech" data-bc="lech" aria-pressed="true">Lệch 1/3</button>
-        <button id="bc-giua" data-bc="giua" aria-pressed="false">Giữa</button>
-      </div>
-      <button id="nut-tieng" class="phu" aria-pressed="true">Đọc lời nhắc: bật</button>
-    </div>
+    </details>
     <div class="ket-qua" id="kq-luyen" hidden>
       <img id="anh-chup" alt="Ảnh vừa chụp thử">
       <p id="goi-y-sau"></p>
@@ -172,9 +179,9 @@
   </section>
 </main>
 
-<script src="rules.js?v=2026122902"></script>
-<script src="dao_dien.js?v=2026122902"></script>
-<script src="hinh.js?v=2026122902"></script>
-<script type="module" src="app.js?v=2026122902"></script>
+<script src="rules.js?v=2026122904"></script>
+<script src="dao_dien.js?v=2026122904"></script>
+<script src="hinh.js?v=2026122904"></script>
+<script type="module" src="app.js?v=2026122904"></script>
 </body>
 </html>

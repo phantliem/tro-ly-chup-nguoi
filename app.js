@@ -300,7 +300,9 @@ function vong() {
   if (!chay) return;
   requestAnimationFrame(vong);
   const gio = performance.now();
-  if (tt.trang !== "luyen" || gio - lan_cuoi < 110 || video.readyState < 2 || !video.videoWidth) return;
+  if (tt.trang !== "luyen" || video.readyState < 2 || !video.videoWidth) return;
+  // Hình camera luôn được vẽ lên lớp canvas ở mọi khung hình (kín cả khung ngắm); nhận diện dáng chỉ chạy khoảng 9 lần mỗi giây.
+  if (gio - lan_cuoi < 110) { if (ve_cuoi) ve_lop($("ve-luyen"), ve_cuoi[0], ve_cuoi[1], nguon().src); return; }
   lan_cuoi = gio;
   let lm = null;
   const ng = nguon();
@@ -309,12 +311,12 @@ function vong() {
   if (m.co && gio - them_luc > 450) { them_luc = gio; try { them = phan_tich_anh(ng.src, ng.w, ng.h, m); } catch { them = {}; } }
   const b = dd_buoc();
   if (tt.che === "dao_dien" && tt.kich == null) {
-    ve_lop($("ve-luyen"), m, [], ng.cat ? ng.src : null);
+    ve_cuoi = [m, []]; ve_lop($("ve-luyen"), m, [], ng.src);
     dd_doan_canh(ng.src, lm, gio);
     dd_nhan_dang({ lm, m, them, nghieng: nghieng_hien(), ar: ng.w / ng.h }, gio); return;
   }
   if (b && !b.cuoi) {                                                  // đang chỉ đạo: chỉ kiểm tra điều kiện của bước
-    ve_lop($("ve-luyen"), m, [b], ng.cat ? ng.src : null);
+    ve_cuoi = [m, [b]]; ve_lop($("ve-luyen"), m, [b], ng.src);
     let dat = false;
     if (b.kiem && m.co && lm) { try { dat = b.kiem({ lm, m, them, nghieng: nghieng_hien(), ar: ng.w / ng.h }) === true; } catch { dat = false; } }
     if (!dat) dd_dat_tu = 0; else if (!dd_dat_tu) dd_dat_tu = gio; else if (gio - dd_dat_tu > 900) dd_di(1);
@@ -322,11 +324,12 @@ function vong() {
   }
   const kd = b ? DD.KIEU[tt.kich] : null;
   const ds = QT.danh_gia(m, kd ? kd.kieu : tt.kieu, tt.bo_cuc, m.co ? { ...them, nghieng: nghieng_hien(), zoom: tt.zoom, cao_min: kd && kd.cao_min } : null);
-  ve_lop($("ve-luyen"), m, ds, ng.cat ? ng.src : null);
+  ve_cuoi = [m, ds]; ve_lop($("ve-luyen"), m, ds, ng.src);
   const ma = ds.length ? ds[0].ma + ds[0].noi : "tot";
   if (ma !== ma_ung) { ma_ung = ma; ung_tu = gio; }
   if (ma !== ma_hien && gio - ung_tu > 450) { ma_hien = ma; hien(ds, m); }
 }
+let ve_cuoi = null;
 async function bat_camera() {
   const nut = $("nut-bat"), chu = $("cho-chu");
   bat_cam_bien();
