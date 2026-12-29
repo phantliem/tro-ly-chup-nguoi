@@ -69,7 +69,7 @@ function ve_lop(cv, m, ds, nen) {
   const c = cv.getContext("2d");
   c.setTransform(dpr, 0, 0, dpr, 0, 0);
   c.clearRect(0, 0, W, H);
-  if (nen) { if (nen.sw) c.drawImage(video, nen.sx, nen.sy, nen.sw, nen.sh, 0, 0, W, H); else c.drawImage(nen, 0, 0, W, H); }
+  if (nen) c.drawImage(nen, 0, 0, W, H);
   c.strokeStyle = "rgba(255,255,255,.45)"; c.lineWidth = 1;
   for (const t of [1 / 3, 2 / 3]) { c.beginPath(); c.moveTo(t * W, 0); c.lineTo(t * W, H); c.moveTo(0, t * H); c.lineTo(W, t * H); c.stroke(); }
   if (!m || !m.co) return;
@@ -247,8 +247,6 @@ const nghieng_hien = () => (nghieng && performance.now() - nghieng.luc < 1500 &&
 
 /* ---------- zoom: dùng zoom của camera nếu máy cho phép, không thì cắt giữa khung hình ---------- */
 const cat = document.createElement("canvas");
-// Vùng của video đang hiện trong khung ngắm (cắt giữa theo zoom phần mềm): vẽ thẳng một lần, không qua canvas trung gian.
-function vung() { const w = video.videoWidth, h = video.videoHeight, z = Math.max(1, tt.zoom_so), sw = w / z, sh = h / z; return { sx: (w - sw) / 2, sy: (h - sh) / 2, sw, sh }; }
 function nguon() {
   const w = video.videoWidth, h = video.videoHeight, z = tt.zoom_so;
   if (z <= 1) return { src: video, w, h, cat: false };
@@ -314,13 +312,15 @@ function lam_sang(cv) {                                                // áp đ
 /* ---------- camera ---------- */
 const video = $("video");
 let ma_hien = null, ma_ung = null, ung_tu = 0, lan_cuoi = 0, them_luc = 0, them = {}, chay = false;
+let zoom_ve = 1;
 function vong() {
   if (!chay) return;
   requestAnimationFrame(vong);
   const gio = performance.now();
   if (tt.trang !== "luyen" || video.readyState < 2 || !video.videoWidth) return;
-  // Hình camera luôn được vẽ lên lớp canvas ở mọi khung hình (kín cả khung ngắm); nhận diện dáng chỉ chạy khoảng 9 lần mỗi giây.
-  if (gio - lan_cuoi < 110) { if (ve_cuoi) ve_lop($("ve-luyen"), ve_cuoi[0], ve_cuoi[1], vung()); return; }
+  // Hình xem trước là thẻ video của máy (mượt, không phụ thuộc phần nhận diện); zoom phần mềm = phóng to thẻ video quanh tâm.
+  if (zoom_ve !== tt.zoom_so) { zoom_ve = tt.zoom_so; video.style.transform = zoom_ve > 1 ? `scale(${zoom_ve})` : ""; }
+  if (gio - lan_cuoi < 130) return;
   lan_cuoi = gio;
   let lm = null;
   const ng = nguon();
@@ -329,12 +329,12 @@ function vong() {
   if (m.co && gio - them_luc > 450) { them_luc = gio; try { them = phan_tich_anh(ng.src, ng.w, ng.h, m); } catch { them = {}; } }
   const b = dd_buoc();
   if (tt.che === "dao_dien" && tt.kich == null) {
-    ve_cuoi = [m, []]; ve_lop($("ve-luyen"), m, [], vung());
+    ve_lop($("ve-luyen"), m, [], null);
     dd_doan_canh(ng.src, lm, gio);
     dd_nhan_dang({ lm, m, them, nghieng: nghieng_hien(), ar: ng.w / ng.h }, gio); return;
   }
   if (b && !b.cuoi) {                                                  // đang chỉ đạo: chỉ kiểm tra điều kiện của bước
-    ve_cuoi = [m, [b]]; ve_lop($("ve-luyen"), m, [b], vung());
+    ve_lop($("ve-luyen"), m, [b], null);
     let dat = false;
     if (b.kiem && m.co && lm) { try { dat = b.kiem({ lm, m, them, nghieng: nghieng_hien(), ar: ng.w / ng.h }) === true; } catch { dat = false; } }
     if (!dat) dd_dat_tu = 0; else if (!dd_dat_tu) dd_dat_tu = gio; else if (gio - dd_dat_tu > 900) dd_di(1);
@@ -342,12 +342,11 @@ function vong() {
   }
   const kd = b ? DD.KIEU[tt.kich] : null;
   const ds = QT.danh_gia(m, kd ? kd.kieu : tt.kieu, tt.bo_cuc, m.co ? { ...them, nghieng: nghieng_hien(), zoom: tt.zoom, cao_min: kd && kd.cao_min } : null);
-  ve_cuoi = [m, ds]; ve_lop($("ve-luyen"), m, ds, vung());
+  ve_lop($("ve-luyen"), m, ds, null);
   const ma = ds.length ? ds[0].ma + ds[0].noi : "tot";
   if (ma !== ma_ung) { ma_ung = ma; ung_tu = gio; }
   if (ma !== ma_hien && gio - ung_tu > 450) { ma_hien = ma; hien(ds, m); }
 }
-let ve_cuoi = null;
 // Mở camera ở độ phân giải cao (ảnh chụp nét hơn); tt.huong = "environment" (sau) hoặc "user" (trước).
 const mo_luong = () => navigator.mediaDevices.getUserMedia({ video: { facingMode: { ideal: tt.huong || "environment" }, width: { ideal: 1920 }, height: { ideal: 1440 } }, audio: false });
 async function doi_camera() {
