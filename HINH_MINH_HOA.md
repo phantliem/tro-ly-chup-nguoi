@@ -34,4 +34,4 @@ lấy theo clip. Ghi nguyên câu tiếng Anh của bộ đồ vào từng khố
 | Công viên lá vàng, cây thông, trời lạnh | rung_la, cay_cao | cream knitted sweater, brown plaid wool midi skirt, brown ankle boots, beige beret |
 | Cận mặt | can_mat, tim_sang | bộ của bối cảnh đang chụp; không mũ, không kính |
 
-Đã có hình (bộ chuẩn): gian_hoa 9, nam_lan_can 5, ghe_da 4, hang_rao 6, buoc_di 1.
+Đã có hình (bộ chuẩn): gian_hoa 9, nam_lan_can 5, ghe_da 4, hang_rao 6, buoc_di 1. Bộ địa danh (váy đỏ đô + mũ lưỡi trai kem): bien_ten 8.
