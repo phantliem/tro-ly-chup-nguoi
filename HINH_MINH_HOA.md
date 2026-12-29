@@ -36,6 +36,7 @@ lấy theo clip. Ghi nguyên câu tiếng Anh của bộ đồ vào từng khố
 | Núi, biển, đồng | canh_rong, du_lich, dong_lua | pale yellow flowy maxi dress, wide-brim straw hat, brown leather sandals, woven rattan bag |
 | Công viên lá vàng, cây thông, trời lạnh | rung_la, cay_cao | cream knitted sweater, brown plaid wool midi skirt, brown ankle boots, beige beret |
 | Kiến trúc cổ (chùa, lầu, tháp), kiểu hiện đại (người dùng chốt 29/12/2026, không áo dài) | kien_truc_co | cream oversized linen blazer over a white fitted top, light beige high-waisted wide-leg trousers, white sneakers, small gold hoop earrings, small white leather shoulder bag, a clear plastic takeaway cup of iced tea with a straw in hand; tóc: long straight hair in a sleek high ponytail with curtain bangs |
+| Nhà hàng, bàn nhiều món | goc_ban_an | dusty rose fine-knit cardigan top with small pearl buttons, thin gold necklace, small pearl earrings, no bag, no sunglasses; tóc: long hair worn down in loose soft waves, side-parted without bangs, a small pearl hair clip on one side |
 | Cận mặt | can_mat, tim_sang | bộ của bối cảnh đang chụp; không mũ, không kính |
 
 Đã có hình (bộ chuẩn): gian_hoa 9, nam_lan_can 5, ghe_da 4, hang_rao 6, hoa_thap 4 (không túi, không kính), buoc_di 1. Bộ địa danh (váy đỏ đô + mũ lưỡi trai kem): bien_ten 8. Bộ hiện đại (blazer kem, tóc đuôi ngựa, ly nước): kien_truc_co 3.
