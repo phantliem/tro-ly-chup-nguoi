@@ -53,6 +53,7 @@ Mã reel đầy đủ nằm trong `nguon.json`.
 | Góc rộng khi đội mũ | Đã xem, chưa đưa vào app (cần góc rộng 0,5x, app không có) |
 | Ảnh đón giao thừa (chụp đôi) | Đã xem, chưa đưa vào app (app chỉ nhận một người) |
 | Ảnh sinh nhật với số tuổi | Đã xem, chưa đưa vào app (cần đạo cụ riêng) |
+| Chụp đôi với bạn thân: tay hình chữ C, chữ L rồi ghép hai ảnh | Đã xem, chưa đưa vào app (chụp đôi, cần hiệu ứng và ghép ảnh ở ứng dụng khác) |
 
 ## Reel của các trang "Tips Chụp Ảnh", "Tiến Đà Lạt", "Khung Hình Đắt View", "Trần Văn Luận", "Chụp Đâu Cũng Đẹp", "Học Làm Nhiếp Ảnh"
 
@@ -66,6 +67,9 @@ Mã reel đầy đủ nằm trong `nguon.json`.
 | Tạo dáng với con đường hoa (9 dáng) | Kiểu 9 dáng bên giàn hoa, tường hoa |
 | Hậu trường và thành phẩm: chụp ở công viên lá đỏ (clip không có phụ đề từng dáng, mô tả theo hình) | Kiểu 7 dáng trong công viên nhiều lá |
 | 6 dáng chụp ở biển hoa | Kiểu 6 dáng giữa biển hoa |
+| 6 tư thế đứng khi đi check-in quán (Tips Chụp Ảnh) | Kiểu 6 dáng đứng trước cửa quán |
+| Tạo dáng ngồi trên đá (Chụp Đâu Cũng Đẹp) | Kiểu 5 dáng ngồi trên tảng đá, gốc cây |
+| Tạo dáng quay video Hong Kong ở chợ Đà Lạt (Tiến Đà Lạt) | Bỏ qua (clip hướng dẫn quay video) |
 
 | 4 bố cục chụp một quả cam (đồ vật trên bàn) | Thẻ nhắc "Bốn bố cục chụp đồ vật, đồ ăn trên bàn" (không phải chụp người, không có trong Đạo diễn) |
 
@@ -77,6 +81,7 @@ Mã reel đầy đủ nằm trong `nguon.json`.
 | Những lỗi cần tránh khi chụp ảnh (6 lỗi) | Thẻ nhắc "Sáu lỗi cần tránh khi chụp người" |
 | Công thức chỉnh màu cho người mới | Thẻ nhắc "Chỉnh màu sau khi chụp" |
 | Chọn đúng mức zoom, ảnh đẹp hơn hẳn | Thẻ nhắc "Chọn mức zoom nào" |
+| Bố cục điểm, đường, mảng: cách dẫn dắt ánh nhìn | Kiểu 5 bố cục dẫn mắt vào người |
 
 Các reel dạy chụp đồ ăn và quay video của trang này thì bỏ qua.
 
