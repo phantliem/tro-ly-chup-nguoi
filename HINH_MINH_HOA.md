@@ -19,6 +19,8 @@ không dùng hình hay khung hình của các kênh đã học.
 Cô gái trẻ người Việt, tóc nâu sẫm uốn sóng ngang vai, có mái thưa. Câu dùng trong mọi khối:
 `keep exactly the same young woman (same face, same shoulder-length wavy dark brown hair with bangs)`.
 
+Từ 30/12/2026 (người dùng yêu cầu): tóc, trang phục, phụ trang tả GẦN GIỐNG NGƯỜI MẪU TRONG CLIP NHẤT (xem ảnh chốt cuối cỡ lớn rồi tả); khuôn mặt vẫn là nhân vật chuẩn, không tả mặt người trong clip.
+
 Kiểu tóc và phụ trang được đổi theo từng kiểu chụp cho đỡ lặp (người dùng yêu cầu 29/12/2026); khuôn mặt giữ nguyên. Khi đổi tóc, thay câu
 trên bằng `keep exactly the same young woman (same face)` rồi tả kiểu tóc mới.
 
@@ -38,7 +40,7 @@ lấy theo clip. Ghi nguyên câu tiếng Anh của bộ đồ vào từng khố
 | Kiến trúc cổ (chùa, lầu, tháp), kiểu hiện đại (người dùng chốt 29/12/2026, không áo dài) | kien_truc_co | cream oversized linen blazer over a white fitted top, light beige high-waisted wide-leg trousers, white sneakers, small gold hoop earrings, small white leather shoulder bag, a clear plastic takeaway cup of iced tea with a straw in hand; tóc: long straight hair in a sleek high ponytail with curtain bangs |
 | Nhà hàng, bàn nhiều món | goc_ban_an | dusty rose fine-knit cardigan top with small pearl buttons, thin gold necklace, small pearl earrings, no bag, no sunglasses; tóc: long hair worn down in loose soft waves, side-parted without bangs, a small pearl hair clip on one side |
 | Công viên mùa thu (áo đỏ nổi trên nền lá vàng) | thu_cong_vien | bright red chunky knit turtleneck sweater, cream pleated wool maxi skirt, dark brown leather ankle boots, small dark brown leather handbag, small gold stud earrings; tóc: long dark brown hair in a single loose low braid down her back, a few soft face-framing strands, no bangs |
-| Lối đi dài, đường có hàng cây | loi_di | sage green fine-knit cardigan buttoned over a white top, long flowy white tiered maxi skirt, white sneakers, a long light beige scarf draped loosely around her neck, no bag; tóc: dark brown hair in a low loose bun with a few soft face-framing strands, no bangs |
+| Lối đi dài, đường có hàng cây (tả theo người mẫu trong clip) | loi_di | mauve purple ribbed knit cardigan, a long dark navy scarf draped around her neck with both ends hanging down the front, long tiered maxi skirt in pale lilac pink with dark purple floral bands and dark trim, black leather ankle shoes, long dangling earrings, a pale pink crochet tote bag; tóc: straight dark shoulder-length bob, no bangs |
 | Cận mặt | can_mat, tim_sang | bộ của bối cảnh đang chụp; không mũ, không kính |
 
 Đã có hình (bộ chuẩn): gian_hoa 9, nam_lan_can 5, ghe_da 4, hang_rao 6, hoa_thap 4 (không túi, không kính), buoc_di 1. Bộ địa danh (váy đỏ đô + mũ lưỡi trai kem): bien_ten 8. Bộ hiện đại (blazer kem, tóc đuôi ngựa, ly nước): kien_truc_co 3. Bộ nhà hàng (áo len hồng đất, tóc xõa kẹp ngọc trai): goc_ban_an 5. Bộ phố (sơ mi trắng, jeans, tóc bob): tua_tuong 1, ngoi_bac 1, ngoi_dat 1. Bộ mùa thu (áo len đỏ, váy kem, tóc tết): thu_cong_vien 5.
