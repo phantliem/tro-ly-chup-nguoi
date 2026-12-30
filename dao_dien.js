@@ -424,6 +424,27 @@
         { ai: "mau", noi: "Dáng 4 trên 4. Vắt chân rồi duỗi cả hai ra theo đường chéo, nhấc chân phía trên lên cao một chút. Một tay chống ra sau, tay kia đặt lên gối, cúi nhìn xuống", them: "Nhấc chân lên để bắp chân, đùi không bị ép vào nhau." },
         { cuoi: true },
       ], sau: "Đã đủ 4 dáng. Mang bốt hoặc giày cùng màu với quần, tất thì chân trông liền và dài hơn." },
+    { ma: "nui_ho", ten: "3 bố cục bên hồ nước, núi", mo_ta: "Hồ dưới chân núi, núi tuyết, hồ trên cao, suối rộng", kieu: "toan_than", cao_min: 0.2,
+      buoc: [
+        { ai: "tho", noi: "Gặp hồ nước dưới chân núi thì đừng đứng gần chụp thẳng ngay", them: "Đứng gần thì người che mất mặt hồ. Mỗi tấm dưới đây có chỗ đứng khác nhau." },
+        { ai: "tho", noi: "Tấm 1, chia đôi núi và hồ. Lùi ra xa năm mét, giơ cao điện thoại, bấm 1x. Nửa trên là núi, nửa dưới là mặt hồ, đặt người nằm gọn trong phần mặt hồ", them: "Giơ cao máy thì mặt hồ mới hiện rộng ra sau lưng người mẫu. Người mẫu bước đi ngang khung, ngẩng mặt cười." },
+        { ai: "tho", noi: "Tấm 2, chia ba. Ngồi xổm xuống, bấm 1x, lấy trời, núi và hồ mỗi phần một dải ngang. Đặt người vào hai ô lưới giữa và dưới, lấy cả bàn chân", them: "Ngồi thấp để có thêm bầu trời, đầu người mẫu nổi trên nền núi. Người mẫu đứng nghiêng, gác gậy hoặc khăn lên vai, tay kia thả lỏng, quay mặt cười." },
+        { ai: "tho", noi: "Tấm 3, mặt hồ làm phông nền. Lùi ra xa năm mét, bấm 3x kéo lại gần, lấy từ đùi trở lên cho mặt hồ phủ kín phía sau", them: "Clip dùng 4x; app có 3x, muốn 4x thì chụp bằng Camera của máy. Người mẫu đứng nghiêng, một tay nắm quai ba lô, quay mặt nhìn ra hồ cười." },
+        { cuoi: true },
+      ], sau: "Tấm nữa bằng Camera của máy: bấm 0,5x, xoay ngang điện thoại, giơ cao chụp xuống; người mẫu đứng cách một sải tay ở vạch một phần ba, một tay vươn về ống kính, tay kia dang ra sau. Đứng xa mép nước, mép băng." },
+    { ma: "cho_tet", ten: "8 dáng áo dài ở chợ Tết", mo_ta: "Chợ hoa, chợ Tết, gian hàng nhiều màu; áo dài, khăn vuông, kính mát", kieu: "toan_than", cao_min: 0.3,
+      buoc: [
+        { ai: "tho", noi: "Chọn gian hàng nhiều màu làm nền, cho người mẫu đứng cách gian hàng vài bước, bấm nút 2x", them: "Nền xa và zoom 2x thì hàng hóa mờ bớt, áo dài nổi lên. Đạo cụ: khăn vuông, kính mát, một món dài cầm tay như ống tre, cây quạt, cành hoa." },
+        { ai: "mau", noi: "Dáng 1 trên 8. Ngồi xuống, một gối dựng, một gối hạ sát đất. Một tay chống lên cây dài dựng bên cạnh, tay kia kéo kính xuống mũi, nhìn máy qua vành kính cười tươi", them: "Thợ chụp ngồi thấp ngang người mẫu, lấy cả người." },
+        { ai: "mau", noi: "Dáng 2 trên 8. Đứng chống một tay lên cây dài, bước một chân lên trước, chồm nhẹ người tới. Tay kia chạm gọng kính, nghiêng đầu cười với máy", them: "Thợ chụp lại gần, lấy từ gối trở lên." },
+        { ai: "mau", noi: "Dáng 3 trên 8. Trùm khăn hờ lên đầu, hai tay cầm hai góc khăn kéo rộng ra hai bên ngang vai. Co một chân đá gót ra sau, cười tươi", them: "Thợ chụp lùi ra lấy cả người." },
+        { ai: "mau", noi: "Dáng 4 trên 8. Một tay cầm cây dài đưa chéo trước người, tay kia che miệng cười, quay mặt nhìn theo cây như vừa thấy chuyện vui", them: "Thợ chụp lấy từ gối trở lên." },
+        { ai: "mau", noi: "Dáng 5 trên 8. Gác cây dài lên vai, tay kia nắm góc khăn trước ngực. Bước một chân chéo ra trước, chùng gối, cười với máy", them: "Thợ chụp lùi ra lấy cả người." },
+        { ai: "mau", noi: "Dáng 6 trên 8. Tháo kính, khoác khăn qua hai vai, hai tay cầm hai đầu khăn trước bụng. Quay mặt nhìn sang bên cười tươi", them: "Thợ chụp lại gần, lấy từ đùi trở lên." },
+        { ai: "mau", noi: "Dáng 7 trên 8. Đứng thẳng, một tay cầm cây dài chếch xuống, tay kia chống hông, khuỷu tay mở ra, cười với máy", them: "Thợ chụp lùi ra lấy cả người." },
+        { ai: "mau", noi: "Dáng 8 trên 8. Đưa cây dài chỉ thẳng về phía máy, tay kia nắm nhẹ tà áo, co một gối, cười tươi", them: "Tấm nữa: thu cây về tựa lên vai, tay kia chống hông, liếc nhìn sang bên. Thợ chụp lấy từ gối trở lên." },
+        { cuoi: true },
+      ], sau: "Đã đủ 8 dáng. Chợ đông thì chụp nhanh, xin phép chủ gian hàng trước và đừng đứng chắn lối đi." },
   ];
   // Nhận dạng tình huống trong khung hình -> các kiểu ảnh hợp (chỉ số trong KIEU, kiểu hợp nhất đứng đầu)
   function nhan_dang(c) {
@@ -440,9 +461,9 @@
     { ma: "hoa", ten: "Hoa, vườn hoa", kieu: ["gian_hoa", "hoa_thap", "bien_hoa", "cay_cao"] },
     { ma: "quan", ten: "Quán, bàn ăn", kieu: ["nam_lan_can", "di_cafe", "ban_an", "dang_ban_an", "goc_ban_an", "truoc_quan"] },
     { ma: "cong_trinh", ten: "Công trình, địa danh", kieu: ["cong_trinh", "nam_cong_trinh", "kien_truc_co", "den_chua", "dia_danh", "bien_ten"] },
-    { ma: "canh_rong", ten: "Núi, biển, đồng", kieu: ["canh_rong", "bai_bien", "loi_di", "du_lich", "dong_lua", "hang_rao"] },
+    { ma: "canh_rong", ten: "Núi, biển, đồng", kieu: ["canh_rong", "nui_ho", "bai_bien", "loi_di", "du_lich", "dong_lua", "hang_rao"] },
     { ma: "cong_vien", ten: "Công viên, cây xanh", kieu: ["ghe_da", "rung_la", "thu_cong_vien", "goc_cay", "loi_di", "cay_cao", "hang_rao", "ngoi_dat", "ngoi_da"] },
-    { ma: "pho", ten: "Phố, tường, bậc thềm", kieu: ["bon_the", "tua_tuong", "ngoi_bac", "buoc_di", "lan_can", "truoc_quan", "dan_mat", "goc_may_dung", "ngoi_chan_dai"] },
+    { ma: "pho", ten: "Phố, tường, bậc thềm", kieu: ["bon_the", "tua_tuong", "ngoi_bac", "buoc_di", "lan_can", "truoc_quan", "dan_mat", "goc_may_dung", "ngoi_chan_dai", "cho_tet"] },
   ];
   const kieu_cua_canh = (ma) => { const c = CANH.find((x) => x.ma === ma); return c ? c.kieu.map((k) => KIEU.findIndex((x) => x.ma === k)).filter((i) => i >= 0) : []; };
   // Đoán bối cảnh theo màu nền (ngoài khung người). d: dữ liệu RGBA của ảnh W x H; hop: [x0, y0, x1, y1] khung người theo tỉ lệ 0..1.

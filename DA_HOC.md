@@ -39,6 +39,7 @@ Mã reel đầy đủ nằm trong `nguon.json`.
 | 5 mẹo bố cục với công trình kiến trúc nổi tiếng | Kiểu 5 bố cục với công trình nổi tiếng |
 | 5 tư thế chụp mùa thu ở công viên | Kiểu 5 dáng ở công viên mùa thu |
 | 4 tư thế kể chuyện trên ghế đá ven đường | Gộp vào kiểu 6 dáng trên ghế công viên (dáng 5, 6; các dáng còn lại trùng) |
+| Chụp khi gặp hồ nước dưới chân núi tuyết | Kiểu 3 bố cục bên hồ nước, núi (cách dùng 0,5x ghi ở "Tấm nữa" vì app không có 0,5x) |
 | Ảnh sinh nhật với số đính đá | Đã xem, chưa đưa vào app (cần đạo cụ riêng) |
 
 ## Trang "Chụp Lúc Được Lúc Không"
@@ -81,6 +82,8 @@ Mã reel đầy đủ nằm trong `nguon.json`.
 | Khẩu quyết dáng đứng theo góc máy (Chụp Đâu Cũng Đẹp) | Kiểu 5 khẩu quyết đứng theo góc máy |
 | 4 tư thế ngồi giúp chân trông dài hơn (Nay Mình Chụp Gì) | Kiểu 4 dáng ngồi cho chân dài |
 | Cách dùng tấm hắt sáng trong phòng chụp (Tips Chụp Ảnh) | Bỏ qua (dùng đèn và tấm hắt sáng của phòng chụp, không phải chụp bằng điện thoại) |
+| Tạo dáng áo dài Tết ở chợ Đà Lạt cho nữ (Tiến Đà Lạt; clip không có phụ đề từng dáng, mô tả theo hình) | Kiểu 8 dáng áo dài ở chợ Tết |
+| Mẹo góc quay vlog bằng điện thoại (Khung Hình Đắt View) | Bỏ qua (clip hướng dẫn quay video) |
 
 | 4 bố cục chụp một quả cam (đồ vật trên bàn) | Thẻ nhắc "Bốn bố cục chụp đồ vật, đồ ăn trên bàn" (không phải chụp người, không có trong Đạo diễn) |
 
@@ -93,6 +96,7 @@ Mã reel đầy đủ nằm trong `nguon.json`.
 | Công thức chỉnh màu cho người mới | Thẻ nhắc "Chỉnh màu sau khi chụp" |
 | Chọn đúng mức zoom, ảnh đẹp hơn hẳn | Thẻ nhắc "Chọn mức zoom nào" |
 | Bố cục điểm, đường, mảng: cách dẫn dắt ánh nhìn | Kiểu 5 bố cục dẫn mắt vào người |
+| Mẹo chụp hoa: một bông, nhiều bông, cả biển hoa | Bỏ qua (chụp hoa, không phải chụp người) |
 
 Các reel dạy chụp đồ ăn và quay video của trang này thì bỏ qua.
 
