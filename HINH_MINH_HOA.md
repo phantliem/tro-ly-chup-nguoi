@@ -23,6 +23,8 @@ Từ 30/12/2026 (người dùng yêu cầu): tóc, trang phục, phụ trang t�
 
 Từ 30/12/2026 (người dùng yêu cầu): mọi khối phải nhắc người mẫu CƯỜI TƯƠI TỰ NHIÊN (`a bright, natural, happy smile showing her teeth, cheeks lifted, smiling eyes`), kể cả khi nhìn xuống hay nhìn ra xa; thêm `NOT a serious or blank face`; không dùng chữ `calm`.
 
+Câu mở đầu mọi khối từ 30/12/2026 (Gemini từng trả lời bằng chữ vì khối không nói rõ là tạo hình): `Generate an image (a photograph, not text). Use the attached photo as the reference for the woman: keep exactly the same young woman, same face shape, same eyes, same nose, same lips, clear skin with no moles or freckles. Do not create a different woman.`
+
 Kiểu tóc và phụ trang được đổi theo từng kiểu chụp cho đỡ lặp (người dùng yêu cầu 29/12/2026); khuôn mặt giữ nguyên. Khi đổi tóc, thay câu
 trên bằng `keep exactly the same young woman (same face)` rồi tả kiểu tóc mới.
 
