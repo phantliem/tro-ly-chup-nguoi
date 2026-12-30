@@ -21,6 +21,8 @@ Cô gái trẻ người Việt, tóc nâu sẫm uốn sóng ngang vai, có mái 
 
 Từ 30/12/2026 (người dùng yêu cầu): tóc, trang phục, phụ trang tả GẦN GIỐNG NGƯỜI MẪU TRONG CLIP NHẤT (xem ảnh chốt cuối cỡ lớn rồi tả); khuôn mặt vẫn là nhân vật chuẩn, không tả mặt người trong clip.
 
+Từ 30/12/2026 (người dùng yêu cầu): mọi khối phải nhắc người mẫu CƯỜI TƯƠI TỰ NHIÊN (`a bright, natural, happy smile showing her teeth, cheeks lifted, smiling eyes`), kể cả khi nhìn xuống hay nhìn ra xa; thêm `NOT a serious or blank face`; không dùng chữ `calm`.
+
 Kiểu tóc và phụ trang được đổi theo từng kiểu chụp cho đỡ lặp (người dùng yêu cầu 29/12/2026); khuôn mặt giữ nguyên. Khi đổi tóc, thay câu
 trên bằng `keep exactly the same young woman (same face)` rồi tả kiểu tóc mới.
 
