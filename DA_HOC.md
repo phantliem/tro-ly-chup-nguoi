@@ -34,11 +34,11 @@ Mã reel đầy đủ nằm trong `nguon.json`.
 | Chụp với cây thông Noel (2 clip) | Kiểu Bên cây thông, cây lớn |
 | Bố cục cảnh tuyết; leo núi tuyết (2 clip) | Kiểu Giữa cảnh rộng |
 | Đi ăn món ngon thì chụp thế này (5 góc máy ở bàn ăn) | Kiểu 5 góc máy ở bàn ăn |
-| Mẹo chụp trên ghế đá công viên | Kiểu 4 dáng trên ghế đá công viên |
+| Mẹo chụp trên ghế đá công viên | Kiểu 6 dáng trên ghế công viên (dáng 1 đến 4) |
 | Mẹo chụp kiến trúc cổ, tránh đám đông | Kiểu Kiến trúc cổ, tránh đám đông |
 | 5 mẹo bố cục với công trình kiến trúc nổi tiếng | Kiểu 5 bố cục với công trình nổi tiếng |
 | 5 tư thế chụp mùa thu ở công viên | Kiểu 5 dáng ở công viên mùa thu |
-| 4 tư thế kể chuyện trên ghế đá ven đường | Kiểu 4 dáng kể chuyện trên ghế dài |
+| 4 tư thế kể chuyện trên ghế đá ven đường | Gộp vào kiểu 6 dáng trên ghế công viên (dáng 5, 6; các dáng còn lại trùng) |
 | Ảnh sinh nhật với số đính đá | Đã xem, chưa đưa vào app (cần đạo cụ riêng) |
 
 ## Trang "Chụp Lúc Được Lúc Không"

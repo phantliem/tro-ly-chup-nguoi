@@ -229,15 +229,17 @@
         { ai: "tho", hinh: "goc_ban_an_4", noi: "Góc 4. Chính diện: đừng dí máy cận mặt. Lùi điện thoại ra xa, bấm nút 1,5x, giơ cao máy lên một chút", them: "Người mẫu cầm thìa hoặc đũa đưa lên cạnh mặt, nháy mắt.", kiem: K.nua_nguoi },
         { ai: "mau", hinh: "goc_ban_an_5", noi: "Góc 5. Hai tay bưng đĩa món chính, nghiêng mặt đĩa về phía máy, đưa đĩa ra trước", them: "Tấm này cần góc rộng 0,5x: chuyển sang Camera của máy, đặt đĩa ở sáu ô lưới phía dưới, mặt ở phía trên." },
         { cuoi: true },
-      ], sau: "Đã đủ 5 góc. Chụp nhanh trước khi đồ ăn nguội; dọn giấy ăn, điện thoại ra khỏi khung." },    { ma: "ghe_da", ten: "4 dáng trên ghế đá công viên", mo_ta: "Ghế dài ở công viên, vườn, sân trường", kieu: "toan_than", cao_min: 0.3,
+      ], sau: "Đã đủ 5 góc. Chụp nhanh trước khi đồ ăn nguội; dọn giấy ăn, điện thoại ra khỏi khung." },    { ma: "ghe_da", ten: "6 dáng trên ghế công viên", mo_ta: "Ghế dài ở công viên, vườn, sân trường", kieu: "toan_than", cao_min: 0.3,
       buoc: [
         { ai: "tho", noi: "Lùi ra cho thấy cả người và cả chiếc ghế, hạ máy ngang ngực người mẫu đang ngồi, bấm nút 2x", them: "Chọn phía có nền cây cỏ xa phía sau cho nền mờ.", kiem: K.may_thang },
-        { ai: "mau", hinh: "ghe_da_1", noi: "Dáng 1 trên 4. Ngồi trên ghế, đừng ngồi thẳng hai chân khép. Duỗi một chân chéo sang bên, một tay chống ra sau lên mặt ghế, tay kia đặt lên trước ngực, nghiêng đầu nhìn xuống", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
-        { ai: "mau", hinh: "ghe_da_2", noi: "Dáng 2 trên 4. Chụp ngang: đừng ngả lưng vào ghế. Ngồi nhích ra mép ghế, lưng thẳng, hai tay đặt lên đầu gối, ngẩng đầu nhìn ra xa", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
-        { ai: "mau", hinh: "ghe_da_3", noi: "Dáng 3 trên 4. Co hai chân lên ghế, ngồi dọc theo ghế. Thẳng lưng lên, một tay đặt lên đầu gối, tay kia đưa lên giữ vành mũ hoặc chạm tóc", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
-        { ai: "mau", hinh: "ghe_da_4", noi: "Dáng 4 trên 4. Ra đứng sau lưng ghế, quay lưng về phía ghế và máy; thợ chụp đứng bên mặt ghế. Đừng tựa vào ghế: bước ra một bước, hai tay đưa ra sau đặt lên thành tựa ghế, quay mặt sang một bên cho thấy góc nghiêng, cúi nhìn xuống", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { ai: "mau", hinh: "ghe_da_1", noi: "Dáng 1 trên 6. Ngồi trên ghế, đừng ngồi thẳng hai chân khép. Duỗi một chân chéo sang bên, một tay chống ra sau lên mặt ghế, tay kia đặt lên trước ngực, nghiêng đầu nhìn xuống", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { ai: "mau", hinh: "ghe_da_2", noi: "Dáng 2 trên 6. Chụp ngang: đừng ngả lưng vào ghế. Ngồi nhích ra mép ghế, lưng thẳng, hai tay đặt lên đầu gối, ngẩng đầu nhìn ra xa", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { ai: "mau", hinh: "ghe_da_3", noi: "Dáng 3 trên 6. Co hai chân lên ghế, ngồi dọc theo ghế. Thẳng lưng lên, một tay đặt lên đầu gối, tay kia đưa lên giữ vành mũ hoặc chạm tóc", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { ai: "mau", hinh: "ghe_da_4", noi: "Dáng 4 trên 6. Ra đứng sau lưng ghế, quay lưng về phía ghế và máy; thợ chụp đứng bên mặt ghế. Đừng tựa vào ghế: bước ra một bước, hai tay đưa ra sau đặt lên thành tựa ghế, quay mặt sang một bên cho thấy góc nghiêng, cúi nhìn xuống", them: "Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
+        { ai: "mau", noi: "Dáng 5 trên 6. Ngồi ở một đầu ghế, xoay nghiêng so với máy, vắt chéo chân. Tay gần máy đặt lên đùi, tay kia đưa lên đỡ trán hoặc chạm vành mũ, cúi mặt nhìn xuống cười tươi", them: "Thợ chụp lùi xa, đứng ngang với ghế, lấy cả người, cả ghế và bụi hoa hay hàng cây phía trên." },
+        { ai: "mau", noi: "Dáng 6 trên 6. Ngồi tựa người ra sau, khuỷu tay gần máy gác lên thành tựa ghế, bàn tay thả hờ trước người. Tay kia vuốt tóc sau tai, ngẩng mặt nhìn ra xa cười tươi", them: "Mũ đặt trên ghế bên cạnh. Thợ chụp lại gần, đứng chếch một bên, bấm 2x lấy từ gối trở lên." },
         { cuoi: true },
-      ], sau: "Tấm nữa: gối đầu lên cánh tay đặt trên thành ghế, nhắm mắt, thợ chụp lại gần chụp cận. Hoặc đứng cạnh ghế ôm bó hoa, xoay nhẹ cho váy bay." },    { ma: "kien_truc_co", ten: "Kiến trúc cổ, tránh đám đông", mo_ta: "Chùa, lầu, tháp, cổng thành đông người qua lại", kieu: "nua_nguoi",
+      ], sau: "Tấm nữa: ngồi dọc theo ghế, co gối, hai tay bắt chéo đặt hờ lên đầu gối, ngẩng mặt nhắm mắt cười. Hoặc gối đầu lên cánh tay đặt trên thành ghế, nhắm mắt, thợ chụp lại gần chụp cận. Hoặc đứng cạnh ghế ôm bó hoa, xoay nhẹ cho váy bay." },    { ma: "kien_truc_co", ten: "Kiến trúc cổ, tránh đám đông", mo_ta: "Chùa, lầu, tháp, cổng thành đông người qua lại", kieu: "nua_nguoi",
       buoc: [
         { ai: "tho", noi: "Tấm 1. Đừng đứng thẳng chụp ở 1x, tòa nhà sẽ bé xíu. Lùi lại hai mét, ngồi xổm xuống, hất máy lên, bấm nút 2x", them: "Góc thấp hất lên che bớt người qua lại phía sau và làm tòa nhà cao lớn." },
         { ai: "tho", hinh: "kien_truc_co_1", noi: "Đưa trọn tòa nhà vào khung, đặt người mẫu ở bốn ô lưới góc dưới", them: "Người mẫu đứng nghiêng người, cầm quạt, nón hoặc ly nước trước ngực, nghiêng đầu cười với máy.", kiem: (c) => c.m.dau_tren > 0.3 },
@@ -382,15 +384,6 @@
         { ai: "tho", noi: "Tấm 5, khung trong khung. Đứng trong chỗ tối chụp ra ô cửa sáng, người mẫu nghiêng mặt đứng gọn trong ô cửa", them: "Muốn ảnh mơ màng thì đưa một chùm lá, chùm hoa sát ống kính cho mờ quanh khung." },
         { cuoi: true },
       ], sau: "Đã đủ 5 tấm. Nền rối quá thì cho người mẫu mặc màu nổi hẳn so với xung quanh." },
-    { ma: "ghe_ke_chuyen", ten: "4 dáng kể chuyện trên ghế dài", mo_ta: "Ghế gỗ, ghế đá ven đường, trước bụi hoa hay hàng cây", kieu: "toan_than", cao_min: 0.3,
-      buoc: [
-        { ai: "tho", noi: "Đứng ngang với chiếc ghế, lùi ra cho thấy cả người và cả ghế, hạ máy ngang ngực người mẫu đang ngồi, bấm nút 2x", them: "Chọn phía có bụi hoa, hàng cây ngay sau ghế làm nền. Cả bốn dáng người mẫu không nhìn vào máy.", kiem: K.may_thang },
-        { ai: "mau", noi: "Dáng 1 trên 4. Ngồi xoay nghiêng so với máy, vắt chéo chân. Một tay đặt lên đùi, tay kia đưa lên đỡ trán hoặc chạm vành mũ, cúi mặt nhìn xuống", them: "Ngồi thẳng mặt về máy, hai tay đặt lên gối trông như chụp ảnh thẻ. Thợ chụp bấm chụp, xong bấm Xong, tiếp." },
-        { ai: "mau", noi: "Dáng 2 trên 4. Ra đứng sau ghế, quay lưng về máy. Hai tay đưa ra sau đặt lên thành tựa ghế, quay mặt nghiêng sang một bên, cúi đầu", them: "Thợ chụp đứng phía mặt ghế, lùi xa bấm 1x, lấy cả chiếc ghế và bụi hoa phía trên." },
-        { ai: "mau", noi: "Dáng 3 trên 4. Ngồi dọc theo ghế, lưng về một đầu ghế, hai chân co lên duỗi về phía trước trên mặt ghế. Hai tay khoanh lại ôm đầu gối, ngẩng đầu, nhắm mắt", them: "Có thể tháo giày đặt dưới đất cạnh ghế. Thợ chụp đứng ngang, lấy cả người và cả ghế." },
-        { ai: "mau", noi: "Dáng 4 trên 4. Ngồi tựa người ra sau, một khuỷu tay gác lên thành tựa ghế, tay kia vuốt tóc sau tai, ngẩng mặt nhìn ra xa", them: "Mũ đặt trên ghế bên cạnh. Thợ chụp lại gần, đứng chếch một bên, bấm 2x lấy nửa người." },
-        { cuoi: true },
-      ], sau: "Đã đủ 4 dáng. Tấm nữa: đứng cạnh ghế xoay một vòng cho váy bay, hoặc cầm mũ che mặt, một tay nhấc nhẹ tà váy." },
     { ma: "di_cafe", ten: "6 dáng khi đi cà phê", mo_ta: "Quán có sân vườn, hiên, ghế tựa, bậc đá, bàn thấp", kieu: "toan_than", cao_min: 0.3,
       buoc: [
         { ai: "tho", noi: "Chọn góc có cây, tường đá hoặc hiên nhà phía sau chỗ ngồi, dựng thẳng máy", them: "Dáng 1, 3, 5 lùi ra lấy cả người. Dáng 2, 4, 6 lại gần, lấy từ gối hoặc đùi trở lên.", kiem: K.may_thang },
@@ -448,7 +441,7 @@
     { ma: "quan", ten: "Quán, bàn ăn", kieu: ["nam_lan_can", "di_cafe", "ban_an", "dang_ban_an", "goc_ban_an", "truoc_quan"] },
     { ma: "cong_trinh", ten: "Công trình, địa danh", kieu: ["cong_trinh", "nam_cong_trinh", "kien_truc_co", "den_chua", "dia_danh", "bien_ten"] },
     { ma: "canh_rong", ten: "Núi, biển, đồng", kieu: ["canh_rong", "bai_bien", "loi_di", "du_lich", "dong_lua", "hang_rao"] },
-    { ma: "cong_vien", ten: "Công viên, cây xanh", kieu: ["ghe_da", "ghe_ke_chuyen", "rung_la", "thu_cong_vien", "goc_cay", "loi_di", "cay_cao", "hang_rao", "ngoi_dat", "ngoi_da"] },
+    { ma: "cong_vien", ten: "Công viên, cây xanh", kieu: ["ghe_da", "rung_la", "thu_cong_vien", "goc_cay", "loi_di", "cay_cao", "hang_rao", "ngoi_dat", "ngoi_da"] },
     { ma: "pho", ten: "Phố, tường, bậc thềm", kieu: ["bon_the", "tua_tuong", "ngoi_bac", "buoc_di", "lan_can", "truoc_quan", "dan_mat", "goc_may_dung", "ngoi_chan_dai"] },
   ];
   const kieu_cua_canh = (ma) => { const c = CANH.find((x) => x.ma === ma); return c ? c.kieu.map((k) => KIEU.findIndex((x) => x.ma === k)).filter((i) => i >= 0) : []; };
