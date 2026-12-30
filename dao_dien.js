@@ -312,9 +312,9 @@
     { ma: "loi_di", ten: "3 cách chụp trên lối đi dài", mo_ta: "Con đường, lối đi bộ dài có hàng cây hai bên", kieu: "toan_than", cao_min: 0.2,
       buoc: [
         { ai: "tho", noi: "Gặp lối đi đẹp thì đừng đứng xa chụp chính diện ở 1x. Bấm nút 2x", them: "Chụp 1x từ xa làm người bé tí, lối đi chiếm hết khung." },
-        { ai: "tho", noi: "Cách 1. Đặt người mẫu vào hai ô lưới giữa phía dưới, bàn chân chạm sát mép dưới khung", them: "Chân chạm mép dưới làm chân trông dài hơn. Người mẫu bước chậm về phía máy, tay cầm khăn hoặc vạt áo." },
-        { ai: "mau", noi: "Cách 2. Ngồi xuống giữa lối đi, xoay người chéo, hai chân xếp sang một bên, một tay chống cằm nhìn ra xa", them: "Thợ chụp hạ điện thoại xuống thấp ngang người mẫu, bấm 4x, đưa người vào giữa khung rồi chụp." },
-        { ai: "tho", noi: "Cách 3. Muốn thấy chiều sâu lối đi: nâng điện thoại lên cao, bấm 2x, đặt người mẫu vào bốn ô lưới góc dưới bên trái", them: "Lối đi chạy chéo từ người mẫu lên góc trên bên kia. Chụp 1x ở đây làm lối đi bị méo." },
+        { ai: "tho", hinh: "loi_di_1", noi: "Cách 1. Đặt người mẫu vào hai ô lưới giữa phía dưới, bàn chân chạm sát mép dưới khung", them: "Chân chạm mép dưới làm chân trông dài hơn. Người mẫu đứng quay mặt về máy, hai tay khoanh hờ ngang eo, nghiêng đầu cười tươi." },
+        { ai: "mau", hinh: "loi_di_2", noi: "Cách 2. Ngồi xuống giữa lối đi, xoay ngang người so với máy, co hai gối. Một tay duỗi đặt lên gối, tay kia chống cằm, nhìn ra xa và cười tươi", them: "Thợ chụp hạ điện thoại xuống thấp ngang người mẫu, bấm 4x, đưa người vào giữa khung rồi chụp." },
+        { ai: "tho", hinh: "loi_di_3", noi: "Cách 3. Muốn thấy chiều sâu lối đi: nâng điện thoại lên cao, bấm 2x, đặt người mẫu vào bốn ô lưới góc dưới bên trái", them: "Người mẫu đứng thẳng, hai tay cầm túi phía trước, quay mặt nhìn về phía cuối lối đi và cười tươi. Lối đi chạy chéo từ người mẫu lên góc trên bên kia. Chụp 1x ở đây làm lối đi bị méo." },
         { cuoi: true },
       ], sau: "Đã đủ 3 cách. Nhớ: luôn bấm 2x trở lên khi chụp trên lối đi dài." },
     { ma: "bai_bien", ten: "7 kiểu chụp ở bãi biển", mo_ta: "Bờ biển, bờ hồ rộng, trời nhiều mây", kieu: "toan_than", cao_min: 0.2,
