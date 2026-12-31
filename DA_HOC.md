@@ -26,7 +26,7 @@ Mã reel đầy đủ nằm trong `nguon.json`.
 |---|---|
 | Mẹo chụp khi gặp lan can | Thẻ nhắc 4 cách chụp cạnh lan can; kiểu Tựa lan can |
 | Không biết tạo dáng thì thử cách này | Đứng nghiêng (bắt chéo chân), Tựa tường, Ngồi bậc thang, Ngồi dưới đất |
-| 5 tư thế ở thị trấn cổ | Các "tấm tiếp theo" của Tựa lan can, Đứng nghiêng, Ngồi ghế dài |
+| 5 tư thế ở thị trấn cổ | Các "tấm tiếp theo" của Tựa lan can, Đứng nghiêng (phần ngồi ghế đã gộp vào 6 dáng trên ghế công viên) |
 | Tìm ánh sáng bằng bàn tay | Kiểu Tìm ánh sáng bằng bàn tay |
 | Chụp thon gọn ở quán tráng miệng | Dáng tay đỡ mặt, ngồi nghiêng duỗi chân (gộp vào các kiểu ngồi) |
 | 8 dáng ở biển tên địa danh | Kiểu Bên biển tên địa danh |
@@ -46,12 +46,12 @@ Mã reel đầy đủ nằm trong `nguon.json`.
 
 | Clip | Đã đưa vào app |
 |---|---|
-| Tư thế ngồi thon gọn, chân dài | Kiểu Ngồi ghế dài |
+| Tư thế ngồi thon gọn, chân dài | Gộp vào kiểu 6 dáng trên ghế công viên (trùng dáng 1) |
 | Bố cục check-in địa danh | Kiểu Check-in địa danh |
-| Bố cục ở quán cà phê | Kiểu Ngồi bàn quán cà phê |
+| Bố cục ở quán cà phê | Gộp vào kiểu 5 dáng tay ở bàn ăn |
 | Tư thế ở điểm du lịch | "Tấm tiếp theo" của Đứng nghiêng |
-| Tạo dáng tại nhà hàng | Kiểu 6 dáng tay ở bàn ăn |
-| Chụp khi dùng bữa tại nhà hàng | "Tấm tiếp theo" của 6 dáng tay ở bàn ăn (giơ máy cao, 1,5x) |
+| Tạo dáng tại nhà hàng | Kiểu 5 dáng tay ở bàn ăn |
+| Chụp khi dùng bữa tại nhà hàng | "Tấm tiếp theo" của 5 dáng tay ở bàn ăn (giơ máy cao, 1,5x) |
 | Mẹo chụp Giáng sinh | "Tấm tiếp theo" của Ngồi dưới đất (tay chống ra sau, túi che đùi) |
 | 4 kỹ thuật bố cục dùng ở nhiều khung cảnh | Kiểu 4 bố cục dùng ở đâu cũng được |
 | Góc rộng khi đội mũ | Đã xem, chưa đưa vào app (cần góc rộng 0,5x, app không có) |
@@ -65,22 +65,22 @@ Mã reel đầy đủ nằm trong `nguon.json`.
 
 | Clip | Đã đưa vào app |
 |---|---|
-| Sửa dáng sai ở quán cà phê | 6 dáng tay ở bàn ăn: ngồi thẳng lưng, cầm ly một tay cạnh mặt, đỡ má một tay |
+| Sửa dáng sai ở quán cà phê | 5 dáng tay ở bàn ăn: ngồi thẳng lưng, cầm ly một tay cạnh mặt, đỡ má một tay |
 | Tạo dáng ở quán cà phê có lan can, Đà Lạt (thợ chụp nam làm mẫu dáng cho khách nữ; clip không có phụ đề từng dáng, mô tả theo hình) | Kiểu 5 dáng ở ban công quán |
 | Tạo dáng cho nữ ở nông trại Đà Lạt, bên hàng rào gỗ và bờ đá (clip không có phụ đề từng dáng, mô tả theo hình) | Kiểu 6 dáng bên hàng rào, bờ đá |
 | Mẹo chụp ảnh ở cánh đồng lúa | Kiểu Giữa đồng lúa, đồng cỏ |
 | 4 mẹo bố cục chụp hoa thấp ven đường | Kiểu Bên luống hoa thấp |
 | Tạo dáng với con đường hoa (9 dáng) | Kiểu 9 dáng bên giàn hoa, tường hoa |
-| Hậu trường và thành phẩm: chụp ở công viên lá đỏ (clip không có phụ đề từng dáng, mô tả theo hình) | Kiểu 7 dáng trong công viên nhiều lá |
+| Hậu trường và thành phẩm: chụp ở công viên lá đỏ (clip không có phụ đề từng dáng, mô tả theo hình) | Kiểu 6 dáng trong công viên nhiều lá (dáng ngồi ghế đã có ở kiểu ghế công viên) |
 | 6 dáng chụp ở biển hoa | Kiểu 6 dáng giữa biển hoa |
 | 6 tư thế đứng khi đi check-in quán (Tips Chụp Ảnh) | Kiểu 6 dáng đứng trước cửa quán |
-| Tạo dáng ngồi trên đá (Chụp Đâu Cũng Đẹp) | Kiểu 5 dáng ngồi trên tảng đá, gốc cây |
+| Tạo dáng ngồi trên đá (Chụp Đâu Cũng Đẹp) | Gộp vào kiểu 6 dáng ngồi trên bệ, bậc, tảng đá (dáng 5, 6; ba dáng còn lại đã có) |
 | Tạo dáng quay video Hong Kong ở chợ Đà Lạt (Tiến Đà Lạt) | Bỏ qua (clip hướng dẫn quay video) |
 | 5 dáng bên cây to ở công viên (Chụp Đâu Cũng Đẹp) | Kiểu 6 dáng bên gốc cây to |
 | 3 mẹo chụp lối đi bộ dài (Nay Mình Chụp Gì) | Kiểu 3 cách chụp trên lối đi dài |
 | Hướng dẫn tạo dáng khi đi cà phê, 6 dáng (Học Làm Nhiếp Ảnh) | Kiểu 6 dáng khi đi cà phê |
 | Khẩu quyết dáng đứng theo góc máy (Chụp Đâu Cũng Đẹp) | Kiểu 5 khẩu quyết đứng theo góc máy |
-| 4 tư thế ngồi giúp chân trông dài hơn (Nay Mình Chụp Gì) | Kiểu 4 dáng ngồi cho chân dài |
+| 4 tư thế ngồi giúp chân trông dài hơn (Nay Mình Chụp Gì) | Kiểu 6 dáng ngồi trên bệ, bậc, tảng đá (dáng 1 đến 4) |
 | Cách dùng tấm hắt sáng trong phòng chụp (Tips Chụp Ảnh) | Bỏ qua (dùng đèn và tấm hắt sáng của phòng chụp, không phải chụp bằng điện thoại) |
 | Tạo dáng áo dài Tết ở chợ Đà Lạt cho nữ (Tiến Đà Lạt; clip không có phụ đề từng dáng, mô tả theo hình) | Kiểu 8 dáng áo dài ở chợ Tết |
 | Mẹo góc quay vlog bằng điện thoại (Khung Hình Đắt View) | Bỏ qua (clip hướng dẫn quay video) |

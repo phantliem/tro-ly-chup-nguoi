@@ -11,7 +11,11 @@ Việc của phiên chạy theo lịch mỗi ngày (người dùng yêu cầu 27
    - Clip dạy chụp NGƯỜI (tạo dáng, góc máy, bố cục, ánh sáng): tóm lại bằng lời của mình thành một kiểu mới trong mảng `KIEU`
      của `dao_dien.js` (xem các kiểu sẵn có: `ai` = "mau" | "tho", `noi` ngắn để đọc to, `them` = lý do, `kiem` chỉ dùng các
      hàm `K.*` đã có, kết thúc bằng `{ cuoi: true }`, có `sau`), hoặc bổ sung vào kiểu sẵn có nếu trùng tình huống.
-     Thêm kiểu mới ở CUỐI mảng (chỉ số các kiểu cũ dùng trong `nhan_dang` không được đổi). Ghi mã reel vào `da_hoc`.
+     Thêm kiểu mới ở CUỐI mảng. Ghi mã reel vào `da_hoc`.
+   - KHÔNG THÊM DÁNG TRÙNG (người dùng chốt 31/12/2026): nhiều trang dạy cùng một dáng, nhất là dáng ngồi. Trước khi thêm, so TỪNG DÁNG
+     (chân, hai tay, hướng người, hướng mặt, chỗ ngồi hay tựa) với mọi dáng đã có trong `dao_dien.js` và hình trong `hinh/`. Chỉ thêm dáng
+     thật sự mới, ưu tiên bổ sung vào kiểu cùng bối cảnh; chỉ mở kiểu mới khi có từ 3 dáng mới trở lên hoặc bối cảnh chưa có.
+     Dáng trùng thì không thêm, ghi trong `DA_HOC.md`: "đã có ở kiểu ..., dáng ...". Báo cáo nêu rõ dáng nào trùng.
    - Người dùng chủ yếu chụp cho NỮ (chốt 27/12/2026): soạn dáng cho nữ. Clip do thợ chụp nam làm mẫu dáng cho khách vẫn là
      dáng nữ, trừ khi clip nói rõ là dáng nam.
    - CHỈ học cách chụp bằng ĐIỆN THOẠI (người dùng chốt 27/12/2026). Clip dạy bằng máy ảnh rời (ống kính, khẩu độ, tốc độ màn trập,
