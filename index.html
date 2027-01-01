@@ -13,7 +13,7 @@
 <meta name="claude:search" content="Công cụ luyện chụp ảnh người bằng điện thoại. Bật camera, trang nhận diện dáng người và nhắc bằng chữ, mũi tên và giọng nói: lùi ra, lại gần, đưa máy sang trái hoặc phải, ngửa hay chúc máy. Có chế độ chấm ảnh đã chụp và các thẻ nhắc bố cục. Giao diện tối giống ứng dụng camera với lưới 3×3. Còn gọi là camera coach, hướng dẫn bố cục chân dung.">
 <link rel="preconnect" href="https://fonts.googleapis.com">
 <link href="https://fonts.googleapis.com/css2?family=Be+Vietnam+Pro:wght@400;500;700&display=swap" rel="stylesheet">
-<link rel="stylesheet" href="style.css?v=2026123103">
+<link rel="stylesheet" href="style.css?v=2027010101">
 </head>
 <body>
 <header class="dau">
@@ -45,9 +45,11 @@
         <button id="nut-xem" aria-label="Xem ảnh vừa chụp" hidden><img id="anh-nho" alt=""></button>
         <button id="nut-chup" aria-label="Chụp" title="Chụp" disabled></button>
         <button id="nut-doi" aria-label="Đổi camera trước, sau" title="Đổi camera" disabled><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M20 11a8 8 0 0 0-14.3-4.9L4 8"/><path d="M4 4v4h4"/><path d="M4 13a8 8 0 0 0 14.3 4.9L20 16"/><path d="M20 20v-4h-4"/></svg></button>
+        <button id="nut-may" disabled>Camera máy</button>
         <div id="chop" aria-hidden="true"></div>
         <div class="so-zoom" id="so-zoom" hidden></div>
       </div>
+      <button class="hinh-dang" id="hinh-dang" aria-label="Hình mẫu: vuốt trái phải để đổi hình, bấm để phóng to" hidden></button>
       <div class="cho" id="cho-luyen">
         <p id="cho-chu">Bật camera rồi hướng vào người cần chụp. Trang sẽ nhắc bạn lùi, tiến, sang trái, sang phải.</p>
         <button class="chinh" id="nut-bat">Bật camera</button>
@@ -60,17 +62,17 @@
         <p class="noi" id="noi">Chưa bật camera</p>
         <p class="vi-sao" id="vi-sao">Ảnh không gửi đi đâu, mọi xử lý nằm trên máy của bạn.</p>
       </div>
-      <div class="hinh-dang" id="hinh-dang" hidden></div>
     </div>
     <div class="dd" id="dd" hidden>
-      <div class="canh" id="canh" role="group" aria-label="Bối cảnh"></div>
-      <div class="kieu-anh" id="kieu-anh" role="group" aria-label="Kiểu ảnh"></div>
       <div class="buoc" id="buoc" hidden>
         <span id="buoc-so"></span>
         <button id="buoc-moi" class="phu">Nhận dạng lại</button>
         <button id="buoc-lui" class="phu">Quay lại</button>
         <button id="buoc-toi" class="chinh">Xong, tiếp</button>
       </div>
+      <button class="chinh" id="nut-tim" disabled>Tìm mẫu</button>
+      <div class="canh" id="canh" role="group" aria-label="Bối cảnh"></div>
+      <div class="kieu-anh" id="kieu-anh" role="group" aria-label="Kiểu ảnh"></div>
     </div>
     <details class="tuy-chinh">
       <summary>Tùy chỉnh (độ sáng, kiểu khung, giọng đọc)</summary>
@@ -99,6 +101,29 @@
     </details>
     <div class="ket-qua" id="kq-luyen" hidden>
       <p id="goi-y-sau"></p>
+    </div>
+    <div class="tim" id="tim" hidden role="dialog" aria-label="Hình mẫu hợp bối cảnh">
+      <div class="tim-dau">
+        <img id="tim-anh" alt="Ảnh chỗ đang đứng">
+        <div><p class="noi" id="tim-chu" aria-live="polite"></p><p class="vi-sao" id="tim-nho"></p></div>
+      </div>
+      <div class="canh" id="tim-canh" role="group" aria-label="Bối cảnh"></div>
+      <div class="tim-luoi" id="tim-luoi"></div>
+      <div class="tim-nut"><button id="tim-lai">Đóng, tìm lại</button></div>
+    </div>
+    <div class="tim" id="may" hidden role="dialog" aria-label="Chụp bằng camera của máy">
+      <p class="noi">Chụp bằng camera của máy</p>
+      <div class="may-hinh">
+        <figure><img id="may-khung" alt="Khung hình đang canh"><figcaption>Canh khung giống thế này</figcaption></figure>
+        <figure id="may-mau-o"><div id="may-mau"></div><figcaption>Dáng mẫu</figcaption></figure>
+      </div>
+      <ol class="may-ds">
+        <li><b id="may-zoom"></b><span>Camera máy luôn mở ở 1x nên phải chỉnh lại. Đứng yên chỗ cũ.</span></li>
+        <li><b id="may-sang"></b><span id="may-sang-2"></span></li>
+        <li><b>Chụp xong bấm Dùng ảnh</b><span>App hiện ảnh lên, bấm Lưu vào Ảnh để giữ trong máy.</span></li>
+      </ol>
+      <div class="tim-nut hai"><button id="may-dong">Quay lại</button><button id="may-mo" class="chinh">Mở camera máy</button></div>
+      <input type="file" id="may-tep" accept="image/*" capture="environment" class="an">
     </div>
     <div class="xem" id="xem" hidden role="dialog" aria-label="Ảnh vừa chụp">
       <img id="anh-chup" alt="Ảnh vừa chụp">
@@ -189,9 +214,10 @@
   </section>
 </main>
 
-<script src="rules.js?v=2026123103"></script>
-<script src="dao_dien.js?v=2026123103"></script>
-<script src="hinh.js?v=2026123103"></script>
-<script type="module" src="app.js?v=2026123103"></script>
+<script src="rules.js?v=2027010101"></script>
+<script src="dao_dien.js?v=2027010101"></script>
+<script src="hinh.js?v=2027010101"></script>
+<script src="nhin_canh.js?v=2027010101"></script>
+<script type="module" src="app.js?v=2027010101"></script>
 </body>
 </html>

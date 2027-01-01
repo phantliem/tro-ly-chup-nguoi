@@ -1,4 +1,4 @@
-import { FilesetResolver, PoseLandmarker } from "./vendor/vision_bundle.mjs";
+import { FilesetResolver, PoseLandmarker, ImageClassifier } from "./vendor/vision_bundle.mjs";
 
 const $ = (id) => document.getElementById(id);
 const QT = window.QuyTac, DD = window.DaoDien;
@@ -128,14 +128,13 @@ const dd_buoc = () => (dd_dang() ? DD.KIEU[tt.kich].buoc[tt.buoc] : null);
 let dd_dat_tu = 0;
 function dd_hien() {
   const k = DD.KIEU[tt.kich], b = k.buoc[tt.buoc];
-  $("buoc").hidden = false;
+  $("buoc").hidden = false; ve_nut_chup();
   $("buoc-so").textContent = `${k.ten} · bước ${tt.buoc + 1}/${k.buoc.length}`;
   $("buoc-lui").disabled = tt.buoc === 0; $("buoc-toi").hidden = !!b.cuoi;
   document.querySelectorAll("[data-kich]").forEach((x) => x.setAttribute("aria-pressed", String(+x.dataset.kich === tt.kich)));
   ma_hien = null; dd_dat_tu = 0;
-  if (b.cuoi) dd_hinh(null);
+  dd_hinh(dd_ma_hinh(k, tt.buoc));
   if (b.cuoi) { $("ai").hidden = false; $("ai").textContent = "Thợ chụp · canh khung lần cuối"; $("noi").textContent = "Giữ nguyên dáng"; $("vi-sao").textContent = "Đang kiểm tra khung hình…"; ve_mui("tho"); doc("Người mẫu giữ nguyên dáng. Thợ chụp canh khung.", true); return; }
-  dd_hinh(b.hinh);
   const ten = b.ai === "mau" ? "Người mẫu" : "Thợ chụp";
   $("nhac-luyen").dataset.tt = "dd"; $("khung-luyen").dataset.tt = "sua";
   $("ai").hidden = false; $("ai").textContent = ten;
@@ -146,8 +145,42 @@ function dd_hien() {
 }
 function dd_hinh(ma) {                                                 // hình minh họa dáng cạnh lời nhắc
   const o = $("hinh-dang"), h = ma && window.HinhDang ? window.HinhDang.ve(ma) : "";
-  o.innerHTML = h; o.hidden = !h; $("nhac-luyen").classList.toggle("co-hinh", !!h);
+  if (o.dataset.ma !== (ma || "")) { o.innerHTML = h && h.replace("<img ", '<img draggable="false" ') + dd_so_hinh(ma); o.dataset.ma = ma || ""; o.classList.remove("to"); }
+  o.hidden = !h;
 }
+function dd_so_hinh(ma) {                                              // số thứ tự dáng, ví dụ 2/6
+  const k = DD.KIEU[tt.kich], ds = k ? k.buoc.filter((b) => b.hinh) : [], vt = ds.findIndex((b) => b.hinh === ma);
+  return vt < 0 ? "" : `<span class="so-hinh">‹ ${vt + 1}/${ds.length} ›</span>`;
+}
+function dd_ma_hinh(k, n) {                                            // bước thợ chụp mượn hình dáng sắp tới, bước cuối giữ hình dáng vừa tạo
+  const b = k.buoc[n]; if (b.hinh) return b.hinh;
+  const ds = b.cuoi ? k.buoc.slice(0, n).reverse() : b.ai === "tho" ? k.buoc.slice(n + 1) : [];
+  return (ds.find((x) => x.ai === "mau") || {}).hinh || null;
+}
+function ds_vuot() {                                                   // mọi hình mẫu vuốt được: các dáng của kiểu đang chọn, rồi tới kiểu khác cùng bối cảnh
+  let ds = canh_hien() ? DD.kieu_cua_canh(canh_hien()) : [];
+  if (!ds.includes(tt.kich)) ds = DD.KIEU.map((k, i) => i);
+  return ds.flatMap((i) => DD.KIEU[i].buoc.map((b, n) => ({ i, n, ma: b.hinh })).filter((x) => x.ma && window.HinhDang.ve(x.ma)));
+}
+function vuot_mau(d) {                                                 // d: 1 hình sau, -1 hình trước
+  if (!dd_dang()) return;
+  const o = $("hinh-dang"), ds = ds_vuot(), vt = ds.findIndex((x) => x.ma === o.dataset.ma && x.i === tt.kich);
+  if (vt < 0 || ds.length < 2) return;
+  const x = ds[(vt + d + ds.length) % ds.length], to = o.classList.contains("to");
+  tt.kich = x.i; tt.buoc = x.n; dd_hien(); o.classList.toggle("to", to);
+  const im = o.querySelector("img"); if (im && im.animate) im.animate([{ transform: `translateX(${d * 60}%)`, opacity: 0.3 }, { transform: "none", opacity: 1 }], 160);
+}
+(function () {
+  const o = $("hinh-dang"); let x0 = null, y0 = 0, vua_vuot = false;
+  o.addEventListener("pointerdown", (e) => { x0 = e.clientX; y0 = e.clientY; vua_vuot = false; try { o.setPointerCapture(e.pointerId); } catch {} });
+  o.addEventListener("pointerup", (e) => {
+    if (x0 == null) return; const dx = e.clientX - x0, dy = e.clientY - y0; x0 = null;
+    if (Math.abs(dx) > 24 && Math.abs(dx) > Math.abs(dy)) { vua_vuot = true; vuot_mau(dx < 0 ? 1 : -1); setTimeout(() => { vua_vuot = false; }, 350); }
+  });
+  o.addEventListener("pointercancel", () => { x0 = null; });
+  o.addEventListener("click", () => { if (!vua_vuot) o.classList.toggle("to"); });
+  o.addEventListener("keydown", (e) => { if (e.key === "ArrowRight") vuot_mau(1); else if (e.key === "ArrowLeft") vuot_mau(-1); });
+})();
 function dd_chon(i) { tt.kich = i; tt.buoc = 0; dd_goi_y(null, true); dd_hien(); }
 let nd_ma = null, nd_ung = null, nd_tu = 0;
 let canh_chon = "tu", canh_doan = null, canh_ung = null, canh_luc = 0, nd_cuoi = null;
@@ -208,14 +241,18 @@ function dd_di(d) {
   const n = DD.KIEU[tt.kich].buoc.length;
   tt.buoc = Math.max(0, Math.min(n - 1, tt.buoc + d)); dd_hien();
 }
-function dat_che(c) {
-  tt.che = c; ma_hien = null;
+function ve_nut_chup() {                                               // chưa chọn kiểu thì nút tròn dùng để tìm mẫu, chọn rồi mới là nút chụp
+  const tim = tt.che === "dao_dien" && tt.kich == null, n = $("nut-chup");
+  n.textContent = tim ? "Tìm mẫu" : ""; n.title = tim ? "Tìm mẫu" : "Chụp"; n.setAttribute("aria-label", n.title);
+}
+function dat_che(c) { dd_hinh(null);
+  tt.che = c; ma_hien = null; ve_nut_chup();
   document.querySelectorAll("[data-che]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.che === c)));
   $("dd").hidden = c !== "dao_dien";
   if (c === "dao_dien" && tt.kich != null) dd_hien();
   else {
     $("ai").hidden = true;
-    if (c === "dao_dien") { nd_ma = null; nd_ung = null; $("nhac-luyen").dataset.tt = "dd"; $("noi").textContent = chay ? "Hướng máy vào người mẫu" : "Bật camera rồi hướng máy vào người mẫu"; $("vi-sao").textContent = "App tự nhận ra kiểu khung hình và gợi ý cách chụp. Cũng có thể tự chọn một kiểu bên dưới."; ve_mui("mau"); }
+    if (c === "dao_dien") { nd_ma = null; nd_ung = null; $("nhac-luyen").dataset.tt = "dd"; $("noi").textContent = chay ? "Cho người mẫu đứng vào chỗ muốn chụp, rồi bấm Tìm mẫu" : "Bật camera rồi hướng máy vào người mẫu"; $("vi-sao").textContent = "App xem bối cảnh rồi hiện các hình mẫu hợp để chọn. Cũng có thể tự chọn một kiểu bên dưới."; ve_mui("mau"); }
     else dd_goi_y(null, true);
   }
 }
@@ -223,8 +260,10 @@ function dat_che(c) {
   const o = $("kieu-anh");
   DD.KIEU.forEach((k, i) => {
     const b = document.createElement("button"); b.dataset.kich = i; b.setAttribute("aria-pressed", "false");
+    const h = (k.buoc.find((x) => x.hinh) || {}).hinh, a = h && window.HinhDang ? window.HinhDang.ve(h) : "";
+    if (a) { b.innerHTML = a; b.classList.add("co-anh"); }
     b.append(k.ten); const s = document.createElement("span"); s.textContent = k.mo_ta; b.append(s);
-    b.addEventListener("click", () => dd_chon(i)); o.append(b);
+    b.addEventListener("click", () => { dd_chon(i); $("khung-luyen").scrollIntoView({ block: "start", behavior: "smooth" }); }); o.append(b);
   });
   const oc = $("canh");
   [{ ma: "tu", ten: "Tự nhận" }, ...DD.CANH].forEach((c) => {
@@ -327,9 +366,10 @@ function vong() {
   try { lm = tt.may.detectForVideo(ng.src, gio).landmarks[0]; } catch { return; }
   const m = QT.so_do(lm);
   if (m.co && gio - them_luc > 450) { them_luc = gio; try { them = phan_tich_anh(ng.src, ng.w, ng.h, m); } catch { them = {}; } }
-  const b = dd_buoc();
+  const b = dd_buoc(); tt.lm = lm; tt.anh_sang = them && them.anh_sang;
   if (tt.che === "dao_dien" && tt.kich == null) {
     ve_lop($("ve-luyen"), m, [], null);
+    if (!$("tim").hidden || !$("may").hidden) return;                                       // đang chọn hình mẫu thì không nhắc
     dd_doan_canh(ng.src, lm, gio);
     dd_nhan_dang({ lm, m, them, nghieng: nghieng_hien(), ar: ng.w / ng.h }, gio); return;
   }
@@ -379,9 +419,9 @@ async function bat_camera() {
   }
   const dat = () => { if (video.videoWidth) $("khung-luyen").style.setProperty("--ti-le", video.videoWidth / video.videoHeight); };
   dat(); video.addEventListener("loadedmetadata", dat); video.addEventListener("resize", dat);
-  $("cho-luyen").hidden = true; $("nut-chup").disabled = false; $("nut-doi").disabled = false;
+  $("cho-luyen").hidden = true; $("nut-chup").disabled = false; $("nut-tim").disabled = false; $("nut-may").disabled = false; $("nut-doi").disabled = false;
   $("noi").textContent = "Hướng máy vào người cần chụp"; $("vi-sao").textContent = "Camera đang chạy.";
-  chay = true; ma_hien = null; vong();
+  chay = true; ma_hien = null; if (tt.che === "dao_dien" && tt.kich == null) dat_che("dao_dien"); vong();
 }
 function tat_camera() { chay = false; tt.stream?.getTracks().forEach((t) => t.stop()); tt.stream = null; }
 addEventListener("pagehide", tat_camera);
@@ -395,6 +435,7 @@ function chup() {
   const ch = $("chop"); ch.classList.remove("chay"); void ch.offsetWidth; ch.classList.add("chay");
   cv.toBlob((b) => {
     if (!b) return;
+    tt.tep_goc = null;
     const img = $("anh-chup"); if (img.src.startsWith("blob:")) URL.revokeObjectURL(img.src);
     tt.anh = b; img.src = URL.createObjectURL(b); $("anh-nho").src = img.src; $("nut-xem").hidden = false;
     if (dd_dang() && DD.KIEU[tt.kich].sau) { $("goi-y-sau").textContent = "Tấm tiếp theo: " + DD.KIEU[tt.kich].sau; doc("Đã chụp. " + DD.KIEU[tt.kich].sau, true); }
@@ -402,6 +443,116 @@ function chup() {
     $("kq-luyen").hidden = !$("goi-y-sau").textContent;
   }, "image/jpeg", 0.92);
 }
+
+/* ---------- chuyển sang camera của máy ----------
+   Trang web không đặt được zoom và độ sáng bên trong camera của máy, nên ghi sẵn mức đang canh để thợ chụp chỉnh lại cho giống. */
+function may_hien() {
+  if (!video.videoWidth) return;
+  const ng = nguon(), ti = Math.min(1, 720 / Math.max(ng.w, ng.h)), cv = document.createElement("canvas");
+  cv.width = Math.round(ng.w * ti); cv.height = Math.round(ng.h * ti); cv.getContext("2d").drawImage(ng.src, 0, 0, cv.width, cv.height);
+  lam_sang(cv); $("may-khung").src = cv.toDataURL("image/jpeg", 0.8);
+  const mau = $("hinh-dang").hidden ? "" : window.HinhDang.ve($("hinh-dang").dataset.ma);
+  $("may-mau").innerHTML = mau; $("may-mau-o").hidden = !mau;
+  const z = String(Math.round(tt.zoom * 10) / 10).replace(".", ",");
+  $("may-zoom").textContent = tt.zoom < 1.05 ? "Zoom: để 1x" : "Zoom: chỉnh tới " + z + "x";
+  const v = +$("sang").value, a = tt.anh_sang, toi = a && a.mat != null && a.mat < 90, choi = a && a.mat > 228;
+  const len = v > 0 || (v === 0 && toi), xuong = v < 0 || (v === 0 && choi), nhieu = Math.abs(v) > 1;
+  $("may-sang").textContent = "Sáng: chạm vào mặt người mẫu" + (len ? ", rồi vuốt lên" : xuong ? ", rồi vuốt xuống" : "");
+  $("may-sang-2").textContent = len ? (nhieu ? "Vuốt nhiều" : "Vuốt nhẹ") + " cho hình sáng hơn, giống hình bên trên." : xuong ? (nhieu ? "Vuốt nhiều" : "Vuốt nhẹ") + " cho hình tối hơn, giống hình bên trên." : "Máy tự lấy nét và lấy sáng theo mặt, không cần chỉnh thêm.";
+  $("may-tep").setAttribute("capture", tt.huong === "user" ? "user" : "environment");
+  $("may").hidden = false; $("may").scrollTop = 0;
+}
+let mo_lai_ban = false;
+async function mo_lai_camera() {                                         // camera máy chiếm camera của trang: quay lại thì mở lại, giữ mức zoom cũ
+  if (mo_lai_ban || !tt.may_mo) return;
+  mo_lai_ban = true; tt.may_mo = false;
+  const z = tt.zoom;
+  try {
+    tt.stream?.getTracks().forEach((t) => t.stop()); tt.stream = await mo_luong();
+    video.srcObject = tt.stream; try { await video.play(); } catch {}
+    tt.zoom_cung = 1; await dat_zoom(z); ma_hien = null;
+  } catch { $("noi").textContent = "Camera chưa mở lại được"; $("vi-sao").textContent = "Tải lại trang rồi bật camera lại."; }
+  mo_lai_ban = false;
+}
+$("nut-may").addEventListener("click", may_hien);
+$("may-dong").addEventListener("click", () => { $("may").hidden = true; mo_lai_camera(); });
+$("may-mo").addEventListener("click", () => { tt.may_mo = true; tt.stream?.getTracks().forEach((t) => t.stop()); $("may-tep").click(); });
+$("may-tep").addEventListener("cancel", mo_lai_camera);
+$("may-tep").addEventListener("change", (e) => {
+  const f = e.target.files[0]; e.target.value = ""; mo_lai_camera();
+  if (!f) return;
+  const img = $("anh-chup"); if (img.src.startsWith("blob:")) URL.revokeObjectURL(img.src);
+  tt.anh = f; tt.tep_goc = f; img.src = URL.createObjectURL(f); $("anh-nho").src = img.src; $("nut-xem").hidden = false;
+  $("may").hidden = true; $("xem").hidden = false;
+});
+
+/* ---------- chụp thử một tấm rồi gợi ý hình mẫu hợp bối cảnh ---------- */
+let may_canh = null, tim_ban = false, tim_kq = null;
+async function tao_may_canh() {                                          // chỉ nạp khi cần (khoảng 5 MB, lần sau dùng bản lưu)
+  return may_canh || (may_canh = await ImageClassifier.createFromOptions(await FilesetResolver.forVisionTasks("vendor/wasm"), {
+    baseOptions: { modelAssetPath: "vendor/nhin_canh.bin", delegate: "CPU" }, runningMode: "IMAGE", maxResults: 1000 }));
+}
+function nhin_anh(cv) {                                                  // xem cả ảnh, hai bên và phía trên để bớt nhìn vào người
+  const o = document.createElement("canvas"); o.width = o.height = 224; const cx = o.getContext("2d");
+  return [[0, 0, 1, 1], [0, 0, 0.4, 0.8], [0.6, 0, 0.4, 0.8], [0, 0, 1, 0.4]].map(([x, y, w, h]) => {
+    cx.drawImage(cv, x * cv.width, y * cv.height, w * cv.width, h * cv.height, 0, 0, 224, 224);
+    const r = {}; for (const q of may_canh.classify(o).classifications[0].categories) if (q.score > 0.004) r[q.categoryName] = q.score;
+    return r;
+  });
+}
+async function tim_dang() {
+  if (tim_ban || !video.videoWidth) return;
+  tim_ban = true;
+  const ng = nguon(), ti = Math.min(1, 720 / Math.max(ng.w, ng.h)), cv = document.createElement("canvas"), lm = tt.lm;
+  cv.width = Math.round(ng.w * ti); cv.height = Math.round(ng.h * ti); cv.getContext("2d").drawImage(ng.src, 0, 0, cv.width, cv.height);
+  chup();
+  $("tim-anh").src = cv.toDataURL("image/jpeg", 0.8);
+  $("tim-chu").textContent = "Đang xem bối cảnh…"; $("tim-nho").textContent = "Lần đầu cần nạp bộ nhận cảnh, mất vài giây.";
+  $("tim-canh").textContent = ""; $("tim-luoi").textContent = ""; $("tim").hidden = false; $("tim").scrollTop = 0;
+  let mau = null, ds = [];
+  try {
+    vai_canh.getContext("2d", { willReadFrequently: true }).drawImage(cv, 0, 0, 48, 64);
+    let hop = null;
+    if (lm) { const xs = lm.map((p) => p.x), ys = lm.map((p) => p.y); hop = [Math.min(...xs) - 0.05, Math.min(...ys) - 0.08, Math.max(...xs) + 0.05, Math.max(...ys) + 0.04]; }
+    mau = DD.doan_canh(vai_canh.getContext("2d").getImageData(0, 0, 48, 64).data, 48, 64, hop).ma;
+  } catch {}
+  await new Promise((r) => setTimeout(r, 30));                            // cho màn hình kịp hiện ảnh vừa chụp
+  try { await tao_may_canh(); ds = nhin_anh(cv); } catch { ds = []; }
+  tim_kq = window.NhinCanh.cham(ds, mau); tim_ban = false;
+  tim_ve(tim_kq.co ? tim_kq.thu_tu.slice(0, 2) : []);
+}
+function tim_ve(canh) {                                                  // canh: các bối cảnh đang hiện, đầu danh sách là hợp nhất
+  const ten = canh.map((c) => canh_ten(c).toLowerCase());
+  $("tim-chu").textContent = !ten.length ? "Chưa nhận ra chỗ này" : ten.length > 1 ? "Giống nhất: " + ten[0] + ". Cũng có thể: " + ten[1] : "Dáng hợp với: " + ten[0];
+  $("tim-nho").textContent = !ten.length ? "Bấm chọn bối cảnh bên dưới để xem hình mẫu." : "Bấm một hình để chụp theo. App đoán sai thì bấm chọn lại bối cảnh.";
+  const oc = $("tim-canh"), ol = $("tim-luoi"); oc.textContent = ""; ol.textContent = "";
+  DD.CANH.forEach((c) => {
+    const b = document.createElement("button"); b.textContent = c.ten; b.dataset.tim = c.ma; b.setAttribute("aria-pressed", String(canh.includes(c.ma)));
+    b.addEventListener("click", () => tim_ve([c.ma])); oc.append(b);
+  });
+  const da = new Set(), diem = (i) => (tim_kq && tim_kq.kieu[DD.KIEU[i].ma]) || 0;
+  let chua = 0;
+  canh.forEach((c) => [...DD.kieu_cua_canh(c)].sort((a, b) => diem(b) - diem(a)).forEach((i) => {
+    if (da.has(i)) return; da.add(i);
+    const k = DD.KIEU[i], co = k.buoc.map((b, n) => ({ n, h: b.hinh })).filter((x) => x.h && window.HinhDang.ve(x.h));
+    if (!co.length) { chua++; return; }
+    co.slice(0, canh.length > 1 ? 2 : 4).forEach((x) => {
+      const b = document.createElement("button"); b.dataset.mau = x.h; b.innerHTML = window.HinhDang.ve(x.h);
+      const s = document.createElement("span"); s.textContent = k.ten; b.append(s);
+      b.addEventListener("click", () => tim_chon(i, x.n)); ol.append(b);
+    });
+  }));
+  if (canh.length && !ol.children.length) $("tim-nho").textContent = "Bối cảnh này chưa có hình mẫu. Chọn bối cảnh khác, hoặc đóng lại rồi chọn kiểu trong danh sách.";
+  if (canh.length) { canh_chon = canh[0]; ve_canh(); nd_ma = null; }
+}
+function tim_chon(i, n) {                                                // vào đúng dáng đã chọn, có lời nhắc thợ chụp ngay trước thì bắt đầu từ đó
+  $("tim").hidden = true;
+  const b = DD.KIEU[i].buoc; dd_chon(i);
+  tt.buoc = n > 0 && b[n - 1].ai === "tho" ? n - 1 : n; dd_hien();
+  $("khung-luyen").scrollIntoView({ block: "start" });
+}
+$("nut-tim").addEventListener("click", tim_dang);
+$("tim-lai").addEventListener("click", () => { $("tim").hidden = true; });
 
 /* ---------- chấm ảnh ---------- */
 async function cham(tep) {
@@ -448,7 +599,7 @@ $("buoc-toi").addEventListener("click", () => dd_di(1));
 $("sang").addEventListener("input", (e) => dat_sang(+e.target.value));
 $("nut-sang-mat").addEventListener("click", sang_theo_mat);
 $("nut-bat").addEventListener("click", bat_camera);
-$("nut-chup").addEventListener("click", chup);
+$("nut-chup").addEventListener("click", () => { if (tt.che === "dao_dien" && tt.kich == null) tim_dang(); else chup(); });
 $("nut-doi").addEventListener("click", doi_camera);
 /* Chụm, xòe hai ngón tay trên khung ngắm: zoom hình bên trong (1x đến 5x), không phóng to cả trang */
 {
@@ -469,7 +620,7 @@ $("xem-dong").addEventListener("click", () => { $("xem").hidden = true; });
 $("xem-luu").addEventListener("click", async () => {
   if (!tt.anh) return;
   const ten = "chup-" + new Date().toISOString().slice(0, 19).replace(/[-:T]/g, "") + ".jpg";
-  const tep = new File([tt.anh], ten, { type: "image/jpeg" });
+  const tep = tt.tep_goc || new File([tt.anh], ten, { type: "image/jpeg" });   // ảnh từ camera máy thì lưu nguyên bản gốc
   try { if (navigator.canShare?.({ files: [tep] })) { await navigator.share({ files: [tep] }); return; } } catch (e) { if (e.name === "AbortError") return; }
   const a = document.createElement("a"); a.href = $("anh-chup").src; a.download = ten; a.click();
 });

@@ -101,12 +101,14 @@ main { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 16px 24px; }
 .kieu-anh button { order: 5; }
 .buoc { flex-wrap: wrap; }
 
-/* Hình minh họa dáng cạnh lời chỉ đạo */
-.nhac.co-hinh { grid-template-columns: 56px 1fr 132px; align-items: start; }
-.hinh-dang { width: 132px; background: var(--nen); border-radius: 12px; padding: 4px; }
+/* Hình mẫu nổi ở góc khung ngắm, bấm để phóng to */
+.hinh-dang { position: absolute; top: 10px; right: 10px; z-index: 4; width: 27%; max-width: 150px; min-height: 0; padding: 0; border: 2px solid rgba(255,255,255,.85); border-radius: 12px; overflow: hidden; background: var(--nen); }
+.hinh-dang.to { width: 58%; max-width: 320px; }
 .hinh-dang[hidden] { display: none; }
-.hinh-dang img { display: block; width: 100%; height: auto; border-radius: 9px; }
-@media (max-width: 420px) { .nhac.co-hinh { grid-template-columns: 1fr 128px; } .nhac.co-hinh .mui-ten { display: none; } .hinh-dang { width: 128px; } }
+.hinh-dang img { display: block; width: 100%; height: auto; }
+/* Ảnh mẫu trong danh sách kiểu, kiểu có ảnh xếp trước */
+.kieu-anh button.co-anh { order: 4; }
+.kieu-anh button img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 8px; margin-bottom: 6px; }
 /* Chọn bối cảnh */
 .canh { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .canh::before { content: "Bối cảnh"; color: var(--chu-mo); font-size: 14px; margin-right: 2px; }
@@ -153,3 +155,31 @@ main { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 16px 24px; }
 #khung-luyen { touch-action: pan-y; }
 .so-zoom { left: 50%; top: 10px; transform: translateX(-50%); background: #00000073; color: var(--nhan); font-size: 13px; font-weight: 700; padding: 3px 10px; border-radius: 999px; pointer-events: none !important; }
 .so-zoom[hidden] { display: none; }
+
+/* Chụp thử một tấm rồi chọn hình mẫu */
+#nut-tim { width: 100%; }
+.tim { position: fixed; inset: 0; z-index: 30; background: var(--nen); overflow-y: auto; padding: calc(14px + env(safe-area-inset-top)) 16px 0; display: flex; flex-direction: column; gap: 14px; }
+.tim[hidden] { display: none; }
+.tim-dau { display: grid; grid-template-columns: 88px 1fr; gap: 12px; align-items: center; }
+.tim-dau img { width: 88px; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 10px; }
+.tim-dau .noi { font-size: 19px; margin: 0; } .tim-dau .vi-sao { margin: 4px 0 0; }
+.tim-luoi { display: grid; grid-template-columns: repeat(auto-fill, minmax(150px, 1fr)); gap: 10px; flex: 1 0 auto; align-content: start; }
+.tim-luoi button { padding: 0 0 8px; overflow: hidden; display: flex; flex-direction: column; text-align: center; }
+.tim-luoi img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; }
+.tim-luoi span { font-size: 14px; padding: 6px 8px 0; }
+.tim-nut { position: sticky; bottom: 0; display: grid; gap: 10px; padding: 10px 0 calc(12px + env(safe-area-inset-bottom)); background: var(--nen); }
+#nut-chup { color: #111; font-size: 14px; font-weight: 700; line-height: 1.1; padding: 0; text-align: center; }
+
+/* Chuyển sang camera của máy */
+#nut-may { right: 14px; bottom: 78px; min-height: 40px; padding: 8px 12px; border: 0; border-radius: 20px; background: #00000073; color: #fff; font-size: 13px; font-weight: 700; }
+.may-hinh { display: flex; gap: 12px; } .may-hinh figure { flex: 1; margin: 0; max-width: 220px; } .may-hinh figure[hidden] { display: none; }
+.may-hinh img { display: block; width: 100%; aspect-ratio: 3 / 4; object-fit: contain; background: #000; border-radius: 10px; }
+.may-hinh figcaption { font-size: 13px; color: var(--chu-mo); margin-top: 6px; text-align: center; }
+.may-ds { margin: 0; padding-left: 24px; display: flex; flex-direction: column; gap: 10px; flex: 1 0 auto; }
+.may-ds b { display: block; font-size: 17px; } .may-ds span { font-size: 14px; color: var(--chu-mo); }
+.tim-nut.hai { grid-template-columns: auto 1fr; }
+
+/* Vuốt khung mẫu để đổi hình */
+.hinh-dang { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
+.hinh-dang img { pointer-events: none; }
+.so-hinh { position: absolute; left: 0; right: 0; bottom: 0; padding: 2px 0 3px; background: #00000080; color: #fff; font-size: 12px; font-weight: 700; text-align: center; }
