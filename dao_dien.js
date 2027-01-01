@@ -419,6 +419,20 @@
         { ai: "mau", noi: "Dáng 8 trên 8. Đưa cây dài chỉ thẳng về phía máy, tay kia nắm nhẹ tà áo, co một gối, cười tươi", them: "Tấm nữa: thu cây về tựa lên vai, tay kia chống hông, liếc nhìn sang bên. Thợ chụp lấy từ gối trở lên." },
         { cuoi: true },
       ], sau: "Đã đủ 8 dáng. Chợ đông thì chụp nhanh, xin phép chủ gian hàng trước và đừng đứng chắn lối đi." },
+    { ma: "chup_tuyet", ten: "9 dáng chơi tuyết", mo_ta: "Bãi tuyết, rừng tuyết, du lịch mùa đông", kieu: "toan_than", cao_min: 0.25,
+      buoc: [
+        { ai: "tho", noi: "Chọn chỗ tuyết sạch chưa có dấu chân, phía sau là trời xanh hoặc rừng cây. Để nắng chiếu vào mặt người mẫu, tránh bóng của thợ chụp lọt vào khung", them: "Tuyết trắng dễ làm mặt bị tối: chạm vào mặt người mẫu hoặc bấm Sáng theo mặt. Mặc áo màu hồng, đỏ cho nổi trên nền trắng." },
+        { ai: "mau", noi: "Dáng 1 trên 9. Thợ chụp ngồi xuống, lùi xa. Người mẫu dang hai tay, tay bên TRÁI khung giơ chếch lên cao, đá mạnh tuyết chếch về phía máy, cười to", them: "Bấm chụp nhiều tấm liền lúc tuyết bay lên. Muốn tuyết tung rộng khắp khung thì mở Camera máy, chọn 0,5x. Đừng đá thẳng vào điện thoại." },
+        { ai: "mau", noi: "Dáng 2 trên 9. Thợ chụp ngồi thấp, hơi ngửa máy lên lấy trời xanh làm nền. Người mẫu nằm ở hai phần ba dưới khung, hai tay tung tuyết lên cao rồi xòe lòng bàn tay ra hai bên, ngẩng mặt cười", them: "Chừa trống một phần ba phía trên cho tuyết bay. Bấm chụp nhiều tấm liền." },
+        { ai: "mau", noi: "Dáng 3 trên 9. Thợ chụp hạ máy sát mặt tuyết, bấm nút 1,5x. Người mẫu đứng xa trên gò tuyết, ở giữa khung, sải một bước dài, hai tay dang ngang, mặt nhìn theo hướng bước", them: "Trời chiếm hai phần ba phía trên, tuyết một phần ba phía dưới. Người nhỏ giữa cảnh rộng nên phải bước thật dài mới rõ dáng." },
+        { ai: "mau", noi: "Dáng 4 trên 9. Nặn tuyết thành hình trái tim. Hai tay nâng trái tim sang bên TRÁI khung, ngang miệng, quay mặt về phía trái tim như sắp hôn, mắt cười", them: "Thợ chụp bấm nút 2x, lấy từ ngực trở lên, mắt người mẫu nằm ngang vạch lưới thứ nhất." },
+        { ai: "mau", noi: "Dáng 5 trên 9. Thợ chụp giơ máy cao quá đầu, chúc xuống. Người mẫu ngước nhìn máy, đưa hai tay lên gần ống kính, chụm thành hình trái tim bao quanh khuôn mặt, cười tươi", them: "Tay ở gần máy nên trông to, mặt nằm gọn giữa trái tim. Chạm vào mặt để lấy nét. Đeo găng màu nổi càng đẹp." },
+        { ai: "mau", noi: "Dáng 6 trên 9. Ngồi xổm xuống tuyết, nghiêng đầu. Một tay giơ cao quá đầu rắc tuyết rơi xuống, tay kia ngửa lòng bàn tay hứng trước ngực, nhắm mắt cười", them: "Thợ chụp đứng xa ra, bấm nút 2x, đặt đầu người mẫu ở ô giữa khung. Rắc từ từ, bấm chụp nhiều tấm liền." },
+        { ai: "mau", noi: "Dáng 7 trên 9. Nằm ngửa xuống tuyết, đầu ở bên PHẢI khung, quay mặt nhìn máy cười. Một tay vươn về phía ống kính, tay kia giơ lên, một chân giơ thẳng lên trời", them: "Mở Camera máy, chọn 0,5x, dựng điện thoại sát mặt tuyết. Người nằm trong hai phần ba dưới khung. Lót áo mưa hoặc khăn, đừng nằm lâu." },
+        { ai: "mau", noi: "Dáng 8 trên 9. Tự chụp: bấm nút đổi camera, một tay giơ điện thoại cao quá đầu, chúc xuống cho tuyết lấp kín nền. Tay kia che miệng cười, nháy một mắt", them: "Trán nằm ngang vạch lưới thứ nhất." },
+        { ai: "mau", noi: "Dáng 9 trên 9. Thợ chụp giơ máy cao, chúc xuống, đưa tay còn lại vào từ bên TRÁI khung chạm nhẹ lên mũ người mẫu. Người mẫu đứng khép chân, hai tay xòe nhẹ hai bên hông, cúi mắt cười", them: "Mở Camera máy, chọn 0,5x. Bàn chân nằm sát mép dưới khung, trông người nhỏ nhắn dễ thương." },
+        { cuoi: true },
+      ], sau: "Đã đủ 9 dáng. Lau khô ống kính, giữ điện thoại trong áo cho đỡ tụt pin. Không có tuyết thì dáng 2 và 6 làm được với lá khô, cánh hoa." },
   ];
   // Nhận dạng tình huống trong khung hình -> các kiểu ảnh hợp (chỉ số trong KIEU, kiểu hợp nhất đứng đầu)
   const theo_ma = (...ds) => ds.map((m) => KIEU.findIndex((k) => k.ma === m)).filter((i) => i >= 0);   // gợi ý viết theo mã kiểu, thêm bớt kiểu không bị lệch
@@ -436,7 +450,7 @@
     { ma: "hoa", ten: "Hoa, vườn hoa", kieu: ["gian_hoa", "hoa_thap", "bien_hoa", "cay_cao"] },
     { ma: "quan", ten: "Quán, bàn ăn", kieu: ["nam_lan_can", "di_cafe", "dang_ban_an", "goc_ban_an", "truoc_quan"] },
     { ma: "cong_trinh", ten: "Công trình, địa danh", kieu: ["cong_trinh", "nam_cong_trinh", "kien_truc_co", "den_chua", "dia_danh", "bien_ten"] },
-    { ma: "canh_rong", ten: "Núi, biển, đồng", kieu: ["canh_rong", "nui_ho", "bai_bien", "loi_di", "du_lich", "dong_lua", "hang_rao"] },
+    { ma: "canh_rong", ten: "Núi, biển, đồng", kieu: ["canh_rong", "nui_ho", "chup_tuyet", "bai_bien", "loi_di", "du_lich", "dong_lua", "hang_rao"] },
     { ma: "cong_vien", ten: "Công viên, cây xanh", kieu: ["ghe_da", "rung_la", "thu_cong_vien", "goc_cay", "loi_di", "cay_cao", "hang_rao", "ngoi_dat", "ngoi_chan_dai"] },
     { ma: "pho", ten: "Phố, tường, bậc thềm", kieu: ["bon_the", "tua_tuong", "ngoi_bac", "buoc_di", "lan_can", "truoc_quan", "dan_mat", "goc_may_dung", "ngoi_chan_dai", "cho_tet"] },
   ];

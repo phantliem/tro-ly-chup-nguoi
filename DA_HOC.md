@@ -41,6 +41,7 @@ Mã reel đầy đủ nằm trong `nguon.json`.
 | 4 tư thế kể chuyện trên ghế đá ven đường | Gộp vào kiểu 6 dáng trên ghế công viên (dáng 5, 6; các dáng còn lại trùng) |
 | Chụp khi gặp hồ nước dưới chân núi tuyết | Kiểu 3 bố cục bên hồ nước, núi (cách dùng 0,5x ghi ở "Tấm nữa" vì app không có 0,5x) |
 | Ảnh sinh nhật với số đính đá | Đã xem, chưa đưa vào app (cần đạo cụ riêng) |
+| Mẹo chụp ảnh tuyết: đá tuyết, tung tuyết, bước trên gò tuyết, trái tim tuyết | Kiểu 9 dáng chơi tuyết (dáng 1 đến 4). Tấm đứng trước núi xa chụp zoom gần: đã có ở kiểu bên hồ nước, núi, tấm 3 |
 
 ## Trang "Chụp Lúc Được Lúc Không"
 
@@ -60,6 +61,7 @@ Mã reel đầy đủ nằm trong `nguon.json`.
 | Chụp đôi với bạn thân: tay hình chữ C, chữ L rồi ghép hai ảnh | Đã xem, chưa đưa vào app (chụp đôi, cần hiệu ứng và ghép ảnh ở ứng dụng khác) |
 | 7 mẹo chụp ảnh ở bãi biển | Kiểu 7 kiểu chụp ở bãi biển |
 | Các tư thế chụp ảnh ở đền chùa | Kiểu 5 dáng ở đền chùa |
+| Tư thế linh hoạt chụp cảnh tuyết trắng | Kiểu 9 dáng chơi tuyết (dáng 5 đến 9). Dáng một tay đưa ra sau tai, khuỷu tay mở: đã có ở kiểu 6 dáng khi đi cà phê, dáng 3 và 4 |
 
 ## Reel của các trang "Tips Chụp Ảnh", "Tiến Đà Lạt", "Khung Hình Đắt View", "Trần Văn Luận", "Chụp Đâu Cũng Đẹp", "Học Làm Nhiếp Ảnh"
 
@@ -84,6 +86,8 @@ Mã reel đầy đủ nằm trong `nguon.json`.
 | Cách dùng tấm hắt sáng trong phòng chụp (Tips Chụp Ảnh) | Bỏ qua (dùng đèn và tấm hắt sáng của phòng chụp, không phải chụp bằng điện thoại) |
 | Tạo dáng áo dài Tết ở chợ Đà Lạt cho nữ (Tiến Đà Lạt; clip không có phụ đề từng dáng, mô tả theo hình) | Kiểu 8 dáng áo dài ở chợ Tết |
 | Mẹo góc quay vlog bằng điện thoại (Khung Hình Đắt View) | Bỏ qua (clip hướng dẫn quay video) |
+| Đứng tựa rào gỗ cảnh Giáng sinh, hai tay đút túi quần (Trần Văn Luận) | Bỏ qua (dáng nam, clip không có hướng dẫn) |
+| Ghép ngón tay thành số 2027 chào năm mới (Học Làm Nhiếp Ảnh) | Bỏ qua (chụp bàn tay rồi vẽ thêm chữ, không phải chụp người) |
 
 | 4 bố cục chụp một quả cam (đồ vật trên bàn) | Thẻ nhắc "Bốn bố cục chụp đồ vật, đồ ăn trên bàn" (không phải chụp người, không có trong Đạo diễn) |
 
