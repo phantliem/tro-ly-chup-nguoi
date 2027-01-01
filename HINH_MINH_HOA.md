@@ -54,3 +54,7 @@ lấy theo clip. Ghi nguyên câu tiếng Anh của bộ đồ vào từng khố
 | Cận mặt | can_mat, tim_sang | bộ của bối cảnh đang chụp; không mũ, không kính |
 
 Đã có hình (bộ chuẩn): gian_hoa 9, nam_lan_can 5, ghe_da 6, hang_rao 6, hoa_thap 4 (không túi, không kính), buoc_di 1. Bộ địa danh (váy đỏ đô + mũ lưỡi trai kem): bien_ten 8. Bộ hiện đại (blazer kem, tóc đuôi ngựa, ly nước): kien_truc_co 3. Bộ nhà hàng (áo len hồng đất, tóc xõa kẹp ngọc trai): goc_ban_an 5. Bộ phố (sơ mi trắng, jeans, tóc bob): tua_tuong 1, ngoi_bac 1, ngoi_dat 1. Bộ mùa thu (áo len đỏ, váy kem, tóc tết): thu_cong_vien 5. Bộ lối đi (áo len tím, khăn xanh đen, váy tầng): loi_di 3. Bộ biển (áo len tím hồng, khăn voan, váy đen in hoa): bai_bien 7 (hình 7 ghép hai tấm ngang). Bộ áo thun trắng, áo len sọc đỏ khoác vai, jeans: goc_may_dung 5. Bộ áo khoác hồng đậm, jeans: goc_cay 6. Bộ áo voan nâu, quần trắng (tạo bằng Gemini): di_cafe 6. Bộ áo khoác lông giả trắng kem (tạo bằng Gemini): den_chua 5. Bộ đen, mũ lưỡi ngắn, bốt cao (tạo bằng Gemini): ngoi_chan_dai 4.
+
+## Neo vị trí người mẫu
+
+Mỗi lần thêm hình mới phải chạy lại `cong-cu/khung_mau.js` (cách chạy ghi ở đầu file) để khung ngắm biết nhắc thợ chụp đưa máy sang trái, phải, lại gần hay lùi ra. Không vẽ đường viền người lên khung ngắm. Lời nhắc thợ chụp phải nói rõ TRÁI hay PHẢI (theo phía của thợ chụp đang cầm máy), không viết "góc chéo", "một bên".

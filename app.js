@@ -85,6 +85,44 @@ function ve_lop(cv, m, ds, nen) {
   c.beginPath(); c.moveTo(x, yt); c.lineTo(x, yb); c.moveTo(x - 16, yt); c.lineTo(x + 16, yt); c.moveTo(x - 16, yb); c.lineTo(x + 16, yb); c.stroke();
 }
 
+/* ---------- neo vị trí: so chỗ người đang đứng với chỗ người trong hình mẫu, nhắc thợ chụp xê máy ---------- */
+function neo_lay(ar) {                                                 // ar = rộng / cao của khung ngắm
+  if (!dd_dang()) return null;
+  const k = DD.KIEU[tt.kich], ma = $("hinh-dang").dataset.ma, q = window.KHUNG_MAU || {}, g = q[ma] || q[k.khung];
+  if (!g || Math.abs(g.ti - ar) > 0.15) return null;                   // hình ngang hoặc hình ghép: không neo được vào khung dọc
+  const X = (x) => 0.5 + (x - 0.5) * g.ti / ar, d = (p) => p && [X(p[0]), p[1]];
+  return { mat: d(g.mat), vai: d(g.vai), hong: d(g.hong) };
+}
+function neo_so(g, m, lm, ar, dang_dung) {                             // so chỗ người đang đứng với hình mẫu, trả về một việc cần làm
+  if (!m.co || !lm) return { ma: "khong", noi: "Hướng máy vào người mẫu", huong: "mau" };
+  const tb = (a, b) => [(lm[a].x + lm[b].x) / 2, (lm[a].y + lm[b].y) / 2], kc = (a, b) => Math.hypot((a[0] - b[0]) * ar, a[1] - b[1]);
+  const mat = tb(2, 5), vai = tb(11, 12), hong = tb(23, 24), co_hong = g.hong && Math.min(lm[23].visibility ?? 1, lm[24].visibility ?? 1) > 0.6;
+  const s = co_hong ? kc(mat, hong) / kc(g.mat, g.hong) : kc(mat, vai) / kc(g.mat, g.vai), n = dang_dung ? 1.35 : 1;   // đang đúng thì nới tay, lời nhắc đỡ nhấp nháy
+  const dx = mat[0] - g.mat[0], dy = mat[1] - g.mat[1];
+  if (s < 1 - 0.24 * n) return { ma: "gan", noi: "Bước LẠI GẦN người mẫu", huong: "tien" };
+  if (s > 1 + 0.32 * n) return { ma: "lui", noi: "LÙI RA xa hơn", huong: "lui" };
+  if (dx < -0.075 * n) return { ma: "trai", noi: "Đưa máy sang TRÁI", huong: "trai" };
+  if (dx > 0.075 * n) return { ma: "phai", noi: "Đưa máy sang PHẢI", huong: "phai" };
+  if (dy < -0.075 * n) return { ma: "len", noi: "Ngửa máy LÊN một chút", huong: "len" };
+  if (dy > 0.075 * n) return { ma: "xuong", noi: "Chúc máy XUỐNG một chút", huong: "xuong" };
+  return { ma: "dung", noi: "Đúng chỗ rồi. Giống mẫu thì bấm chụp", huong: "tot" };
+}
+let neo_hien = "", neo_ung = "", neo_tu = 0, neo_giu = 0;
+function neo_ve(g, r, gio) {                                           // không vẽ gì lên người, chỉ hiện mũi tên và lời nhắc
+  ve_lop($("ve-luyen"), null, [], null);
+  $("khung-luyen").classList.toggle("mau-trai", g.mat[0] > 0.56);      // hình mẫu nằm phía trống, không che mặt
+  if (r.ma !== neo_ung) { neo_ung = r.ma; neo_tu = gio; }
+  if (gio < neo_giu || r.ma === neo_hien || gio - neo_tu < 500) return;
+  neo_hien = r.ma; neo_bao(r.noi, r.huong, r.ma === "dung");
+  if (gio - noi_luc > 5000) doc(r.noi, true);                          // không cắt ngang lúc đang đọc lời nhắc dáng
+}
+function neo_bao(chu, huong, dung) {
+  const o = $("neo"); o.hidden = false; o.classList.toggle("dung", !!dung);
+  o.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.8" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="${MUI[huong] || MUI.cham}"/></svg><span></span>`;
+  o.lastChild.textContent = chu;
+}
+function neo_an() { $("neo").hidden = true; $("khung-luyen").classList.remove("mau-trai"); neo_hien = neo_ung = ""; neo_giu = 0; }
+
 /* ---------- lời nhắc ---------- */
 const MUI = {
   trai: "M20 12H5m6-6-6 6 6 6", phai: "M4 12h15m-6-6 6 6-6 6", len: "M12 20V5m-6 6 6-6 6 6", xuong: "M12 4v15m-6-6 6 6 6-6",
@@ -132,14 +170,14 @@ function dd_hien() {
   $("buoc-so").textContent = `${k.ten} · bước ${tt.buoc + 1}/${k.buoc.length}`;
   $("buoc-lui").disabled = tt.buoc === 0; $("buoc-toi").hidden = !!b.cuoi;
   document.querySelectorAll("[data-kich]").forEach((x) => x.setAttribute("aria-pressed", String(+x.dataset.kich === tt.kich)));
-  ma_hien = null; dd_dat_tu = 0;
+  ma_hien = null; dd_dat_tu = 0; neo_an();
   dd_hinh(dd_ma_hinh(k, tt.buoc));
-  if (b.cuoi) { $("ai").hidden = false; $("ai").textContent = "Thợ chụp · canh khung lần cuối"; $("noi").textContent = "Giữ nguyên dáng"; $("vi-sao").textContent = "Đang kiểm tra khung hình…"; ve_mui("tho"); doc("Người mẫu giữ nguyên dáng. Thợ chụp canh khung.", true); return; }
+  if (b.cuoi) { $("ai").hidden = false; $("ai").textContent = "Thợ chụp · canh khung lần cuối"; $("noi").textContent = "Giữ nguyên dáng"; $("vi-sao").textContent = $("hinh-dang").hidden ? "Đang kiểm tra khung hình…" : "Đã hết các dáng của kiểu này. Muốn chụp thêm thì canh theo lời nhắc trên khung ngắm rồi bấm chụp, hoặc vuốt hình mẫu sang kiểu khác."; ve_mui("tho"); doc("Người mẫu giữ nguyên dáng. Thợ chụp canh khung.", true); return; }
   const ten = b.ai === "mau" ? "Người mẫu" : "Thợ chụp";
   $("nhac-luyen").dataset.tt = "dd"; $("khung-luyen").dataset.tt = "sua";
   $("ai").hidden = false; $("ai").textContent = ten;
   $("noi").textContent = b.noi;
-  $("vi-sao").textContent = (b.them ? b.them + " " : "") + (b.kiem && chay ? "Làm đúng thì app tự chuyển bước." : "Làm xong bấm Xong, tiếp.");
+  $("vi-sao").textContent = (b.them ? b.them + " " : "") + (b.kiem && !b.hinh && chay ? "Làm đúng thì app tự chuyển bước." : b.hinh ? "Chụp xong, ưng rồi thì bấm Xong, tiếp." : "Làm xong bấm Xong, tiếp.");
   ve_mui(b.ai);
   doc(ten + ". " + b.noi, true);
 }
@@ -245,7 +283,7 @@ function ve_nut_chup() {                                               // chưa 
   const tim = tt.che === "dao_dien" && tt.kich == null, n = $("nut-chup");
   n.textContent = tim ? "Tìm mẫu" : ""; n.title = tim ? "Tìm mẫu" : "Chụp"; n.setAttribute("aria-label", n.title);
 }
-function dat_che(c) { dd_hinh(null);
+function dat_che(c) { dd_hinh(null); neo_an();
   tt.che = c; ma_hien = null; ve_nut_chup();
   document.querySelectorAll("[data-che]").forEach((b) => b.setAttribute("aria-pressed", String(b.dataset.che === c)));
   $("dd").hidden = c !== "dao_dien";
@@ -373,10 +411,13 @@ function vong() {
     dd_doan_canh(ng.src, lm, gio);
     dd_nhan_dang({ lm, m, them, nghieng: nghieng_hien(), ar: ng.w / ng.h }, gio); return;
   }
+  const neo = b ? neo_lay(ng.w / ng.h) : null;
+  if (neo) neo_ve(neo, neo_so(neo, m, lm, ng.w / ng.h, neo_hien === "dung"), gio); else if (!$("neo").hidden) neo_an();
+  if (b && b.cuoi && neo) return;
   if (b && !b.cuoi) {                                                  // đang chỉ đạo: chỉ kiểm tra điều kiện của bước
-    ve_lop($("ve-luyen"), m, [b], null);
+    if (!neo) ve_lop($("ve-luyen"), m, [b], null);
     let dat = false;
-    if (b.kiem && m.co && lm) { try { dat = b.kiem({ lm, m, them, nghieng: nghieng_hien(), ar: ng.w / ng.h }) === true; } catch { dat = false; } }
+    if (b.kiem && !b.hinh && m.co && lm) { try { dat = b.kiem({ lm, m, them, nghieng: nghieng_hien(), ar: ng.w / ng.h }) === true; } catch { dat = false; } }
     if (!dat) dd_dat_tu = 0; else if (!dd_dat_tu) dd_dat_tu = gio; else if (gio - dd_dat_tu > 900) dd_di(1);
     return;
   }
@@ -438,9 +479,10 @@ function chup() {
     tt.tep_goc = null;
     const img = $("anh-chup"); if (img.src.startsWith("blob:")) URL.revokeObjectURL(img.src);
     tt.anh = b; img.src = URL.createObjectURL(b); $("anh-nho").src = img.src; $("nut-xem").hidden = false;
-    if (dd_dang() && DD.KIEU[tt.kich].sau) { $("goi-y-sau").textContent = "Tấm tiếp theo: " + DD.KIEU[tt.kich].sau; doc("Đã chụp. " + DD.KIEU[tt.kich].sau, true); }
+    if (dd_dang() && dd_buoc().cuoi && DD.KIEU[tt.kich].sau) { $("goi-y-sau").textContent = "Tấm tiếp theo: " + DD.KIEU[tt.kich].sau; doc("Đã chụp. " + DD.KIEU[tt.kich].sau, true); }
     else $("goi-y-sau").textContent = "";
     $("kq-luyen").hidden = !$("goi-y-sau").textContent;
+    if (dd_dang() && !$("hinh-dang").hidden) { neo_giu = performance.now() + 3500; neo_hien = ""; neo_bao("Đã chụp. Ưng rồi thì vuốt hình mẫu sang dáng kế", "tot", true); }
   }, "image/jpeg", 0.92);
 }
 

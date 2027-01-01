@@ -183,3 +183,8 @@ main { flex: 1; min-height: 0; overflow-y: auto; padding: 12px 16px 24px; }
 .hinh-dang { touch-action: none; user-select: none; -webkit-user-select: none; -webkit-touch-callout: none; }
 .hinh-dang img { pointer-events: none; }
 .so-hinh { position: absolute; left: 0; right: 0; bottom: 0; padding: 2px 0 3px; background: #00000080; color: #fff; font-size: 12px; font-weight: 700; text-align: center; }
+
+/* Lời nhắc neo vị trí, nằm trên khung ngắm */
+.mau-trai .hinh-dang { right: auto; left: 10px; }
+.neo { left: 10px; bottom: 84px; max-width: 62%; display: flex; align-items: center; gap: 8px; padding: 8px 12px 8px 8px; border-radius: 12px; background: #000000b8; color: #ffd23f; font-size: 16px; font-weight: 700; line-height: 1.25; }
+.neo[hidden] { display: none; } .neo.dung { color: #3ddc97; } .neo svg { width: 30px; height: 30px; flex: none; }
