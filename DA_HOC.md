@@ -88,6 +88,8 @@ Mã reel đầy đủ nằm trong `nguon.json`.
 | Mẹo góc quay vlog bằng điện thoại (Khung Hình Đắt View) | Bỏ qua (clip hướng dẫn quay video) |
 | Đứng tựa rào gỗ cảnh Giáng sinh, hai tay đút túi quần (Trần Văn Luận) | Bỏ qua (dáng nam, clip không có hướng dẫn) |
 | Ghép ngón tay thành số 2027 chào năm mới (Học Làm Nhiếp Ảnh) | Bỏ qua (chụp bàn tay rồi vẽ thêm chữ, không phải chụp người) |
+| 10 dáng đêm giao thừa ở nhà hàng (Tips Chụp Ảnh) | Kiểu 8 dáng sinh nhật, tiệc (dáng 4 đến 7, đổi ly có chữ thành ly và bánh). Các dáng còn lại chỉ hợp năm mới hoặc đã có ở kiểu bàn ăn |
+| Cách tạo dáng với bó hoa (Tiến Đà Lạt) | Kiểu 8 dáng sinh nhật, tiệc (dáng 8 và tấm gợi ý thêm). Các dáng ngồi vắt chân, chống tay: đã có ở kiểu 6 dáng trên ghế công viên |
 
 | 4 bố cục chụp một quả cam (đồ vật trên bàn) | Thẻ nhắc "Bốn bố cục chụp đồ vật, đồ ăn trên bàn" (không phải chụp người, không có trong Đạo diễn) |
 

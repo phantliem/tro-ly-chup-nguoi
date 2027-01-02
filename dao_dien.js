@@ -363,6 +363,19 @@
         { ai: "mau", noi: "Dáng 9 trên 9. Thợ chụp giơ máy cao, chúc xuống, đưa tay còn lại vào từ bên TRÁI khung chạm nhẹ lên mũ người mẫu. Người mẫu đứng khép chân, hai tay xòe nhẹ hai bên hông, cúi mắt cười", them: "Mở Camera máy, chọn 0,5x. Bàn chân nằm sát mép dưới khung, trông người nhỏ nhắn dễ thương." },
         { cuoi: true },
       ], sau: "Đã đủ 9 dáng. Lau khô ống kính, giữ điện thoại trong áo cho đỡ tụt pin. Không có tuyết thì dáng 2 và 6 làm được với lá khô, cánh hoa." },
+    { ma: "sinh_nhat", ten: "8 dáng sinh nhật, tiệc", mo_ta: "Bánh kem, nến, ly nước, bó hoa; ở nhà hoặc nhà hàng", kieu: "nua_nguoi",
+      buoc: [
+        { ai: "tho", noi: "Chọn chỗ ngồi để mặt người mẫu quay về phía cửa sổ hoặc đèn vàng. Đèn trần chiếu thẳng xuống đầu thì dời ra, kẻo có bóng dưới mắt", them: "Dọn khăn giấy, điện thoại, hộp bánh ra khỏi bàn. Chụp trước khi khách ngồi kín bàn. Thắp nến thì bớt đèn trần nhưng vẫn để một đèn sáng trước mặt." },
+        { ai: "mau", noi: "Dáng 1 trên 8. Ngồi sau bàn, bánh kem cắm nến đã thắp đặt ngay trước mặt, thấp hơn cằm. Chắp hai tay dưới cằm, đan nhẹ các ngón, nhắm mắt ước và mỉm cười", them: "Thợ chụp ngồi đối diện, máy ngang mặt người mẫu, bấm nút 1,5x. Lấy đủ ngọn nến, bánh và nửa người." },
+        { ai: "mau", noi: "Dáng 2 trên 8. Hai tay vịn nhẹ mép bàn, chồm người tới gần ngọn nến như sắp thổi rồi dừng lại, mắt nhìn ngọn nến, cười tươi", them: "Thợ chụp bước sang TRÁI một bước để thấy mặt hơi nghiêng. Bấm chụp nhiều tấm liền, chụp trước khi thổi. Tóc dài thì vén ra sau, giữ xa ngọn nến." },
+        { ai: "mau", noi: "Dáng 3 trên 8. Đứng, hai tay nâng đĩa bánh ngang ngực, nến đã tắt. Nghiêng đầu về một vai, nhìn máy cười thật tươi", them: "Thợ chụp lùi ra lấy từ hông trở lên, người mẫu ở giữa khung. Đừng nâng bánh che cằm." },
+        { ai: "mau", noi: "Dáng 4 trên 8. Ngồi sau bàn. Tay ở bên TRÁI khung cầm ly đưa về phía ống kính, tay bên PHẢI khung gập khuỷu, xòe lòng bàn tay ngang vai. Nhìn máy cười tươi", them: "Ly ở gần máy nên trông to, mặt nằm bên PHẢI ly, không bị che. Bấm nút 1,5x, chạm vào mặt để lấy nét." },
+        { ai: "mau", noi: "Dáng 5 trên 8. Cụng ly. Tay bên TRÁI khung đưa ly ra trước, tay bên PHẢI khung nắm hờ chống dưới cằm. Nghiêng đầu, cúi nhìn ly và cười", them: "Thợ chụp một tay cầm máy, tay kia đưa ly của mình vào từ góc dưới bên TRÁI khung chạm nhẹ vào ly người mẫu." },
+        { ai: "mau", noi: "Dáng 6 trên 8. Đặt bánh kem gần ống kính, người mẫu ngồi phía sau bàn. Hai tay chụm thành hình trái tim cạnh má, ở bên TRÁI khung, nghiêng đầu về phía trái tim, cười với máy", them: "Thợ chụp hạ máy thấp ngang mặt bánh. Bánh nằm ở một phần ba dưới khung, hơi mờ; chạm vào mặt người mẫu để lấy nét." },
+        { ai: "mau", noi: "Dáng 7 trên 8. Đứng cạnh bàn tiệc hoặc cửa sổ. Tay bên PHẢI khung chống hông, khuỷu tay mở ra; tay bên TRÁI khung cầm ly giơ cạnh má. Dồn trọng tâm vào một chân, nhìn máy cười tươi", them: "Thợ chụp lùi ra lấy từ đùi trở lên, máy ngang ngực người mẫu cho dáng cao hơn." },
+        { ai: "mau", noi: "Dáng 8 trên 8. Ngồi trên ghế, lưng thẳng, bắt chéo cổ chân. Hai tay ôm bó hoa ngay dưới cằm, hoa không che miệng, nhìn máy cười thật tươi", them: "Thợ chụp lùi ra lấy cả người, hạ máy ngang ngực người mẫu đang ngồi." },
+        { cuoi: true },
+      ], sau: "Đã đủ 8 dáng. Tấm nữa với bó hoa: một tay giơ cao bó hoa lên trời, tay kia chống xuống ghế, nghiêng người nhìn theo hoa và cười. Cầm bóng bay số tuổi thì quay mặt số về phía máy." },
   ];
   // Nhận dạng tình huống trong khung hình -> các kiểu ảnh hợp (chỉ số trong KIEU, kiểu hợp nhất đứng đầu)
   const theo_ma = (...ds) => ds.map((m) => KIEU.findIndex((k) => k.ma === m)).filter((i) => i >= 0);   // gợi ý viết theo mã kiểu, thêm bớt kiểu không bị lệch
@@ -377,6 +390,7 @@
   }
   // Bối cảnh -> các kiểu hợp (theo mã kiểu, kiểu hợp nhất đứng đầu). Người dùng tự chọn, hoặc app đoán theo màu nền.
   const CANH = [
+    { ma: "tiec", ten: "Sinh nhật, tiệc", kieu: ["sinh_nhat", "goc_ban_an", "dang_ban_an"] },
     { ma: "hoa", ten: "Hoa, vườn hoa", kieu: ["gian_hoa", "hoa_thap", "bien_hoa", "cay_cao"] },
     { ma: "quan", ten: "Quán, bàn ăn", kieu: ["nam_lan_can", "di_cafe", "dang_ban_an", "goc_ban_an", "truoc_quan"] },
     { ma: "cong_trinh", ten: "Công trình, địa danh", kieu: ["kien_truc_co", "den_chua", "bien_ten"] },

@@ -2,8 +2,9 @@
 // Mọi việc chạy trên máy, ảnh không gửi đi đâu. Đoán có thể sai nên giao diện luôn cho đổi bối cảnh.
 (function (g) {
   const NHAN = {
+    tiec: { candle: 1, balloon: 1, goblet: 0.8, trifle: 0.8, torch: 0.3 },
     hoa: { daisy: 1, vase: 0.5, bee: 0.6, "pot": 0.3, monarch: 0.6, "cabbage butterfly": 0.6 },
-    quan: { restaurant: 1, "dining table": 1, plate: 1, "hot pot": 1, candle: 0.7, espresso: 1, "coffee mug": 1, cup: 1, coffeepot: 1, teapot: 1, pizza: 1, menu: 1, eggnog: 0.8, "wine bottle": 1, "red wine": 1, "beer glass": 1, bakery: 1, confectionery: 0.7, patio: 0.7, "rocking chair": 0.5, "window shade": 0.5, "ice cream": 0.7 },
+    quan: { restaurant: 1, "dining table": 1, plate: 1, "hot pot": 1, candle: 0.3, espresso: 1, "coffee mug": 1, cup: 1, coffeepot: 1, teapot: 1, pizza: 1, menu: 1, eggnog: 0.8, "wine bottle": 1, "red wine": 1, "beer glass": 1, bakery: 1, confectionery: 0.7, patio: 0.7, "rocking chair": 0.5, "window shade": 0.5, "ice cream": 0.7 },
     cong_trinh: { "bell cote": 1, monastery: 1, palace: 1, church: 1, mosque: 1, stupa: 1, "tile roof": 1, castle: 1, dome: 1, obelisk: 1, "triumphal arch": 1, fountain: 0.6, megalith: 1, vault: 1, altar: 1, "suspension bridge": 0.8, "steel arch bridge": 0.8 },
     canh_rong: { seashore: 1, lakeside: 1, sandbar: 1, breakwater: 1, alp: 1, valley: 1, promontory: 1, cliff: 1, volcano: 1, pelican: 0.6, canoe: 0.3, dock: 0.7, boathouse: 0.5, ski: 0.5, snowmobile: 0.5, geyser: 0.7, hay: 0.8, sarong: 0.3 },
     cong_vien: { "park bench": 1, swing: 0.6, "worm fence": 0.6, "picket fence": 0.6, "croquet ball": 0.5, "soccer ball": 0.5, maze: 0.8, greenhouse: 0.5, "mountain bike": 0.4, "bicycle-built-for-two": 0.4 },
