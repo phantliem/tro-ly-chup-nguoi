@@ -37,10 +37,10 @@ lấy theo clip. Ghi nguyên câu tiếng Anh của bộ đồ vào từng khố
 |---|---|---|
 | Hoa, quán, công viên, nông trại (bộ chuẩn) | gian_hoa, nam_lan_can, ghe_da, hang_rao, hoa_thap, bien_hoa, buoc_di | white sleeveless knee-length sundress, brown leather crossbody bag, beige flat sandals, sunglasses pushed up on her head |
 | Bàn ăn, quán cà phê (nửa người) | dang_ban_an, goc_ban_an | cream fine-knit short-sleeve top, small pearl earrings, thin gold necklace, no bag, no sunglasses |
-| Phố, tường, bậc thềm | bon_the, tua_tuong, ngoi_bac, dung, lan_can | white oversized cotton shirt half-tucked into light blue wide-leg jeans, white sneakers, beige canvas tote bag, small silver hoop earrings, thin silver necklace; tóc: sleek chin-length bob with wispy bangs |
-| Công trình, địa danh | cong_trinh, nam_cong_trinh, dia_danh, bien_ten | plain burgundy red midi dress with short sleeves, beige ballet flats, small brown leather shoulder bag |
-| Núi, biển, đồng | canh_rong, du_lich, dong_lua | pale yellow flowy maxi dress, wide-brim straw hat, brown leather sandals, woven rattan bag |
-| Công viên lá vàng, cây thông, trời lạnh | rung_la, cay_cao | cream knitted sweater, brown plaid wool midi skirt, brown ankle boots, beige beret |
+| Phố, tường, bậc thềm | tua_tuong, ngoi_bac, dung | white oversized cotton shirt half-tucked into light blue wide-leg jeans, white sneakers, beige canvas tote bag, small silver hoop earrings, thin silver necklace; tóc: sleek chin-length bob with wispy bangs |
+| Công trình, địa danh | bien_ten | plain burgundy red midi dress with short sleeves, beige ballet flats, small brown leather shoulder bag |
+| Núi, biển, đồng | dong_lua | pale yellow flowy maxi dress, wide-brim straw hat, brown leather sandals, woven rattan bag |
+| Công viên lá vàng, cây thông, trời lạnh | cay_cao | cream knitted sweater, brown plaid wool midi skirt, brown ankle boots, beige beret |
 | Kiến trúc cổ (chùa, lầu, tháp), kiểu hiện đại (người dùng chốt 29/12/2026, không áo dài) | kien_truc_co | cream oversized linen blazer over a white fitted top, light beige high-waisted wide-leg trousers, white sneakers, small gold hoop earrings, small white leather shoulder bag, a clear plastic takeaway cup of iced tea with a straw in hand; tóc: long straight hair in a sleek high ponytail with curtain bangs |
 | Nhà hàng, bàn nhiều món | goc_ban_an | dusty rose fine-knit cardigan top with small pearl buttons, thin gold necklace, small pearl earrings, no bag, no sunglasses; tóc: long hair worn down in loose soft waves, side-parted without bangs, a small pearl hair clip on one side |
 | Công viên mùa thu (áo đỏ nổi trên nền lá vàng) | thu_cong_vien | bright red chunky knit turtleneck sweater, cream pleated wool maxi skirt, dark brown leather ankle boots, small dark brown leather handbag, small gold stud earrings; tóc: long dark brown hair in a single loose low braid down her back, a few soft face-framing strands, no bangs |

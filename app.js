@@ -105,7 +105,12 @@ function neo_so(g, m, lm, ar, dang_dung) {                             // so ch�
   if (dx > 0.075 * n) return { ma: "phai", noi: "Đưa máy sang PHẢI", huong: "phai" };
   if (dy < -0.075 * n) return { ma: "len", noi: "Ngửa máy LÊN một chút", huong: "len" };
   if (dy > 0.075 * n) return { ma: "xuong", noi: "Chúc máy XUỐNG một chút", huong: "xuong" };
-  return { ma: "dung", noi: "Đúng chỗ rồi. Giống mẫu thì bấm chụp", huong: "tot" };
+  const a = them && them.anh_sang, ng = nghieng_hien();                // đúng chỗ rồi mới xét ánh sáng và máy nghiêng
+  if (a && a.nen > 90 && a.mat < a.nen * 0.55) return { ma: "nguoc", noi: "NGƯỢC SÁNG, mặt bị tối. Hai người đổi chỗ cho nhau để mặt người mẫu quay về phía sáng", huong: "sang" };
+  if (a && a.mat < 70) return { ma: "toi", noi: "MẶT TỐI. Cho người mẫu quay mặt về phía đèn, cửa sổ hoặc chỗ sáng hơn", huong: "sang" };
+  if (a && a.mat > 228) return { ma: "choi", noi: "MẶT CHÓI. Cho người mẫu lùi vào bóng râm", huong: "sang" };
+  if (ng && Math.abs(ng.beta - 90) < 35 && Math.abs(ng.gamma) > 7 && Math.abs(ng.gamma) < 45) return { ma: "nghieng", noi: "Máy đang nghiêng, giữ thẳng lại", huong: "cham" };
+  return { ma: "dung", noi: "Đúng chỗ, đủ sáng. Giống mẫu thì bấm chụp", huong: "tot" };
 }
 let neo_hien = "", neo_ung = "", neo_tu = 0, neo_giu = 0;
 function neo_ve(g, r, gio) {                                           // không vẽ gì lên người, chỉ hiện mũi tên và lời nhắc
@@ -128,6 +133,7 @@ const MUI = {
   trai: "M20 12H5m6-6-6 6 6 6", phai: "M4 12h15m-6-6 6 6-6 6", len: "M12 20V5m-6 6 6-6 6 6", xuong: "M12 4v15m-6-6 6 6 6-6",
   lui: "M9 9 4 4m0 4V4h4m7 5 5-5m-4 0h4v4M9 15l-5 5m0-4v4h4m7-5 5 5m-4 0h4v-4",
   tien: "M4 4l5 5m0-4v4H5m15-5-5 5m0-4v4h4M4 20l5-5m-4 0h4v4m11 1-5-5m4 0h-4v4",
+  sang: "M12 8a4 4 0 1 0 0 8 4 4 0 0 0 0-8ZM12 2v2.5M12 19.5V22M2 12h2.5M19.5 12H22M5 5l1.8 1.8M17.2 17.2 19 19M5 19l1.8-1.8M17.2 6.8 19 5",
   tot: "M5 12.5 10 17.5 19 7", cham: "M12 11.5v1",
   mau: "M12 3.5a2.6 2.6 0 1 0 0 5.2 2.6 2.6 0 0 0 0-5.2ZM7 21v-6.5l-1.5-3.2c.4-1.4 2-2.3 3.5-2.3h6c1.5 0 3.1.9 3.5 2.3L17 14.5V21",
   tho: "M4 8.5h3l1.6-2.5h6.8L17 8.5h3v10H4zM12 11a2.8 2.8 0 1 0 0 5.6 2.8 2.8 0 0 0 0-5.6Z",
